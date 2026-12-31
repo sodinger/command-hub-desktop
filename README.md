@@ -35,7 +35,7 @@ npm run build      # 构建 Windows 单文件便携版 exe -> dist/CommandHub-1.
 | `CommandHub-1.0.0-portable.exe` | Windows x64 单文件便携版（内置 `data/command-hub-data.json` 初始命令库） | `38ECC93662436D351199F853AF8080799329D63A799E450E1DEF2E308D69451C` |
 | `command-hub-data.json` | 初始命令库（10 分类 / 39 命令，可单独导入） | `52E3AA152230EA9BEEEEDE735715987DB656301E1086C34C22D03804431B999D` |
 
-> 其余 11 套专题命令导入库（npm / Git / Docker / K8s / Windows / WSL / Maven / 网络诊断 / Redis / ZooKeeper / Kafka）均位于仓库 `data/` 目录并随 Release 附件发布，详见下方 [命令库与分类总览](#命令库与分类总览)。
+> 其余 12 套专题命令导入库（npm / Git / Docker / K8s / Windows / WSL / Maven / 网络诊断 / Redis / ZooKeeper / Kafka / Linux Shell）均位于仓库 `data/` 目录，详见下方 [命令库与分类总览](#命令库与分类总览)。
 
 下载后可用 PowerShell 校验（把路径换成实际文件位置）：
 
@@ -69,7 +69,7 @@ npm run build      # 构建 Windows 单文件便携版 exe -> dist/CommandHub-1.
 
 `data/command-hub-data.json` 是随源码与便携版一起发布的**初始命令库**（含分类、命令与参数示例）。首次启动、本地数据文件不存在或损坏时，应用会将它复制到上述用户数据目录作为初始数据；已存在的数据不会被覆盖。发布新版本时如需更新默认命令库，直接更新该 JSON（保持 `categories` / `commands` 两个数组结构）并重新打包即可。
 
-所有随项目发布的数据文件统一放在 `data/` 目录（初始命令库 + 11 套专题导入库），代码与生成脚本均已指向该目录。
+所有随项目发布的数据文件统一放在 `data/` 目录（初始命令库 + 12 套专题导入库），代码与生成脚本均已指向该目录。
 
 ## 导入说明
 
@@ -108,7 +108,7 @@ npm run build      # 构建 Windows 单文件便携版 exe -> dist/CommandHub-1.
 
 ## 命令库与分类总览
 
-所有随项目发布的数据文件都在 `data/` 目录，共 **12 个 JSON、131 个分类、1230 条命令、338 条 man 风格参数说明**。其中 `command-hub-data.json` 为首次启动自动加载的初始命令库，其余 11 套为按需合并导入的专题库。
+所有随项目发布的数据文件都在 `data/` 目录，共 **13 个 JSON、143 个分类、1413 条命令、360 条 man 风格参数说明**。其中 `command-hub-data.json` 为首次启动自动加载的初始命令库，其余 12 套为按需合并导入的专题库。
 
 | 数据文件（`data/`） | 专题 | 分类数 | 命令数 | 带参数说明 | 生成脚本 |
 |---|---|---:|---:|---:|---|
@@ -124,6 +124,7 @@ npm run build      # 构建 Windows 单文件便携版 exe -> dist/CommandHub-1.
 | `redis-commands-import.json` | Redis | 12（1 父 + 11 子） | 161 | 15 | `scripts/gen-redis-import.js` |
 | `zookeeper-commands-import.json` | ZooKeeper | 11（1 父 + 10 子） | 94 | 12 | `scripts/gen-zookeeper-import.js` |
 | `kafka-commands-import.json` | Kafka | 11（1 父 + 10 子） | 84 | 17 | `scripts/gen-kafka-import.js` |
+| `linux-commands-import.json` | Linux Shell | 12（1 父 + 11 子） | 183 | 22 | `scripts/gen-linux-import.js` |
 
 ### 初始命令库（10 分类 / 39 命令）
 
@@ -164,11 +165,34 @@ Git 版本控制(17)、Linux / Shell(4)、K8s(5)、npm(5)、Docker 容器(2)、�
 #### Kafka 常用命令（11 分类 / 84 命令）
 服务端启动与配置(9)、Topic 管理(9)、生产与消费调试(10)、Consumer Group 管理(11)、分区、副本与负载均衡(8)、动态配置与限流(6)、ACL 权限与安全(8)、性能压测(4)、集群、元数据与 Broker 排查(9)、运维故障排查与清理(10)。
 
+#### Linux Shell 常用命令（12 分类 / 183 命令）
+文件与目录操作(24)、文件内容查看与文本处理(28)、权限、用户与归属(14)、进程与作业管理(17)、系统信息与性能监控(18)、磁盘、分区与挂载(13)、压缩归档与文件传输(12)、网络与远程连接(14)、Shell 环境、变量与帮助(13)、Shell 脚本编程与流程控制(13)、定时任务、服务与软件包(17)。覆盖 `ls/find/grep/sed/awk/tar/rsync/ssh/systemctl/crontab` 等核心命令与 Shell 脚本模板，危险操作均标注风险。
+
 ### 专题库导入方式
 
 - **界面导入**：按 `Ctrl+I` 选择 `data/` 下任意 `*-commands-import.json`，核对分类与命令数后点「合并导入」。
 - **脚本生成 / 导入**：`node scripts/gen-<专题>-import.js` 重新生成对应 JSON；加 `--apply` 直接按 ID 合并进本地用户数据（自动先备份为 `.bak-<时间戳>`）。
-- **零冲突设计**：各专题库 ID 分别使用 `cat_npm_*`、`cat_git_hub_*`、`cat_docker_hub_*`、`cat_k8s_hub_*`、`cat_win_hub_*`、`cat_wsl_hub_*`、`cat_mvn_hub_*`、`cat_net_hub_*`、`cat_redis_hub_*`、`cat_zk_hub_*`、`cat_kafka_hub_*` 前缀，彼此及与初始库均不冲突，可全部依次导入；`params` 仅作选项说明、不插入命令正文，危险操作在用途说明中单独标注。
+- **零冲突设计**：每个专题库都有独立的分类 ID 前缀与命令 ID 前缀，彼此及与初始库均不冲突，可按任意顺序依次导入；`params` 仅作选项说明、不插入命令正文，危险操作在用途说明中单独标注。
+
+### ID 前缀对照表
+
+| 数据文件（`data/`） | 分类 ID 前缀 | 命令 ID 前缀 |
+|---|---|---|
+| `command-hub-data.json` | `cat_*`（无固定专题前缀） | `cmd_*`（无固定专题前缀） |
+| `npm-commands-import.json` | `cat_npm_*` | `cmd_npm_*` |
+| `git-commands-import.json` | `cat_git_hub_*` | `cmd_git_hub_*` |
+| `docker-commands-import.json` | `cat_docker_hub_*` | `cmd_docker_hub_*` |
+| `k8s-commands-import.json` | `cat_k8s_hub_*` | `cmd_k8s_hub_*` |
+| `win-commands-import.json` | `cat_win_hub_*` | `cmd_win_hub_*` |
+| `wsl-commands-import.json` | `cat_wsl_hub_*` | `cmd_wsl_hub_*` |
+| `maven-commands-import.json` | `cat_mvn_hub_*` | `cmd_mvn_hub_*` |
+| `network-commands-import.json` | `cat_net_hub_*` | `cmd_net_hub_*` |
+| `redis-commands-import.json` | `cat_redis_hub_*` | `cmd_redis_hub_*` |
+| `zookeeper-commands-import.json` | `cat_zk_hub_*` | `cmd_zk_hub_*` |
+| `kafka-commands-import.json` | `cat_kafka_hub_*` | `cmd_kafka_hub_*` |
+| `linux-commands-import.json` | `cat_linux_hub_*` | `cmd_linux_hub_*` |
+
+导入时按 ID 合并：同 ID 覆盖、新 ID 追加，因此不同前缀的专题库不会互相覆盖；如需重新生成某一专题库，运行对应脚本后再次导入即可更新该专题的命令。
 
 ## 项目结构
 
@@ -177,9 +201,9 @@ main.js            窗口与菜单、开发模式文件监听
 preload.js         安全 IPC 桥接
 ipc.js             数据读写与导入导出（原子写入）
 seed.js            代码内置兜底示例数据（初始 JSON 不可用时使用）
-data/              全部发布数据文件（初始命令库 + 11 套专题导入库）
+data/              全部发布数据文件（初始命令库 + 12 套专题导入库）
   command-hub-data.json        随应用打包的初始命令库（首次启动复制到用户数据目录）
-  *-commands-import.json       11 套专题命令库，可按需合并导入
+  *-commands-import.json       12 套专题命令库，可按需合并导入
 renderer/          界面（index.html / style.css / app.js，纯原生 JS 无构建步骤）
 scripts/start.js   跨平台启动器（含 dev / verify 模式）
 scripts/verify.js  Electron 自动化功能自检
