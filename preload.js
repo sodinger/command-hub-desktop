@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld('desktop', {
   exportData: (content) => ipcRenderer.invoke('dialog:export', content),
   importData: () => ipcRenderer.invoke('dialog:import'),
   appInfo: () => ipcRenderer.invoke('app:info'),
+  openUrl: (url) => ipcRenderer.invoke('shell:open-url', url),
   onShortcut: (callback) => {
     const events = [
       'shortcut:search',

@@ -44,6 +44,11 @@ app.whenReady().then(async () => {
     out.cats = document.querySelectorAll('.cat-row').length;
     out.title = document.querySelector('#view-title').textContent;
     out.theme = document.documentElement.dataset.theme;
+    const footer = document.querySelector('#list-pane-footer');
+    out.footerText = footer ? footer.textContent.replace(/\\s+/g, ' ').trim() : '';
+    out.footerVersion = document.querySelector('#meta-version') ? document.querySelector('#meta-version').textContent : '';
+    out.footerUrl = document.querySelector('#meta-repo-link') ? document.querySelector('#meta-repo-link').getAttribute('href') : '';
+    out.footerFixed = !!(footer && footer.getBoundingClientRect().bottom <= window.innerHeight + 1 && getComputedStyle(footer).flexShrink === '0');
 
     // 录入命令
     document.querySelector('#btn-new-command').click();
@@ -223,6 +228,7 @@ app.whenReady().then(async () => {
     ['详情命令保留换行', multilineResult.preText === 'echo line1\necho line2' && multilineResult.preWhiteSpace === 'pre-wrap' && multilineResult.preLines >= 2],
     ['详情用途说明保留换行', multilineResult.descText === '第一行说明\n第二行说明' && multilineResult.descWhiteSpace === 'pre-wrap' && multilineResult.descLines >= 2],
     ['列表命令与说明保留换行', multilineResult.cardCodeWhiteSpace === 'pre-line' && multilineResult.cardDescWhiteSpace === 'pre-line' && multilineResult.cardCodeLines >= 2 && multilineResult.cardDescLines >= 2],
+    ['中间栏底部固定信息栏', result.footerFixed === true && result.footerText.includes('Sodinger') && result.footerText.includes('2026-12-31') && result.footerVersion === 'v1.0.0' && result.footerUrl === 'https://github.com/sodinger/command-hub-desktop'],
     ['背景色快捷按钮位于主题按钮左侧', bgResult.count === 5 && bgResult.beforeTheme === true],
     ['切换背景色生效并高亮', bgResult.navyBg === 'navy' && bgResult.navyActive === true && bgResult.navyBgColor === '#0a1120'],
     ['主题切换保留背景预设', bgResult.themeAfterToggle === 'light' && bgResult.bgKeptAfterTheme === 'navy' && bgResult.navyLightBgColor === '#e9f0fa'],

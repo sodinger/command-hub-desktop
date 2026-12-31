@@ -2,6 +2,7 @@ const { app, ipcMain, clipboard, dialog, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { buildSeedData } = require('./seed');
+const pkg = require('./package.json');
 
 function getDataFile() {
   return path.join(app.getPath('userData'), 'command-hub-data.json');
@@ -94,7 +95,12 @@ function registerIpc({ getWindow, getMaximized }) {
   });
 
   ipcMain.handle('shell:open-path', async (_event, targetPath) => shell.openPath(targetPath));
-  ipcMain.handle('app:info', () => ({ version: app.getVersion(), dataPath: getDataFile() }));
+  ipcMain.handle('shell:open-url', async (_event, url) => {
+    if (typeof url !== 'string' || !/^https:\/\/github\.com\/sodinger\//.test(url)) return false;
+    await shell.openExternal(url);
+    return true;
+  });
+  ipcMain.handle('app:info', () => ({ version: pkg.version, dataPath: getDataFile() }));
 }
 
 module.exports = { registerIpc, ensureDataFile, readData, writeData };

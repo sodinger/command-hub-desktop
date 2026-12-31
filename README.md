@@ -20,7 +20,7 @@
 npm install
 npm start          # 正式运行
 npm run dev        # 开发模式：改 renderer/* 自动刷新，改主进程文件自动重启
-npm run verify     # 自动化功能自检（28 项）
+npm run verify     # 自动化功能自检（29 项）
 npm run build      # 构建 Windows 单文件便携版 exe -> dist/CommandHub-1.0.0-portable.exe
 ```
 

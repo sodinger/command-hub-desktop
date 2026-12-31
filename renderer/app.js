@@ -5,6 +5,7 @@
  *   分类树与分类操作    -> renderSidebar() / moveCategory() / promptNewCategory() / promptRenameCategory() / promptDeleteCategory()
  *   搜索、标签与排序    -> getVisibleCommands()
  *   主题与背景色预设    -> style.css 顶部变量 / BG_PRESETS / applyBgPreset() / bindEvents()
+ *   中间栏底部信息栏    -> index.html #list-pane-footer / init() / bindEvents()
  *   快捷键与菜单        -> main.js buildMenu() / 本文件 bindEvents()
  *   默认示例数据        -> seed.js
  *   数据读写与 IPC      -> ipc.js
@@ -751,6 +752,10 @@
     $('#btn-close').onclick = () => window.desktop.windowControl('close');
     $('#btn-export').onclick = doExport;
     $('#btn-import').onclick = doImport;
+    $('#meta-repo-link').onclick = (e) => {
+      e.preventDefault();
+      window.desktop.openUrl(e.currentTarget.href);
+    };
     $('#btn-theme').onclick = () => {
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
@@ -947,6 +952,7 @@
 
   async function init() {
     const info = await window.desktop.appInfo();
+    $('#meta-version').textContent = 'v' + (info.version || '1.0.0');
     const data = await window.desktop.loadData();
     state.data = data;
     state.data.settings = state.data.settings || {};
