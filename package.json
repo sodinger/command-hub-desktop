@@ -1,0 +1,48 @@
+{
+  "name": "command-hub-desktop",
+  "version": "1.0.0",
+  "description": "命令管理工具桌面客户端 - 分类管理、命令录入、搜索与一键复制",
+  "main": "main.js",
+  "author": "Command Hub",
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "dev": "node scripts/start.js --dev",
+    "verify": "node scripts/start.js --verify",
+    "build": "node scripts/build.js"
+  },
+  "build": {
+    "appId": "cn.commandhub.desktop",
+    "productName": "CommandHub",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "ipc.js",
+      "seed.js",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "artifactName": "CommandHub-${version}-portable.${ext}"
+    },
+    "portable": {
+      "requestExecutionLevel": "user"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^26.18.0"
+  }
+}

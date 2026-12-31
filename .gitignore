@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.exe
+
+# Local IDE / WorkBuddy metadata
+.workbuddy/
+
+# Temporary verification & screenshots
+.verify-data*/
+preview.png
+preview_small.png
+*.log
