@@ -1,0 +1,14 @@
+# 统一文本文件换行，消除 Windows 下的 LF/CRLF 差异警告
+* text=auto eol=lf
+
+*.js text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+
+# 二进制资源不做换行转换
+*.png binary
+*.ico binary
+*.exe binary

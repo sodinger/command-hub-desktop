@@ -723,6 +723,31 @@
     });
   }
 
+  const IMPORT_SAMPLE = JSON.stringify({
+    version: 1,
+    settings: { theme: 'dark', bg: 'default' },
+    categories: [
+      { id: 'cat_custom', name: '我的命令', parentId: null, order: 0, color: '#5b8cff' }
+    ],
+    commands: [
+      {
+        id: 'cmd_custom_1',
+        name: '查看端口占用',
+        command: 'lsof -i :8080',
+        description: '列出占用 8080 端口的进程',
+        categoryId: 'cat_custom',
+        tags: ['端口', '排查'],
+        params: [{ name: '-i', desc: '指定要查询的端口号' }],
+        pinned: false,
+        favorite: true,
+        useCount: 0,
+        lastUsedAt: null,
+        createdAt: '2026-12-31T00:00:00.000Z',
+        updatedAt: '2026-12-31T00:00:00.000Z'
+      }
+    ]
+  }, null, 2);
+
   function showImportHelp() {
     const dataPath = (state.data.settings && state.data.settings.dataPath) || '%APPDATA%\\command-hub-desktop\\command-hub-data.json';
     showModal({
@@ -752,10 +777,24 @@
               <li>若备份中含 <code>settings</code>（主题、背景色），会一并应用。</li>
             </ul>
           </div>
+          <div>
+            <h4 class="sample-head">JSON 数据示例
+              <button class="sample-copy" id="btn-copy-sample" type="button" title="复制示例 JSON 到剪贴板">${ICON.copy} 复制示例</button>
+            </h4>
+            <div>必填字段仅为 <code>categories</code> 与 <code>commands</code> 两个数组，其余字段可省略；<code>id</code> 建议保持唯一。</div>
+            <pre class="sample-json"><code>${esc(IMPORT_SAMPLE)}</code></pre>
+          </div>
           <div class="help-note">
             本地数据文件位置：<div class="help-path">${esc(dataPath)}</div>
           </div>
-        </div>`
+        </div>`,
+      onOpen: () => {
+        const btn = $('#btn-copy-sample');
+        if (btn) btn.onclick = async () => {
+          await window.desktop.copyText(IMPORT_SAMPLE);
+          toast('示例 JSON 已复制');
+        };
+      }
     });
   }
 

@@ -1,0 +1,735 @@
+{
+  "version": 1,
+  "settings": {
+    "theme": "dark",
+    "bg": "default"
+  },
+  "categories": [
+    {
+      "id": "cat_git",
+      "name": "Git 版本控制",
+      "parentId": null,
+      "order": 1,
+      "color": "#60a5fa"
+    },
+    {
+      "id": "cat_linux",
+      "name": "Linux / Shell",
+      "parentId": null,
+      "order": 0,
+      "color": "#34d399"
+    },
+    {
+      "id": "cat_docker",
+      "name": "Docker 容器",
+      "parentId": null,
+      "order": 2,
+      "color": "#38bdf8"
+    },
+    {
+      "id": "cat_db",
+      "name": "数据库",
+      "parentId": null,
+      "order": 6,
+      "color": "#fbbf24"
+    },
+    {
+      "id": "cat_dev",
+      "name": "开发构建",
+      "parentId": null,
+      "order": 5,
+      "color": "#c084fc"
+    },
+    {
+      "id": "cat_net",
+      "name": "网络诊断",
+      "parentId": null,
+      "order": 7,
+      "color": "#fb7185"
+    },
+    {
+      "id": "cat_uncategorized",
+      "name": "未分类",
+      "parentId": null,
+      "order": 999,
+      "color": "#6d7a90",
+      "system": true
+    },
+    {
+      "id": "cat_my6zrjmot62q4",
+      "name": "Windows",
+      "parentId": null,
+      "order": 8,
+      "color": "#f472b6"
+    },
+    {
+      "id": "cat_my7ziui5lxe7s",
+      "name": "K8s",
+      "parentId": null,
+      "order": 3,
+      "color": "#5b8cff"
+    },
+    {
+      "id": "cat_myb6ditcb49a1",
+      "name": "npm",
+      "parentId": null,
+      "order": 4,
+      "color": "#34d399"
+    }
+  ],
+  "commands": [
+    {
+      "id": "cmd_myb91dkq0z247",
+      "name": "打包",
+      "categoryId": "cat_myb6ditcb49a1",
+      "command": "npm run build",
+      "description": "",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-31T07:35:18.266Z",
+      "updatedAt": "2026-12-31T07:35:18.266Z"
+    },
+    {
+      "id": "cmd_myb90tiykzefr",
+      "name": "自动化功能自检",
+      "categoryId": "cat_myb6ditcb49a1",
+      "command": "npm run verify",
+      "description": "",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-31T07:34:52.282Z",
+      "updatedAt": "2026-12-31T07:34:52.282Z"
+    },
+    {
+      "id": "cmd_myb8zvabay9wk",
+      "name": "开发模式运行",
+      "categoryId": "cat_myb6ditcb49a1",
+      "command": "npm run dev",
+      "description": "",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-31T07:34:07.907Z",
+      "updatedAt": "2026-12-31T07:34:07.907Z"
+    },
+    {
+      "id": "cmd_myb8zdvg2rrzt",
+      "name": "安装依赖",
+      "categoryId": "cat_myb6ditcb49a1",
+      "command": "npm install",
+      "description": "",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-31T07:33:45.340Z",
+      "updatedAt": "2026-12-31T07:33:45.340Z"
+    },
+    {
+      "id": "cmd_myb8yn9j3u34f",
+      "name": "正式运行",
+      "categoryId": "cat_myb6ditcb49a1",
+      "command": "npm start",
+      "description": "",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-31T07:33:10.854Z",
+      "updatedAt": "2026-12-31T07:33:10.854Z"
+    },
+    {
+      "id": "cmd_my7zq4x5s169k",
+      "name": "查看上一次崩溃前的日志",
+      "categoryId": "cat_my7ziui5lxe7s",
+      "command": "kubectl logs <pod-name> -n <namespace> --previous --tail=100",
+      "description": "",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-29T00:51:18.761Z",
+      "updatedAt": "2026-12-29T00:51:18.761Z"
+    },
+    {
+      "id": "cmd_my7znmxfzo9ml",
+      "name": "看命名空间最近事件，按时间排序",
+      "categoryId": "cat_my7ziui5lxe7s",
+      "command": "kubectl get events -n <namespace> --sort-by=.lastTimestamp",
+      "description": "",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-29T00:49:22.131Z",
+      "updatedAt": "2026-12-29T00:49:22.131Z"
+    },
+    {
+      "id": "cmd_my7zmf436bjmi",
+      "name": "看当前容器日志的最后 100 行",
+      "categoryId": "cat_my7ziui5lxe7s",
+      "command": "kubectl logs <pod-name> -n <namespace> --tail=100",
+      "description": "",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-29T00:48:25.347Z",
+      "updatedAt": "2026-12-29T00:48:25.347Z"
+    },
+    {
+      "id": "cmd_my7zldq3dkiib",
+      "name": "看 Pod 详情，中的看 Last State 和 Events",
+      "categoryId": "cat_my7ziui5lxe7s",
+      "command": "kubectl describe pod <pod-name> -n <namespace>",
+      "description": "",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-29T00:47:36.891Z",
+      "updatedAt": "2026-12-29T00:47:36.891Z"
+    },
+    {
+      "id": "cmd_my7zk6mls483s",
+      "name": "看Pod 状态和重启次数",
+      "categoryId": "cat_my7ziui5lxe7s",
+      "command": "kubectl get pod -n <namespace> -o wide",
+      "description": "",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-29T00:46:41.036Z",
+      "updatedAt": "2026-12-29T00:46:41.036Z"
+    },
+    {
+      "id": "cmd_my6ygeqmygkth",
+      "name": "推送到远程仓库",
+      "categoryId": "cat_git",
+      "command": "git push",
+      "description": "",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 1,
+      "lastUsedAt": "2026-12-31T03:12:07.268Z",
+      "createdAt": "2026-12-28T07:27:59.134Z",
+      "updatedAt": "2026-12-28T07:27:59.134Z"
+    },
+    {
+      "id": "cmd_my6yeqioh1i3q",
+      "name": "合并分支",
+      "categoryId": "cat_git",
+      "command": "git merge b",
+      "description": "将分支b合并到当前分支",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-28T07:26:41.088Z",
+      "updatedAt": "2026-12-28T07:26:41.088Z"
+    },
+    {
+      "id": "cmd_my6ydzlryd1ud",
+      "name": "检出/切换分支",
+      "categoryId": "cat_git",
+      "command": "git checkout a",
+      "description": "切换到分支a",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-28T07:26:06.207Z",
+      "updatedAt": "2026-12-28T07:26:06.207Z"
+    },
+    {
+      "id": "cmd_my6yd2nt96dfb",
+      "name": "创建分支",
+      "categoryId": "cat_git",
+      "command": "git branch a",
+      "description": "创建名为a的分支",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-28T07:25:23.513Z",
+      "updatedAt": "2026-12-28T07:25:23.513Z"
+    },
+    {
+      "id": "cmd_my6yc6eq3vma7",
+      "name": "查看文件状态",
+      "categoryId": "cat_git",
+      "command": "git status",
+      "description": "",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-28T07:24:41.714Z",
+      "updatedAt": "2026-12-28T07:24:41.714Z"
+    },
+    {
+      "id": "cmd_my6ybv2oc9l27",
+      "name": "查看提交历史",
+      "categoryId": "cat_git",
+      "command": "git log",
+      "description": "",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-28T07:24:27.024Z",
+      "updatedAt": "2026-12-28T07:24:27.024Z"
+    },
+    {
+      "id": "cmd_my6ybbxdvc0n2",
+      "name": "克隆Git仓库",
+      "categoryId": "cat_git",
+      "command": "git clone",
+      "description": "从其他服务器克隆一个已经存在的Git仓库到本地",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-28T07:24:02.209Z",
+      "updatedAt": "2026-12-28T07:24:02.209Z"
+    },
+    {
+      "id": "cmd_my2sboybweket",
+      "name": "设置提交代码时的用户信息",
+      "categoryId": "cat_git",
+      "command": "git config --global user.name 'runoob'\ngit config --global user.email test@runoob.com",
+      "description": "去掉 --global 参数只对当前仓库有效;",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-25T09:25:16.691Z",
+      "updatedAt": "2026-12-25T09:25:16.691Z"
+    },
+    {
+      "id": "cmd_my2qm9wwvhxiu",
+      "name": "提交，将暂存区内容添加到本地仓库中",
+      "categoryId": "cat_git",
+      "command": "git commit -m [message]",
+      "description": "git commit -m [message];\ngit commit [file1] [file2] ... -m [message];\n# 修改文件后不需要执行 git add 命令，直接来提交\ngit commit -a;",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 1,
+      "lastUsedAt": "2026-12-31T03:04:57.832Z",
+      "createdAt": "2026-12-25T08:37:31.184Z",
+      "updatedAt": "2026-12-25T08:37:31.184Z"
+    },
+    {
+      "id": "cmd_my2qf6ftsjeps",
+      "name": "拷贝一份远程仓库",
+      "categoryId": "cat_git",
+      "command": "git clone 远程仓库地址",
+      "description": "",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-25T08:32:00.089Z",
+      "updatedAt": "2026-12-25T08:32:00.089Z"
+    },
+    {
+      "id": "cmd_my2qe6ltodbmw",
+      "name": "将暂存区内容添加到仓库中",
+      "categoryId": "cat_git",
+      "command": "git commit",
+      "description": "",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-25T08:31:13.649Z",
+      "updatedAt": "2026-12-25T08:31:13.649Z"
+    },
+    {
+      "id": "cmd_my2qdngkl5qxl",
+      "name": "添加文件/目录到暂存区",
+      "categoryId": "cat_git",
+      "command": "git add [file1/dir] [file2] ...",
+      "description": "# 添加一个或多个文件到暂存区：\ngit add [file1] [file2] ...\n# 添加指定目录到暂存区，包括子目录：\ngit add [dir]\n# 添加当前目录下的所有文件到暂存区：\ngit add .",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-25T08:30:48.836Z",
+      "updatedAt": "2026-12-25T08:34:53.561Z"
+    },
+    {
+      "id": "cmd_my2qd1bfa66fv",
+      "name": "初始化仓库",
+      "categoryId": "cat_git",
+      "command": "git init",
+      "description": "将尚未进行版本控制的本地目录转为Git仓库",
+      "tags": [],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-25T08:30:20.139Z",
+      "updatedAt": "2026-12-28T07:22:59.338Z"
+    },
+    {
+      "id": "cmd_my2im1zynk4rg",
+      "name": "列出一个路径中所有的成分，包含符号连接",
+      "categoryId": "cat_linux",
+      "command": "namei /home/xuenl/readme.txt",
+      "description": "使用namei可以列出路径中所有成分的信息，包含符号链接。通过参数可以显示出包括权限、所有者和所属组等信息。通常在出现权限问题时，用于任何 UNIX 文件，如符号链接、文件、目录等，可以查看目录各成分的权限。",
+      "tags": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 4,
+      "lastUsedAt": "2026-12-25T06:22:20.255Z",
+      "createdAt": "2026-12-25T04:53:23.997Z",
+      "updatedAt": "2026-12-25T06:32:22.932Z",
+      "params": [
+        {
+          "name": "-v, --vertical      使用垂直列表形式显示modes 和 owners",
+          "desc": "使用垂直列表形式显示modes 和 owners"
+        },
+        {
+          "name": "-o, --owners        显示文件的用户和用户组",
+          "desc": "显示文件的用户和用户组"
+        },
+        {
+          "name": "-h, --help          显示帮助信息",
+          "desc": "显示帮助信息"
+        },
+        {
+          "name": "-V, --version       显示版本信息",
+          "desc": "显示版本信息"
+        },
+        {
+          "name": "-x, --mountpoints   用“D”显示挂载点目录，",
+          "desc": "用“D”显示挂载点目录，"
+        },
+        {
+          "name": "-m, --modes         显示每个文件的模式位",
+          "desc": "显示每个文件的模式位"
+        },
+        {
+          "name": "-l, --long          使用才列表格式显示 (-m -o -v)",
+          "desc": "使用才列表格式显示 (-m -o -v)"
+        },
+        {
+          "name": "-n, --nosymlinks    不跟随符号链接",
+          "desc": "不跟随符号链接"
+        }
+      ]
+    },
+    {
+      "id": "cmd_1",
+      "name": "拉取并变基",
+      "command": "git pull --rebase origin main",
+      "description": "同步远端主干，使用 rebase 保持提交历史线性",
+      "categoryId": "cat_git",
+      "tags": [
+        "git",
+        "同步"
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 12,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-24T14:36:39.473Z",
+      "updatedAt": "2026-12-28T08:04:07.832Z"
+    },
+    {
+      "id": "cmd_2",
+      "name": "撤销最近一次提交（保留工作区）",
+      "command": "git reset --soft HEAD~1",
+      "description": "回退 commit 但保留所有修改在暂存区",
+      "categoryId": "cat_git",
+      "tags": [
+        "git",
+        "回滚"
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 5,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-24T14:36:39.473Z",
+      "updatedAt": "2026-12-28T08:04:08.784Z"
+    },
+    {
+      "id": "cmd_3",
+      "name": "查看可视化提交图",
+      "command": "git log --graph --oneline --decorate --all",
+      "description": "以精简单行+分支图形式查看全部提交历史",
+      "categoryId": "cat_git",
+      "tags": [
+        "git",
+        "日志"
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 3,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-24T14:36:39.473Z",
+      "updatedAt": "2026-12-24T14:36:39.473Z"
+    },
+    {
+      "id": "cmd_4",
+      "name": "清理已合并分支",
+      "command": "git branch --merged | grep -v \"\\*\" | xargs -r git branch -d",
+      "description": "批量删除已合并到当前分支的本地分支",
+      "categoryId": "cat_git",
+      "tags": [
+        "git",
+        "清理"
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-24T14:36:39.473Z",
+      "updatedAt": "2026-12-24T14:36:39.473Z"
+    },
+    {
+      "id": "cmd_5",
+      "name": "查找占用端口的进程",
+      "command": "lsof -i :8080",
+      "description": "列出占用 8080 端口的进程信息",
+      "categoryId": "cat_linux",
+      "tags": [
+        "端口",
+        "排查"
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 9,
+      "lastUsedAt": "2026-12-25T09:23:05.790Z",
+      "createdAt": "2026-12-24T14:36:39.473Z",
+      "updatedAt": "2026-12-28T07:53:24.126Z",
+      "params": [
+        {
+          "name": "-h, --help",
+          "desc": "显示帮助信息"
+        }
+      ]
+    },
+    {
+      "id": "cmd_6",
+      "name": "递归搜索文件内容",
+      "command": "grep -rn \"TODO\" ./src --include=\"*.java\"",
+      "description": "在指定目录递归搜索匹配文本",
+      "categoryId": "cat_linux",
+      "tags": [
+        "搜索",
+        "grep"
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-24T14:36:39.473Z",
+      "updatedAt": "2026-12-24T14:36:39.473Z"
+    },
+    {
+      "id": "cmd_7",
+      "name": "实时查看日志尾部",
+      "command": "tail -f /var/log/syslog",
+      "description": "持续跟踪日志文件新增内容",
+      "categoryId": "cat_linux",
+      "tags": [
+        "日志"
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-24T14:36:39.473Z",
+      "updatedAt": "2026-12-24T14:36:39.473Z"
+    },
+    {
+      "id": "cmd_8",
+      "name": "查看容器实时日志",
+      "command": "docker logs -f --tail 100 <container>",
+      "description": "跟随查看容器最后 100 行日志",
+      "categoryId": "cat_docker",
+      "tags": [
+        "docker",
+        "日志"
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 6,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-24T14:36:39.473Z",
+      "updatedAt": "2026-12-28T07:57:43.155Z"
+    },
+    {
+      "id": "cmd_9",
+      "name": "清理悬空镜像与构建缓存",
+      "command": "docker system prune -af --volumes",
+      "description": "释放 Docker 占用的磁盘空间（谨慎使用）",
+      "categoryId": "cat_docker",
+      "tags": [
+        "docker",
+        "清理"
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-24T14:36:39.473Z",
+      "updatedAt": "2026-12-24T14:36:39.473Z"
+    },
+    {
+      "id": "cmd_10",
+      "name": "导出 PostgreSQL 表结构",
+      "command": "pg_dump -h localhost -U postgres -s -d mydb > schema.sql",
+      "description": "仅导出数据库 schema，不含数据",
+      "categoryId": "cat_db",
+      "tags": [
+        "postgresql",
+        "备份"
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-24T14:36:39.473Z",
+      "updatedAt": "2026-12-24T14:36:39.473Z"
+    },
+    {
+      "id": "cmd_11",
+      "name": "查看数据库连接数",
+      "command": "SELECT datname, count(*) FROM pg_stat_activity GROUP BY datname;",
+      "description": "统计各数据库的当前连接数",
+      "categoryId": "cat_db",
+      "tags": [
+        "postgresql",
+        "监控"
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-24T14:36:39.473Z",
+      "updatedAt": "2026-12-24T14:36:39.473Z"
+    },
+    {
+      "id": "cmd_12",
+      "name": "Maven 跳过测试打包",
+      "command": "mvn clean package -DskipTests",
+      "description": "快速构建可执行包",
+      "categoryId": "cat_dev",
+      "tags": [
+        "maven",
+        "构建"
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 9,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-24T14:36:39.473Z",
+      "updatedAt": "2026-12-28T07:53:26.246Z"
+    },
+    {
+      "id": "cmd_13",
+      "name": "查看 jar 内指定类的字节码",
+      "command": "javap -c -p -cp target/app.jar com.example.Main",
+      "description": "反编译查看 class 方法字节码",
+      "categoryId": "cat_dev",
+      "tags": [
+        "java",
+        "调试"
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-24T14:36:39.473Z",
+      "updatedAt": "2026-12-24T14:36:39.473Z"
+    },
+    {
+      "id": "cmd_14",
+      "name": "测试端口连通性",
+      "command": "curl -v telnet://127.0.0.1:8686",
+      "description": "快速判断目标主机端口是否可连接",
+      "categoryId": "cat_net",
+      "tags": [
+        "curl",
+        "端口"
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-24T14:36:39.473Z",
+      "updatedAt": "2026-12-24T14:36:39.473Z"
+    },
+    {
+      "id": "cmd_15",
+      "name": "追踪路由跳数",
+      "command": "tracert 8.8.8.8",
+      "description": "Windows 下追踪网络路由路径",
+      "categoryId": "cat_net",
+      "tags": [
+        "网络",
+        "windows"
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null,
+      "createdAt": "2026-12-24T14:36:39.473Z",
+      "updatedAt": "2026-12-24T14:36:39.473Z"
+    }
+  ]
+}

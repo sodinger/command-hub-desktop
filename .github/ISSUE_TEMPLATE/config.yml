@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 邮件联系作者
+    url: mailto:396732521@qq.com
+    about: 不便在 Issue 中公开的问题可直接邮件联系

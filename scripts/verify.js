@@ -3,7 +3,11 @@ const { app, BrowserWindow, clipboard } = require('electron');
 const os = require('os');
 const path = require('path');
 const fs = require('fs');
-const { registerIpc } = require('../ipc');
+const { registerIpc, loadInitialData } = require('../ipc');
+const initialData = loadInitialData();
+const initialCmdCount = initialData.commands.length;
+const initialCatCount = initialData.categories.length + (initialData.categories.some((c) => c.id === 'cat_uncategorized') ? 0 : 1);
+const initialFavoriteCount = initialData.commands.filter((c) => c.favorite).length + 1;
 
 // 使用系统临时目录，避免自检残留污染项目目录
 const tmpData = path.join(os.tmpdir(), 'command-hub-verify-' + process.pid);
@@ -52,6 +56,7 @@ app.whenReady().then(async () => {
     out.footerEmailHref = document.querySelector('#meta-email-link') ? document.querySelector('#meta-email-link').getAttribute('href') : '';
     out.hasImportHelpBtn = !!document.querySelector('#btn-import-help');
     out.footerFixed = !!(footer && footer.getBoundingClientRect().bottom <= window.innerHeight + 1 && getComputedStyle(footer).flexShrink === '0');
+    out.footerLines = footer ? footer.querySelectorAll('.meta-line').length : 0;
 
     // 录入命令
     document.querySelector('#btn-new-command').click();
@@ -211,8 +216,17 @@ app.whenReady().then(async () => {
       title: document.querySelector('#modal-title').textContent,
       body: document.querySelector('#modal-body').textContent,
       wide: document.querySelector('#modal').classList.contains('wide'),
-      cancelHidden: !document.querySelector('#modal-cancel')
+      cancelHidden: !document.querySelector('#modal-cancel'),
+      sampleText: document.querySelector('.sample-json') ? document.querySelector('.sample-json').textContent : '',
+      hasCopySample: !!document.querySelector('#btn-copy-sample')
     };
+    let sampleValid = false;
+    try {
+      const parsed = JSON.parse(out.sampleText);
+      sampleValid = Array.isArray(parsed.categories) && Array.isArray(parsed.commands)
+        && parsed.categories.length > 0 && parsed.commands.length > 0;
+    } catch (_) {}
+    out.sampleValid = sampleValid;
     document.querySelector('#modal-confirm').click();
     out.closed = document.querySelector('#modal-mask').classList.contains('hidden');
     return out;
@@ -221,17 +235,17 @@ app.whenReady().then(async () => {
   const savedAfterBg = fs.existsSync(dataPath) ? JSON.parse(fs.readFileSync(dataPath, 'utf8')) : null;
 
   const checks = [
-    ['初始命令数 15', result.cards === 15],
-    ['初始分类数 7（含未分类）', result.cats === 7],
+    ['初始命令数与发布数据一致', result.cards === initialCmdCount],
+    ['初始分类数（含未分类）', result.cats === initialCatCount],
     ['初始视图标题', result.title === '全部命令'],
     ['录入表单可打开', result.formOpen === true],
     ['标签回车添加', result.formTagAdded === true],
-    ['录入后命令数 16', result.cardsAfterCreate === 16],
+    ['录入后命令数 +1', result.cardsAfterCreate === initialCmdCount + 1],
     ['详情显示新命令', result.detailTitle === '验证测试命令'],
-    ['收藏计数更新', result.favoriteViewCount === '4'],
+    ['收藏计数更新', result.favoriteViewCount === String(initialFavoriteCount)],
     ['搜索过滤生效', result.cardsAfterSearch === 1],
     ['剪贴板复制正确', !clipboardAvailable || clip === 'echo verify-ok'],
-    ['新建分类生效', result.catsAfterCreate === 8 && result.viewAfterCreate === '验证分类'],
+    ['新建分类生效', result.catsAfterCreate === initialCatCount + 1 && result.viewAfterCreate === '验证分类'],
     ['参数编辑无插入按钮', paramResult.hasInsertButton === false],
     ['参数不改动命令内容', paramResult.commandBefore === 'echo verify-ok' && paramResult.commandAfter === 'echo verify-ok'],
     ['man 风格参数清单展示', paramResult.paramRows === 1 && paramResult.paramBadge >= 1 && paramResult.paramTitle === '参数：'],
@@ -244,13 +258,14 @@ app.whenReady().then(async () => {
     ['详情命令保留换行', multilineResult.preText === 'echo line1\necho line2' && multilineResult.preWhiteSpace === 'pre-wrap' && multilineResult.preLines >= 2],
     ['详情用途说明保留换行', multilineResult.descText === '第一行说明\n第二行说明' && multilineResult.descWhiteSpace === 'pre-wrap' && multilineResult.descLines >= 2],
     ['列表命令与说明保留换行', multilineResult.cardCodeWhiteSpace === 'pre-line' && multilineResult.cardDescWhiteSpace === 'pre-line' && multilineResult.cardCodeLines >= 2 && multilineResult.cardDescLines >= 2],
-    ['中间栏底部固定信息栏', result.footerFixed === true && result.footerText.includes('Sodinger') && result.footerText.includes('2026-12-31') && result.footerVersion === 'v1.0.0' && result.footerUrl === 'https://github.com/sodinger/command-hub-desktop'],
+    ['中间栏底部固定信息栏（两行）', result.footerFixed === true && result.footerLines === 2 && result.footerText.includes('Sodinger') && result.footerText.includes('2026-12-31') && result.footerVersion === 'v1.0.0' && result.footerUrl === 'https://github.com/sodinger/command-hub-desktop'],
     ['背景色快捷按钮位于主题按钮左侧', bgResult.count === 5 && bgResult.beforeTheme === true],
     ['切换背景色生效并高亮', bgResult.navyBg === 'navy' && bgResult.navyActive === true && bgResult.navyBgColor === '#0a1120'],
     ['主题切换保留背景预设', bgResult.themeAfterToggle === 'light' && bgResult.bgKeptAfterTheme === 'navy' && bgResult.navyLightBgColor === '#e9f0fa'],
     ['背景色设置持久化', bgResult.restoredBg === 'default' && !!(savedAfterBg && savedAfterBg.settings && savedAfterBg.settings.bg === 'default')],
     ['底部显示作者联系方式', result.footerEmail.includes('396732521@qq.com') && result.footerEmailHref === 'mailto:396732521@qq.com'],
     ['导入说明弹窗可打开并关闭', result.hasImportHelpBtn === true && helpResult.title === '导入说明' && helpResult.wide === true && helpResult.cancelHidden === true && helpResult.body.includes('合并规则') && helpResult.body.includes('Ctrl+I') && helpResult.closed === true],
+    ['导入说明含可解析 JSON 示例与复制按钮', helpResult.sampleValid === true && helpResult.hasCopySample === true],
     ['无渲染控制台错误', errors.length === 0]
   ];
 

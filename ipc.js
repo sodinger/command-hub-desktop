@@ -8,12 +8,24 @@ function getDataFile() {
   return path.join(app.getPath('userData'), 'command-hub-data.json');
 }
 
+// 随项目/安装包发布的初始命令库；读取失败时回退到代码内置示例数据
+function loadInitialData() {
+  const bundled = path.join(__dirname, 'command-hub-data.json');
+  try {
+    const parsed = JSON.parse(fs.readFileSync(bundled, 'utf8'));
+    if (parsed && Array.isArray(parsed.categories) && Array.isArray(parsed.commands)) {
+      return parsed;
+    }
+  } catch (_) {}
+  return buildSeedData();
+}
+
 function ensureDataFile() {
   const dir = app.getPath('userData');
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
   const file = getDataFile();
   if (!fs.existsSync(file)) {
-    fs.writeFileSync(file, JSON.stringify(buildSeedData(), null, 2), 'utf8');
+    fs.writeFileSync(file, JSON.stringify(loadInitialData(), null, 2), 'utf8');
   }
   return file;
 }
@@ -29,9 +41,9 @@ function readData() {
     return parsed;
   } catch (err) {
     try { fs.copyFileSync(file, file + '.broken-' + Date.now()); } catch (_) {}
-    const seed = buildSeedData();
-    fs.writeFileSync(file, JSON.stringify(seed, null, 2), 'utf8');
-    return seed;
+    const initial = loadInitialData();
+    fs.writeFileSync(file, JSON.stringify(initial, null, 2), 'utf8');
+    return initial;
   }
 }
 
@@ -106,4 +118,4 @@ function registerIpc({ getWindow, getMaximized }) {
   ipcMain.handle('app:info', () => ({ version: pkg.version, dataPath: getDataFile() }));
 }
 
-module.exports = { registerIpc, ensureDataFile, readData, writeData };
+module.exports = { registerIpc, ensureDataFile, readData, writeData, loadInitialData };

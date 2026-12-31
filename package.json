@@ -1,10 +1,18 @@
 {
   "name": "command-hub-desktop",
   "version": "1.0.0",
-  "description": "命令管理工具桌面客户端 - 分类管理、命令录入、搜索与一键复制",
+  "description": "命令管理工具桌面客户端 - 分类管理、命令录入、参数选项、搜索与一键复制",
   "main": "main.js",
-  "author": "Command Hub",
+  "author": "Sodinger <396732521@qq.com>",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sodinger/command-hub-desktop.git"
+  },
+  "homepage": "https://github.com/sodinger/command-hub-desktop#readme",
+  "bugs": {
+    "url": "https://github.com/sodinger/command-hub-desktop/issues"
+  },
   "scripts": {
     "start": "node scripts/start.js",
     "dev": "node scripts/start.js --dev",
@@ -23,6 +31,7 @@
       "preload.js",
       "ipc.js",
       "seed.js",
+      "command-hub-data.json",
       "renderer/**/*",
       "assets/**/*",
       "package.json"
