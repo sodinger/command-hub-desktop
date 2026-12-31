@@ -18,5 +18,6 @@
 - 中间栏底部固定信息栏（两行）：作者、版本、发布日期、联系方式、Git 地址与导入说明入口
 - 开发模式自动重载（`npm run dev`）、32 项自动化功能自检（`npm run verify`）、Windows 单文件便携版打包（`npm run build`）
 - 随项目发布 `command-hub-data.json` 作为首次启动的初始命令库
+- 新增 11 套专题命令导入库（npm、Git、Docker、Kubernetes、Windows、WSL、Maven、网络诊断、Redis、ZooKeeper、Kafka），共 131 个分类、1230 条命令、338 条 man 风格参数说明；所有数据文件统一放在 `data/` 目录，README 提供完整分类总览，并随 v1.0.0 Release 一起发布
 
 [1.0.0]: https://github.com/sodinger/command-hub-desktop/releases/tag/v1.0.0

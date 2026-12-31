@@ -10,7 +10,7 @@ function getDataFile() {
 
 // 随项目/安装包发布的初始命令库；读取失败时回退到代码内置示例数据
 function loadInitialData() {
-  const bundled = path.join(__dirname, 'command-hub-data.json');
+  const bundled = path.join(__dirname, 'data', 'command-hub-data.json');
   try {
     const parsed = JSON.parse(fs.readFileSync(bundled, 'utf8'));
     if (parsed && Array.isArray(parsed.categories) && Array.isArray(parsed.commands)) {

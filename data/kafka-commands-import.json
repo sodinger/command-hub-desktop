@@ -1,0 +1,1992 @@
+{
+  "version": 1,
+  "settings": {
+    "theme": "light",
+    "bg": "forest"
+  },
+  "categories": [
+    {
+      "id": "cat_kafka_hub",
+      "name": "Kafka 常用命令",
+      "parentId": null,
+      "order": 10,
+      "color": "#231f20"
+    },
+    {
+      "id": "cat_kafka_hub_server",
+      "name": "服务端启动与配置",
+      "parentId": "cat_kafka_hub",
+      "order": 0,
+      "color": "#231f20"
+    },
+    {
+      "id": "cat_kafka_hub_topic",
+      "name": "Topic 管理",
+      "parentId": "cat_kafka_hub",
+      "order": 1,
+      "color": "#f97316"
+    },
+    {
+      "id": "cat_kafka_hub_produce",
+      "name": "生产与消费调试",
+      "parentId": "cat_kafka_hub",
+      "order": 2,
+      "color": "#fbbf24"
+    },
+    {
+      "id": "cat_kafka_hub_group",
+      "name": "Consumer Group 管理",
+      "parentId": "cat_kafka_hub",
+      "order": 3,
+      "color": "#84cc16"
+    },
+    {
+      "id": "cat_kafka_hub_partition",
+      "name": "分区、副本与负载均衡",
+      "parentId": "cat_kafka_hub",
+      "order": 4,
+      "color": "#22c55e"
+    },
+    {
+      "id": "cat_kafka_hub_config",
+      "name": "动态配置与限流",
+      "parentId": "cat_kafka_hub",
+      "order": 5,
+      "color": "#14b8a6"
+    },
+    {
+      "id": "cat_kafka_hub_acl",
+      "name": "ACL 权限与安全",
+      "parentId": "cat_kafka_hub",
+      "order": 6,
+      "color": "#06b6d4"
+    },
+    {
+      "id": "cat_kafka_hub_perf",
+      "name": "性能压测",
+      "parentId": "cat_kafka_hub",
+      "order": 7,
+      "color": "#3b82f6"
+    },
+    {
+      "id": "cat_kafka_hub_cluster",
+      "name": "集群、元数据与 Broker 排查",
+      "parentId": "cat_kafka_hub",
+      "order": 8,
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "cat_kafka_hub_trouble",
+      "name": "运维故障排查与清理",
+      "parentId": "cat_kafka_hub",
+      "order": 9,
+      "color": "#ec4899"
+    }
+  ],
+  "commands": [
+    {
+      "id": "cmd_kafka_hub_start",
+      "name": "前台启动 Kafka（KRaft）",
+      "command": "kafka-server-start.sh config/server.properties",
+      "description": "按 server.properties 前台启动，日志直接输出到控制台，首次启动或排查失败时优先使用。",
+      "categoryId": "cat_kafka_hub_server",
+      "tags": [
+        "kafka-server-start",
+        "启动",
+        "kraft"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_start_daemon",
+      "name": "后台守护启动 Kafka",
+      "command": "kafka-server-start.sh -daemon config/server.properties",
+      "description": "以后台守护进程启动，日志写入 logs/server.log；集群模式建议逐台滚动启动。",
+      "categoryId": "cat_kafka_hub_server",
+      "tags": [
+        "kafka-server-start",
+        "daemon"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_stop",
+      "name": "停止 Kafka 服务",
+      "command": "kafka-server-stop.sh",
+      "description": "优雅停止本机 Kafka Broker；⚠️ 集群中避免同时停掉多数节点，防止控制器不可用。",
+      "categoryId": "cat_kafka_hub_server",
+      "tags": [
+        "kafka-server-stop",
+        "停止"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_heap",
+      "name": "指定 JVM 堆内存启动",
+      "command": "KAFKA_HEAP_OPTS=\"-Xms2g -Xmx2g\" kafka-server-start.sh -daemon config/server.properties",
+      "description": "通过环境变量调整 Broker 堆大小，生产环境建议 Xms 与 Xmx 相等，并给页缓存留足内存。",
+      "categoryId": "cat_kafka_hub_server",
+      "tags": [
+        "jvm",
+        "堆内存",
+        "启动"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_kraft_format",
+      "name": "格式化 KRaft 存储目录",
+      "command": "kafka-storage.sh format -t <cluster-id> -c config/server.properties",
+      "description": "KRaft 模式首次启动前必须执行；cluster-id 由 kafka-storage.sh random-uuid 生成，同一集群所有节点必须用同一个 ID。",
+      "categoryId": "cat_kafka_hub_server",
+      "tags": [
+        "kraft",
+        "format",
+        "初始化"
+      ],
+      "params": [
+        {
+          "name": "random-uuid",
+          "desc": "生成新的集群 ID"
+        },
+        {
+          "name": "format -t <id> -c <config>",
+          "desc": "用指定 ID 格式化 log.dirs"
+        },
+        {
+          "name": "format -t <id> -c <config> --ignore-formatted",
+          "desc": "忽略已格式化目录（谨慎）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_kraft_uuid",
+      "name": "生成 KRaft 集群 ID",
+      "command": "kafka-storage.sh random-uuid",
+      "description": "生成用于 kafka-storage.sh format 的集群唯一标识。",
+      "categoryId": "cat_kafka_hub_server",
+      "tags": [
+        "kraft",
+        "uuid"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_server_cfg",
+      "name": "查看关键 Broker 配置",
+      "command": "grep -E \"^(node.id|process.roles|listeners|advertised.listeners|log.dirs|num.partitions|default.replication.factor)\" config/server.properties",
+      "description": "快速核对节点 ID、角色、监听地址、数据目录与默认分区/副本数。",
+      "categoryId": "cat_kafka_hub_server",
+      "tags": [
+        "server.properties",
+        "配置"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_log_tail",
+      "name": "查看 Broker 运行日志",
+      "command": "tail -f logs/server.log",
+      "description": "实时跟踪 Broker 日志，排查启动失败、Controller 切换、Rebalance 与分区异常。",
+      "categoryId": "cat_kafka_hub_server",
+      "tags": [
+        "日志",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_port",
+      "name": "检查 9092 端口监听",
+      "command": "ss -tlnp | grep 9092",
+      "description": "确认 Broker 客户端端口已监听；Windows 对应 netstat -ano | findstr :9092。",
+      "categoryId": "cat_kafka_hub_server",
+      "tags": [
+        "端口",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_topics_list",
+      "name": "列出所有 Topic",
+      "command": "kafka-topics.sh --bootstrap-server 127.0.0.1:9092 --list",
+      "description": "列出当前集群全部 Topic；加 --exclude-internal 可过滤 __consumer_offsets 等内部 Topic。",
+      "categoryId": "cat_kafka_hub_topic",
+      "tags": [
+        "topics",
+        "list"
+      ],
+      "params": [
+        {
+          "name": "--bootstrap-server <host:port>",
+          "desc": "Kafka 2.2+ 直连 Broker 地址（推荐），可逗号分隔多个"
+        },
+        {
+          "name": "--zookeeper <host:2181>",
+          "desc": "旧版通过 ZooKeeper 操作元数据（Kafka 3.x 起逐步废弃）"
+        },
+        {
+          "name": "--command-config <file>",
+          "desc": "指定客户端认证配置文件（SASL / SSL）"
+        },
+        {
+          "name": "--timeout <ms>",
+          "desc": "请求超时毫秒数"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_topics_create",
+      "name": "创建 Topic",
+      "command": "kafka-topics.sh --bootstrap-server 127.0.0.1:9092 --create --topic order-events --partitions 3 --replication-factor 1",
+      "description": "创建名为 order-events 的 Topic（3 分区 1 副本）；生产环境副本数建议 ≥3 且不超过可用 Broker 数。",
+      "categoryId": "cat_kafka_hub_topic",
+      "tags": [
+        "topics",
+        "create"
+      ],
+      "params": [
+        {
+          "name": "--create",
+          "desc": "创建新 Topic"
+        },
+        {
+          "name": "--list",
+          "desc": "列出所有 Topic"
+        },
+        {
+          "name": "--describe",
+          "desc": "查看分区、副本与 ISR 详情"
+        },
+        {
+          "name": "--delete",
+          "desc": "删除 Topic（需 delete.topic.enable=true）"
+        },
+        {
+          "name": "--alter",
+          "desc": "修改分区数或 Topic 级配置"
+        },
+        {
+          "name": "--partitions <n>",
+          "desc": "分区数量，决定并行度，通常只能增加不能减少"
+        },
+        {
+          "name": "--replication-factor <n>",
+          "desc": "副本数，不能超过可用 Broker 数"
+        },
+        {
+          "name": "--topic <name>",
+          "desc": "指定 Topic 名称"
+        },
+        {
+          "name": "--if-not-exists / --if-exists",
+          "desc": "创建/删除时避免报错"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_topics_describe",
+      "name": "查看 Topic 分区与副本详情",
+      "command": "kafka-topics.sh --bootstrap-server 127.0.0.1:9092 --describe --topic order-events",
+      "description": "输出每个分区的 Leader、副本列表（Replicas）与同步副本（ISR）；ISR 缺失副本通常意味着有 Broker 宕机或同步滞后。",
+      "categoryId": "cat_kafka_hub_topic",
+      "tags": [
+        "topics",
+        "describe"
+      ],
+      "params": [
+        {
+          "name": "--create",
+          "desc": "创建新 Topic"
+        },
+        {
+          "name": "--list",
+          "desc": "列出所有 Topic"
+        },
+        {
+          "name": "--describe",
+          "desc": "查看分区、副本与 ISR 详情"
+        },
+        {
+          "name": "--delete",
+          "desc": "删除 Topic（需 delete.topic.enable=true）"
+        },
+        {
+          "name": "--alter",
+          "desc": "修改分区数或 Topic 级配置"
+        },
+        {
+          "name": "--partitions <n>",
+          "desc": "分区数量，决定并行度，通常只能增加不能减少"
+        },
+        {
+          "name": "--replication-factor <n>",
+          "desc": "副本数，不能超过可用 Broker 数"
+        },
+        {
+          "name": "--topic <name>",
+          "desc": "指定 Topic 名称"
+        },
+        {
+          "name": "--if-not-exists / --if-exists",
+          "desc": "创建/删除时避免报错"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_topics_describe_all",
+      "name": "查看全部 Topic 详情",
+      "command": "kafka-topics.sh --bootstrap-server 127.0.0.1:9092 --describe",
+      "description": "不加 --topic 时输出所有 Topic 的分区分布，配合 grep \"Leader: -1\" 可快速找出无 Leader 分区。",
+      "categoryId": "cat_kafka_hub_topic",
+      "tags": [
+        "topics",
+        "describe"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_topics_alter_partitions",
+      "name": "增加 Topic 分区数",
+      "command": "kafka-topics.sh --bootstrap-server 127.0.0.1:9092 --alter --topic order-events --partitions 6",
+      "description": "把分区数从 3 增至 6；⚠️ 分区只能增不能减，且增加分区会改变按 Key 的哈希路由，可能打乱 Key 与分区的原有顺序。",
+      "categoryId": "cat_kafka_hub_topic",
+      "tags": [
+        "topics",
+        "alter",
+        "扩容"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_topics_delete",
+      "name": "删除 Topic（危险）",
+      "command": "kafka-topics.sh --bootstrap-server 127.0.0.1:9092 --delete --topic order-events",
+      "description": "⚠️ 删除 Topic 及其全部消息且不可恢复；需 delete.topic.enable=true，执行前务必确认 Topic 名称与备份需求。",
+      "categoryId": "cat_kafka_hub_topic",
+      "tags": [
+        "topics",
+        "delete",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_topics_under_replicated",
+      "name": "查找副本不足的分区",
+      "command": "kafka-topics.sh --bootstrap-server 127.0.0.1:9092 --describe --under-replicated-partitions",
+      "description": "列出所有 ISR 小于副本数的分区，是集群健康巡检的核心命令。",
+      "categoryId": "cat_kafka_hub_topic",
+      "tags": [
+        "topics",
+        "巡检",
+        "副本"
+      ],
+      "params": [
+        {
+          "name": "--under-replicated-partitions",
+          "desc": "只显示副本不同步的分区"
+        },
+        {
+          "name": "--unavailable-partitions",
+          "desc": "只显示 Leader 不可用（Leader: -1）的分区"
+        },
+        {
+          "name": "--at-min-isr-partitions",
+          "desc": "只显示 ISR 达到最小值的分区"
+        },
+        {
+          "name": "--exclude-internal",
+          "desc": "排除内部 Topic"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_topics_unavailable",
+      "name": "查找无 Leader 分区",
+      "command": "kafka-topics.sh --bootstrap-server 127.0.0.1:9092 --describe --unavailable-partitions",
+      "description": "列出 Leader 为 -1 的分区，这类分区无法读写，需尽快恢复副本或选举 Leader。",
+      "categoryId": "cat_kafka_hub_topic",
+      "tags": [
+        "topics",
+        "巡检",
+        "leader"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_topics_config",
+      "name": "查看 Topic 级配置",
+      "command": "kafka-configs.sh --bootstrap-server 127.0.0.1:9092 --entity-type topics --entity-name order-events --describe",
+      "description": "查看 retention.ms、retention.bytes、cleanup.policy、max.message.bytes 等 Topic 覆盖配置。",
+      "categoryId": "cat_kafka_hub_topic",
+      "tags": [
+        "topics",
+        "config"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_console_producer",
+      "name": "命令行发送消息",
+      "command": "kafka-console-producer.sh --bootstrap-server 127.0.0.1:9092 --topic order-events",
+      "description": "进入交互输入模式，每行作为一条消息发送到 Topic，Ctrl+D / Ctrl+C 退出。",
+      "categoryId": "cat_kafka_hub_produce",
+      "tags": [
+        "producer",
+        "发送"
+      ],
+      "params": [
+        {
+          "name": "--topic <name>",
+          "desc": "目标 Topic"
+        },
+        {
+          "name": "--bootstrap-server <host:port>",
+          "desc": "Broker 地址"
+        },
+        {
+          "name": "--property parse.key=true",
+          "desc": "启用按 Key 发送，输入格式为 key<TAB>value"
+        },
+        {
+          "name": "--property key.separator=:",
+          "desc": "指定 Key 与 Value 的分隔符（默认 TAB）"
+        },
+        {
+          "name": "--property \"key.serializer=...\"",
+          "desc": "自定义序列化器"
+        },
+        {
+          "name": "--compression-codec <gzip|snappy|lz4|zstd>",
+          "desc": "消息压缩算法"
+        },
+        {
+          "name": "--max-block-ms <ms>",
+          "desc": "缓冲满时发送消息的最大阻塞时间"
+        },
+        {
+          "name": "--request-required-acks <0|1|all>",
+          "desc": "写入确认级别，all 最可靠"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_producer_key",
+      "name": "按 Key 发送消息",
+      "command": "kafka-console-producer.sh --bootstrap-server 127.0.0.1:9092 --topic order-events --property parse.key=true --property key.separator=:",
+      "description": "输入格式如 order-1001:{\"status\":\"paid\"}，相同 Key 的消息保证进入同一分区并保持顺序。",
+      "categoryId": "cat_kafka_hub_produce",
+      "tags": [
+        "producer",
+        "key",
+        "顺序"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_producer_echo",
+      "name": "单行快捷发送测试消息",
+      "command": "echo \"hello-kafka\" | kafka-console-producer.sh --bootstrap-server 127.0.0.1:9092 --topic order-events",
+      "description": "通过管道一次性发送一条消息，适合脚本探活或 CI 自测。",
+      "categoryId": "cat_kafka_hub_produce",
+      "tags": [
+        "producer",
+        "脚本"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_console_consumer",
+      "name": "实时消费最新消息",
+      "command": "kafka-console-consumer.sh --bootstrap-server 127.0.0.1:9092 --topic order-events",
+      "description": "从当前最新位点开始持续打印消息，Ctrl+C 退出；不传 --group 时不会提交 offset。",
+      "categoryId": "cat_kafka_hub_produce",
+      "tags": [
+        "consumer",
+        "消费"
+      ],
+      "params": [
+        {
+          "name": "--topic <name>",
+          "desc": "消费的 Topic"
+        },
+        {
+          "name": "--bootstrap-server <host:port>",
+          "desc": "Broker 地址"
+        },
+        {
+          "name": "--from-beginning",
+          "desc": "从最早位点开始消费（无已提交 offset 时）"
+        },
+        {
+          "name": "--group <id>",
+          "desc": "指定消费组以提交 offset"
+        },
+        {
+          "name": "--partition <n>",
+          "desc": "只消费指定分区"
+        },
+        {
+          "name": "--offset <earliest|latest|n>",
+          "desc": "从指定 offset 或位置开始"
+        },
+        {
+          "name": "--max-messages <n>",
+          "desc": "消费指定条数后自动退出"
+        },
+        {
+          "name": "--property print.key=true",
+          "desc": "同时打印消息 Key"
+        },
+        {
+          "name": "--property print.timestamp=true",
+          "desc": "同时打印消息时间戳"
+        },
+        {
+          "name": "--property key.separator=:",
+          "desc": "Key 与 Value 的输出分隔符"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_consumer_beginning",
+      "name": "从最早消息开始消费",
+      "command": "kafka-console-consumer.sh --bootstrap-server 127.0.0.1:9092 --topic order-events --from-beginning",
+      "description": "读取 Topic 中保留的全部历史消息，用于验证数据是否成功写入。",
+      "categoryId": "cat_kafka_hub_produce",
+      "tags": [
+        "consumer",
+        "from-beginning"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_consumer_group",
+      "name": "以指定消费组消费",
+      "command": "kafka-console-consumer.sh --bootstrap-server 127.0.0.1:9092 --topic order-events --group debug-group --from-beginning",
+      "description": "提交 offset 到 debug-group，可用 kafka-consumer-groups.sh --describe 查看该组的 LAG 与位点。",
+      "categoryId": "cat_kafka_hub_produce",
+      "tags": [
+        "consumer",
+        "group"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_consumer_max",
+      "name": "消费指定条数后退出",
+      "command": "kafka-console-consumer.sh --bootstrap-server 127.0.0.1:9092 --topic order-events --from-beginning --max-messages 10 --timeout-ms 5000",
+      "description": "取 10 条消息或 5 秒超时后自动退出，不会挂住脚本。",
+      "categoryId": "cat_kafka_hub_produce",
+      "tags": [
+        "consumer",
+        "脚本"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_consumer_detail",
+      "name": "打印 Key、时间戳与分区",
+      "command": "kafka-console-consumer.sh --bootstrap-server 127.0.0.1:9092 --topic order-events --from-beginning --property print.key=true --property print.timestamp=true --property print.partition=true",
+      "description": "输出时间戳、分区、Key 与 Value，排查消息路由与顺序问题。",
+      "categoryId": "cat_kafka_hub_produce",
+      "tags": [
+        "consumer",
+        "调试"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_verifiable_producer",
+      "name": "可验证生产者（带序号与时间戳）",
+      "command": "kafka-verifiable-producer.sh --bootstrap-server 127.0.0.1:9092 --topic order-events --max-messages 100",
+      "description": "发送带递增序号的消息并输出 JSON，配合 kafka-verifiable-consumer.sh 可验证端到端无丢失、无重复、顺序正确。",
+      "categoryId": "cat_kafka_hub_produce",
+      "tags": [
+        "producer",
+        "验证"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_verifiable_consumer",
+      "name": "可验证消费者",
+      "command": "kafka-verifiable-consumer.sh --bootstrap-server 127.0.0.1:9092 --topic order-events --group-id verify-group",
+      "description": "消费 kafka-verifiable-producer 发出的消息，逐条输出 offset 与序号，验证消息完整性。",
+      "categoryId": "cat_kafka_hub_produce",
+      "tags": [
+        "consumer",
+        "验证"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_groups_list",
+      "name": "列出所有 Consumer Group",
+      "command": "kafka-consumer-groups.sh --bootstrap-server 127.0.0.1:9092 --list",
+      "description": "列出当前集群所有消费组名称，排查消费组是否创建成功或误建测试组。",
+      "categoryId": "cat_kafka_hub_group",
+      "tags": [
+        "consumer-groups",
+        "list"
+      ],
+      "params": [
+        {
+          "name": "--list",
+          "desc": "列出所有 Consumer Group"
+        },
+        {
+          "name": "--describe --group <id>",
+          "desc": "查看组内成员、分区分配与 LAG"
+        },
+        {
+          "name": "--members --group <id>",
+          "desc": "查看成员 ID、客户端 IP 与订阅 Topic"
+        },
+        {
+          "name": "--state --group <id>",
+          "desc": "查看组状态：Stable / PreparingRebalance / Empty / Dead"
+        },
+        {
+          "name": "--delete --group <id>",
+          "desc": "删除消费组及其 offset（需组为空）"
+        },
+        {
+          "name": "--reset-offsets",
+          "desc": "重置消费位点（须配合 --execute 或 --dry-run）"
+        },
+        {
+          "name": "--dry-run",
+          "desc": "仅预览重置方案，不实际修改（强烈建议先执行）"
+        },
+        {
+          "name": "--execute",
+          "desc": "真正执行位点重置"
+        },
+        {
+          "name": "--to-earliest / --to-latest",
+          "desc": "重置到最早 / 最新位点"
+        },
+        {
+          "name": "--to-offset <n>",
+          "desc": "重置到指定 offset"
+        },
+        {
+          "name": "--shift-by <n>",
+          "desc": "相对当前位点前移/后移 N 条"
+        },
+        {
+          "name": "--to-datetime <yyyy-MM-ddTHH:mm:ss>",
+          "desc": "重置到指定时间之后的位点"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_groups_describe",
+      "name": "查看消费组 LAG 与位点",
+      "command": "kafka-consumer-groups.sh --bootstrap-server 127.0.0.1:9092 --describe --group order-service",
+      "description": "输出每个分区的 CURRENT-OFFSET、LOG-END-OFFSET、LAG 与 CONSUMER-ID；⚠️ LAG 持续上涨说明消费能力不足或消费者卡住。",
+      "categoryId": "cat_kafka_hub_group",
+      "tags": [
+        "consumer-groups",
+        "describe",
+        "lag"
+      ],
+      "params": [
+        {
+          "name": "--list",
+          "desc": "列出所有 Consumer Group"
+        },
+        {
+          "name": "--describe --group <id>",
+          "desc": "查看组内成员、分区分配与 LAG"
+        },
+        {
+          "name": "--members --group <id>",
+          "desc": "查看成员 ID、客户端 IP 与订阅 Topic"
+        },
+        {
+          "name": "--state --group <id>",
+          "desc": "查看组状态：Stable / PreparingRebalance / Empty / Dead"
+        },
+        {
+          "name": "--delete --group <id>",
+          "desc": "删除消费组及其 offset（需组为空）"
+        },
+        {
+          "name": "--reset-offsets",
+          "desc": "重置消费位点（须配合 --execute 或 --dry-run）"
+        },
+        {
+          "name": "--dry-run",
+          "desc": "仅预览重置方案，不实际修改（强烈建议先执行）"
+        },
+        {
+          "name": "--execute",
+          "desc": "真正执行位点重置"
+        },
+        {
+          "name": "--to-earliest / --to-latest",
+          "desc": "重置到最早 / 最新位点"
+        },
+        {
+          "name": "--to-offset <n>",
+          "desc": "重置到指定 offset"
+        },
+        {
+          "name": "--shift-by <n>",
+          "desc": "相对当前位点前移/后移 N 条"
+        },
+        {
+          "name": "--to-datetime <yyyy-MM-ddTHH:mm:ss>",
+          "desc": "重置到指定时间之后的位点"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_groups_members",
+      "name": "查看消费组成员",
+      "command": "kafka-consumer-groups.sh --bootstrap-server 127.0.0.1:9092 --members --group order-service --verbose",
+      "description": "查看成员 ID、客户端 IP、订阅 Topic 与分区分配，排查实例数变化引发的频繁 Rebalance。",
+      "categoryId": "cat_kafka_hub_group",
+      "tags": [
+        "consumer-groups",
+        "members"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_groups_state",
+      "name": "查看消费组状态",
+      "command": "kafka-consumer-groups.sh --bootstrap-server 127.0.0.1:9092 --state --group order-service",
+      "description": "输出 Stable / Empty / PreparingRebalance / CompletingRebalance / Dead，判断消费组是否处于持续 Rebalance。",
+      "categoryId": "cat_kafka_hub_group",
+      "tags": [
+        "consumer-groups",
+        "state"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_groups_delete",
+      "name": "删除消费组（危险）",
+      "command": "kafka-consumer-groups.sh --bootstrap-server 127.0.0.1:9092 --delete --group debug-group",
+      "description": "⚠️ 删除消费组及其已提交 offset，之后重启消费端会从 earliest/latest 重新消费，可能造成大量重复处理。",
+      "categoryId": "cat_kafka_hub_group",
+      "tags": [
+        "consumer-groups",
+        "delete",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_offsets_dryrun",
+      "name": "预览重置位点（安全）",
+      "command": "kafka-consumer-groups.sh --bootstrap-server 127.0.0.1:9092 --group order-service --topic order-events --reset-offsets --to-earliest --dry-run",
+      "description": "⚠️ 先加 --dry-run 预览将要重置到的 offset，确认无误后再把 --dry-run 换成 --execute；执行前消费者必须停止。",
+      "categoryId": "cat_kafka_hub_group",
+      "tags": [
+        "reset-offsets",
+        "dry-run"
+      ],
+      "params": [
+        {
+          "name": "--list",
+          "desc": "列出所有 Consumer Group"
+        },
+        {
+          "name": "--describe --group <id>",
+          "desc": "查看组内成员、分区分配与 LAG"
+        },
+        {
+          "name": "--members --group <id>",
+          "desc": "查看成员 ID、客户端 IP 与订阅 Topic"
+        },
+        {
+          "name": "--state --group <id>",
+          "desc": "查看组状态：Stable / PreparingRebalance / Empty / Dead"
+        },
+        {
+          "name": "--delete --group <id>",
+          "desc": "删除消费组及其 offset（需组为空）"
+        },
+        {
+          "name": "--reset-offsets",
+          "desc": "重置消费位点（须配合 --execute 或 --dry-run）"
+        },
+        {
+          "name": "--dry-run",
+          "desc": "仅预览重置方案，不实际修改（强烈建议先执行）"
+        },
+        {
+          "name": "--execute",
+          "desc": "真正执行位点重置"
+        },
+        {
+          "name": "--to-earliest / --to-latest",
+          "desc": "重置到最早 / 最新位点"
+        },
+        {
+          "name": "--to-offset <n>",
+          "desc": "重置到指定 offset"
+        },
+        {
+          "name": "--shift-by <n>",
+          "desc": "相对当前位点前移/后移 N 条"
+        },
+        {
+          "name": "--to-datetime <yyyy-MM-ddTHH:mm:ss>",
+          "desc": "重置到指定时间之后的位点"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_offsets_earliest",
+      "name": "重置位点至最早",
+      "command": "kafka-consumer-groups.sh --bootstrap-server 127.0.0.1:9092 --group order-service --topic order-events --reset-offsets --to-earliest --execute",
+      "description": "⚠️ 会让消费组重放全部历史消息，务必评估重复消费影响并在停服窗口执行。",
+      "categoryId": "cat_kafka_hub_group",
+      "tags": [
+        "reset-offsets",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_offsets_latest",
+      "name": "跳过积压至最新位点",
+      "command": "kafka-consumer-groups.sh --bootstrap-server 127.0.0.1:9092 --group order-service --topic order-events --reset-offsets --to-latest --execute",
+      "description": "⚠️ 直接丢弃未消费的 LAG 积压，消息不会被重新消费，仅在明确允许丢弃时执行。",
+      "categoryId": "cat_kafka_hub_group",
+      "tags": [
+        "reset-offsets",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_offsets_datetime",
+      "name": "按时间重置位点",
+      "command": "kafka-consumer-groups.sh --bootstrap-server 127.0.0.1:9092 --group order-service --topic order-events --reset-offsets --to-datetime 2026-12-31T10:00:00 --execute",
+      "description": "把位点重置到指定时间之后的第一条消息，常用于故障恢复「从某时刻重放」。",
+      "categoryId": "cat_kafka_hub_group",
+      "tags": [
+        "reset-offsets",
+        "按时间"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_offsets_shift",
+      "name": "相对当前位点回退 100 条",
+      "command": "kafka-consumer-groups.sh --bootstrap-server 127.0.0.1:9092 --group order-service --topic order-events --reset-offsets --shift-by -100 --execute",
+      "description": "负数表示回退（重放最近 100 条），正数表示向前跳过；执行前先 --dry-run。",
+      "categoryId": "cat_kafka_hub_group",
+      "tags": [
+        "reset-offsets",
+        "回退"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_offsets_all_topics",
+      "name": "重置组内全部 Topic 位点",
+      "command": "kafka-consumer-groups.sh --bootstrap-server 127.0.0.1:9092 --group order-service --reset-offsets --to-earliest --all-topics --execute",
+      "description": "⚠️ 对消费组订阅的所有 Topic 生效，作用范围大，务必先 dry-run 确认。",
+      "categoryId": "cat_kafka_hub_group",
+      "tags": [
+        "reset-offsets",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_reassign_generate_json",
+      "name": "准备待迁移 Topic JSON",
+      "command": "echo '{\"topics\":[{\"topic\":\"order-events\"}],\"version\":1}' > /tmp/topics-to-move.json",
+      "description": "生成 kafka-reassign-partitions.sh --generate 所需的输入文件，可一次指定多个 Topic。",
+      "categoryId": "cat_kafka_hub_partition",
+      "tags": [
+        "reassign",
+        "扩容"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_reassign_generate",
+      "name": "生成分区重分配方案",
+      "command": "kafka-reassign-partitions.sh --bootstrap-server 127.0.0.1:9092 --topics-to-move-json-file /tmp/topics-to-move.json --broker-list \"1,2,3,4\" --generate",
+      "description": "输出「当前分区分配」与「建议重分配方案」两段 JSON；把建议方案另存为 reassign.json，建议加 --throttle 限速。",
+      "categoryId": "cat_kafka_hub_partition",
+      "tags": [
+        "reassign",
+        "generate"
+      ],
+      "params": [
+        {
+          "name": "--generate",
+          "desc": "根据 --topics-to-move-json-file 与 --broker-list 生成重分配方案"
+        },
+        {
+          "name": "--execute",
+          "desc": "按 --reassignment-json-file 执行分区迁移"
+        },
+        {
+          "name": "--verify",
+          "desc": "查看迁移进度与是否完成"
+        },
+        {
+          "name": "--cancel",
+          "desc": "取消正在进行的迁移（Kafka 2.4+）"
+        },
+        {
+          "name": "--throttle <bytes/s>",
+          "desc": "限制迁移带宽，避免影响线上流量"
+        },
+        {
+          "name": "--topics-to-move-json-file <file>",
+          "desc": "待迁移 Topic 清单 JSON"
+        },
+        {
+          "name": "--reassignment-json-file <file>",
+          "desc": "分区重分配方案 JSON"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_reassign_execute",
+      "name": "执行分区迁移（危险）",
+      "command": "kafka-reassign-partitions.sh --bootstrap-server 127.0.0.1:9092 --reassignment-json-file /tmp/reassign.json --execute --throttle 104857600",
+      "description": "⚠️ 按方案迁移分区副本并限流 100MB/s，迁移会占用磁盘与网络 IO，务必在业务低峰执行并持续 --verify。",
+      "categoryId": "cat_kafka_hub_partition",
+      "tags": [
+        "reassign",
+        "execute",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_reassign_verify",
+      "name": "查看分区迁移进度",
+      "command": "kafka-reassign-partitions.sh --bootstrap-server 127.0.0.1:9092 --reassignment-json-file /tmp/reassign.json --verify",
+      "description": "检查每个分区是否迁移完成（Successfully / in progress / failed）；完成后用 --alter 清除 throttle 限速配置。",
+      "categoryId": "cat_kafka_hub_partition",
+      "tags": [
+        "reassign",
+        "verify"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_reassign_cancel",
+      "name": "取消分区迁移",
+      "command": "kafka-reassign-partitions.sh --bootstrap-server 127.0.0.1:9092 --reassignment-json-file /tmp/reassign.json --cancel",
+      "description": "Kafka 2.4+ 支持取消进行中的重分配，之后需确认分区副本状态一致。",
+      "categoryId": "cat_kafka_hub_partition",
+      "tags": [
+        "reassign",
+        "cancel"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_leader_election",
+      "name": "优先副本 Leader 选举",
+      "command": "kafka-leader-election.sh --bootstrap-server 127.0.0.1:9092 --election-type preferred --all-topic-partitions",
+      "description": "把 Leader 切换回首选副本（通常是列表第一个），常用于 broker 重启后均衡各节点 Leader 负载。",
+      "categoryId": "cat_kafka_hub_partition",
+      "tags": [
+        "leader-election",
+        "均衡"
+      ],
+      "params": [
+        {
+          "name": "--election-type preferred",
+          "desc": "仅当首选副本在 ISR 中时触发切换（安全）"
+        },
+        {
+          "name": "--election-type unclean",
+          "desc": "⚠️ 允许非 ISR 副本成为 Leader，可能丢数据，仅应急"
+        },
+        {
+          "name": "--all-topic-partitions",
+          "desc": "对全部 Topic 分区执行"
+        },
+        {
+          "name": "--topic <name>",
+          "desc": "指定 Topic"
+        },
+        {
+          "name": "--partition <n>",
+          "desc": "指定分区"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_leader_unclean",
+      "name": "非干净 Leader 选举（极危险）",
+      "command": "kafka-leader-election.sh --bootstrap-server 127.0.0.1:9092 --election-type unclean --topic order-events --partition 0",
+      "description": "⚠️⚠️ 当分区所有副本都不在 ISR 且无可用 Leader 时的最后手段，可能丢失未同步消息，仅在确认可容忍数据丢失时使用。",
+      "categoryId": "cat_kafka_hub_partition",
+      "tags": [
+        "leader-election",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_clear_throttle",
+      "name": "清除迁移限速配置",
+      "command": "kafka-configs.sh --bootstrap-server 127.0.0.1:9092 --entity-type brokers --entity-default --alter --delete-config leader.replication.throttled.rate,follower.replication.throttled.rate",
+      "description": "分区迁移完成后清除集群级限速，避免持续拖慢正常复制流量。",
+      "categoryId": "cat_kafka_hub_partition",
+      "tags": [
+        "throttle",
+        "清理"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_config_topic_alter",
+      "name": "动态修改 Topic 保留时长",
+      "command": "kafka-configs.sh --bootstrap-server 127.0.0.1:9092 --entity-type topics --entity-name order-events --alter --add-config retention.ms=604800000",
+      "description": "把消息保留期改为 7 天（604800000 毫秒），无需重启 Broker 即时生效。",
+      "categoryId": "cat_kafka_hub_config",
+      "tags": [
+        "configs",
+        "retention"
+      ],
+      "params": [
+        {
+          "name": "--entity-type <topics|brokers|users|clients>",
+          "desc": "配置实体类型"
+        },
+        {
+          "name": "--entity-name <name>",
+          "desc": "实体名称；Broker 默认配置用 --entity-default"
+        },
+        {
+          "name": "--add-config <k=v,k2=v2>",
+          "desc": "新增或覆盖配置"
+        },
+        {
+          "name": "--delete-config <k1,k2>",
+          "desc": "删除覆盖配置，恢复默认值"
+        },
+        {
+          "name": "--describe",
+          "desc": "查看当前生效的覆盖配置"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_config_topic_delete",
+      "name": "恢复 Topic 默认配置",
+      "command": "kafka-configs.sh --bootstrap-server 127.0.0.1:9092 --entity-type topics --entity-name order-events --alter --delete-config retention.ms",
+      "description": "移除 retention.ms 覆盖值，回退到 server.properties 中的默认设置。",
+      "categoryId": "cat_kafka_hub_config",
+      "tags": [
+        "configs",
+        "恢复默认"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_config_broker",
+      "name": "查看 Broker 动态配置",
+      "command": "kafka-configs.sh --bootstrap-server 127.0.0.1:9092 --entity-type brokers --entity-name 1 --describe",
+      "description": "查看指定 broker.id 的动态覆盖参数；--entity-default 查看集群级默认动态配置。",
+      "categoryId": "cat_kafka_hub_config",
+      "tags": [
+        "configs",
+        "broker"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_config_client_quota",
+      "name": "限制客户端吞吐配额",
+      "command": "kafka-configs.sh --bootstrap-server 127.0.0.1:9092 --entity-type clients --entity-name order-producer --alter --add-config producer_byte_rate=10485760",
+      "description": "限制 client.id=order-producer 的生产速率为 10MB/s，防止单个业务压垮集群。",
+      "categoryId": "cat_kafka_hub_config",
+      "tags": [
+        "quota",
+        "限流"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_config_user_quota",
+      "name": "限制用户级别配额",
+      "command": "kafka-configs.sh --bootstrap-server 127.0.0.1:9092 --entity-type users --entity-name alice --alter --add-config consumer_byte_rate=10485760",
+      "description": "限制用户 alice 的消费速率，多租户集群常用。",
+      "categoryId": "cat_kafka_hub_config",
+      "tags": [
+        "quota",
+        "用户"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_config_describe_all",
+      "name": "查看所有动态配置",
+      "command": "kafka-configs.sh --bootstrap-server 127.0.0.1:9092 --describe --entity-type topics --entity-name order-events --all",
+      "description": "加 --all 同时展示静态默认值与动态覆盖值，确认最终生效参数。",
+      "categoryId": "cat_kafka_hub_config",
+      "tags": [
+        "configs",
+        "describe"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_acl_list",
+      "name": "列出所有 ACL 规则",
+      "command": "kafka-acls.sh --bootstrap-server 127.0.0.1:9092 --list",
+      "description": "查看当前 ACL 列表；加 --topic order-events 只看指定 Topic 的权限规则。",
+      "categoryId": "cat_kafka_hub_acl",
+      "tags": [
+        "acls",
+        "list"
+      ],
+      "params": [
+        {
+          "name": "--add",
+          "desc": "新增 ACL 规则"
+        },
+        {
+          "name": "--remove",
+          "desc": "删除匹配的 ACL 规则"
+        },
+        {
+          "name": "--list",
+          "desc": "列出已有 ACL 规则"
+        },
+        {
+          "name": "--authorizer-properties zookeeper.connect=<host:2181>",
+          "desc": "ZK 模式指定 authorizer 连接"
+        },
+        {
+          "name": "--bootstrap-server <host:port>",
+          "desc": "KRaft 模式直连 Broker 管理 ACL"
+        },
+        {
+          "name": "--topic <name>",
+          "desc": "授权目标 Topic（* 表示全部）"
+        },
+        {
+          "name": "--group <id>",
+          "desc": "授权目标 Consumer Group"
+        },
+        {
+          "name": "--allow-principal User:<name>",
+          "desc": "允许的主体"
+        },
+        {
+          "name": "--deny-principal User:<name>",
+          "desc": "拒绝的主体"
+        },
+        {
+          "name": "--operation <Read|Write|Create|Describe|All>",
+          "desc": "操作类型"
+        },
+        {
+          "name": "--producer / --consumer",
+          "desc": "快捷模板：自动授权生产/消费所需权限"
+        },
+        {
+          "name": "--principal User:<name> --operation All --topic *",
+          "desc": "授予某用户全部 Topic 权限"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_acl_add_producer",
+      "name": "授予用户生产权限",
+      "command": "kafka-acls.sh --bootstrap-server 127.0.0.1:9092 --add --allow-principal User:producer-app --operation Write --operation Describe --topic order-events",
+      "description": "为 User:producer-app 授予指定 Topic 的 Write 与 Describe 权限。",
+      "categoryId": "cat_kafka_hub_acl",
+      "tags": [
+        "acls",
+        "producer"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_acl_add_consumer",
+      "name": "授予用户消费权限",
+      "command": "kafka-acls.sh --bootstrap-server 127.0.0.1:9092 --add --allow-principal User:consumer-app --operation Read --operation Describe --topic order-events --group order-service",
+      "description": "消费需要 Topic 的 Read/Describe 与 Consumer Group 的 Read 权限，缺一不可（否则报 AuthorizationException）。",
+      "categoryId": "cat_kafka_hub_acl",
+      "tags": [
+        "acls",
+        "consumer"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_acl_producer_shortcut",
+      "name": "使用 --producer 快捷授权",
+      "command": "kafka-acls.sh --bootstrap-server 127.0.0.1:9092 --add --allow-principal User:producer-app --producer --topic order-events",
+      "description": "--producer 自动补齐 Write、Describe、Create 等生产所需权限，简化授权。",
+      "categoryId": "cat_kafka_hub_acl",
+      "tags": [
+        "acls",
+        "producer"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_acl_consumer_shortcut",
+      "name": "使用 --consumer 快捷授权",
+      "command": "kafka-acls.sh --bootstrap-server 127.0.0.1:9092 --add --allow-principal User:consumer-app --consumer --topic order-events --group order-service",
+      "description": "--consumer 自动补齐消费 Topic 与 Group 所需权限。",
+      "categoryId": "cat_kafka_hub_acl",
+      "tags": [
+        "acls",
+        "consumer"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_acl_add_wildcard",
+      "name": "授予用户全部 Topic 读权限",
+      "command": "kafka-acls.sh --bootstrap-server 127.0.0.1:9092 --add --allow-principal User:reader --operation Read --topic \"*\"",
+      "description": "通过通配符授权所有 Topic 的读权限；⚠️ 权限范围较大，请按最小权限原则评估。",
+      "categoryId": "cat_kafka_hub_acl",
+      "tags": [
+        "acls",
+        "通配符"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_acl_remove",
+      "name": "移除 ACL 规则（危险）",
+      "command": "kafka-acls.sh --bootstrap-server 127.0.0.1:9092 --remove --allow-principal User:producer-app --operation Write --topic order-events",
+      "description": "⚠️ 删除匹配的授权规则，会导致对应客户端立即报 TopicAuthorizationException，操作前先 --list 确认。",
+      "categoryId": "cat_kafka_hub_acl",
+      "tags": [
+        "acls",
+        "remove",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_acl_deny",
+      "name": "显式拒绝某用户访问",
+      "command": "kafka-acls.sh --bootstrap-server 127.0.0.1:9092 --add --deny-principal User:blocked --operation Read --topic order-events",
+      "description": "DENY 规则优先于 ALLOW，可用于临时封禁某个客户端主体。",
+      "categoryId": "cat_kafka_hub_acl",
+      "tags": [
+        "acls",
+        "deny"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_perf_producer",
+      "name": "生产者吞吐量压测",
+      "command": "kafka-producer-perf-test.sh --topic perf-test --num-records 100000 --record-size 1024 --throughput -1 --producer-props bootstrap.servers=127.0.0.1:9092 acks=1",
+      "description": "发送 10 万条 1KB 消息不限速，输出吞吐（MB/s、records/s）、平均/最大延迟与分位延迟，评估写入能力。",
+      "categoryId": "cat_kafka_hub_perf",
+      "tags": [
+        "perf-test",
+        "producer",
+        "压测"
+      ],
+      "params": [
+        {
+          "name": "--topic <name>",
+          "desc": "压测 Topic（建议提前创建并设好分区数）"
+        },
+        {
+          "name": "--num-records <n>",
+          "desc": "生产/消费总消息条数"
+        },
+        {
+          "name": "--record-size <bytes>",
+          "desc": "每条消息大小（字节）"
+        },
+        {
+          "name": "--throughput <n>",
+          "desc": "目标每秒消息数，-1 表示不限速"
+        },
+        {
+          "name": "--producer-props bootstrap.servers=<host:port>",
+          "desc": "生产者属性"
+        },
+        {
+          "name": "--producer.config <file>",
+          "desc": "指定生产者配置文件"
+        },
+        {
+          "name": "--consumer.config <file>",
+          "desc": "指定消费者配置文件"
+        },
+        {
+          "name": "--print-metrics",
+          "desc": "输出详细指标"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_perf_producer_all",
+      "name": "高可靠 acks=all 压测",
+      "command": "kafka-producer-perf-test.sh --topic perf-test --num-records 100000 --record-size 1024 --throughput -1 --producer-props bootstrap.servers=127.0.0.1:9092 acks=all enable.idempotence=true",
+      "description": "使用 acks=all + 幂等生产压测，等价于生产级可靠性配置，延迟通常高于 acks=1。",
+      "categoryId": "cat_kafka_hub_perf",
+      "tags": [
+        "perf-test",
+        "acks"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_perf_consumer",
+      "name": "消费者吞吐量压测",
+      "command": "kafka-consumer-perf-test.sh --bootstrap-server 127.0.0.1:9092 --topic perf-test --messages 100000 --threads 1 --show-detailed-stats",
+      "description": "消费 10 万条消息并统计 MB/s、msg/s 与最大消费延迟；建议先确保 Topic 已有足够数据。",
+      "categoryId": "cat_kafka_hub_perf",
+      "tags": [
+        "perf-test",
+        "consumer",
+        "压测"
+      ],
+      "params": [
+        {
+          "name": "--bootstrap-server <host:port>",
+          "desc": "Broker 地址"
+        },
+        {
+          "name": "--topic <name>",
+          "desc": "压测 Topic"
+        },
+        {
+          "name": "--messages <n>",
+          "desc": "消费消息总数"
+        },
+        {
+          "name": "--threads <n>",
+          "desc": "消费线程数"
+        },
+        {
+          "name": "--group <id>",
+          "desc": "指定消费组"
+        },
+        {
+          "name": "--show-detailed-stats",
+          "desc": "输出详细分位统计"
+        },
+        {
+          "name": "--consumer.config <file>",
+          "desc": "消费者配置文件"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_perf_report",
+      "name": "输出 JSON 格式压测结果",
+      "command": "kafka-producer-perf-test.sh --topic perf-test --num-records 50000 --record-size 512 --throughput -1 --producer-props bootstrap.servers=127.0.0.1:9092 --print-metrics",
+      "description": "加 --print-metrics 输出详细指标，便于纳入自动化性能测试报告。",
+      "categoryId": "cat_kafka_hub_perf",
+      "tags": [
+        "perf-test",
+        "指标"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_cluster_id",
+      "name": "查看集群 ID",
+      "command": "kafka-cluster.sh cluster-id --bootstrap-server 127.0.0.1:9092",
+      "description": "输出当前 Kafka 集群唯一 ID，确认客户端连的是预期集群。",
+      "categoryId": "cat_kafka_hub_cluster",
+      "tags": [
+        "cluster",
+        "meta"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_cluster_unclean",
+      "name": "查询不干净选举次数",
+      "command": "kafka-cluster.sh unclean-leader-elections --bootstrap-server 127.0.0.1:9092 --all-brokers",
+      "description": "列出曾执行过 unclean 选举的分区，这些分区可能存在数据丢失，是集群健康审计项。",
+      "categoryId": "cat_kafka_hub_cluster",
+      "tags": [
+        "cluster",
+        "审计"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_metadata_quorum",
+      "name": "查看 KRaft 元数据 Quorum 状态",
+      "command": "kafka-metadata-quorum.sh --bootstrap-server 127.0.0.1:9092 describe --status",
+      "description": "输出 ClusterId、LeaderId、当前 epoch 与投票节点，排查 KRaft 控制器不可用。",
+      "categoryId": "cat_kafka_hub_cluster",
+      "tags": [
+        "kraft",
+        "quorum"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_metadata_replicas",
+      "name": "查看元数据日志副本同步状态",
+      "command": "kafka-metadata-quorum.sh --bootstrap-server 127.0.0.1:9092 describe --replication",
+      "description": "列出各控制器节点的 LogEndOffset 与 lag，定位元数据不同步节点。",
+      "categoryId": "cat_kafka_hub_cluster",
+      "tags": [
+        "kraft",
+        "replication"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_api_versions",
+      "name": "查看 Broker 支持的 API 版本",
+      "command": "kafka-broker-api-versions.sh --bootstrap-server 127.0.0.1:9092",
+      "description": "逐台列出 Broker 支持的协议版本，排查客户端与服务端版本兼容问题。",
+      "categoryId": "cat_kafka_hub_cluster",
+      "tags": [
+        "api-versions",
+        "兼容"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_broker_configs",
+      "name": "查看所有 Broker 动态配置",
+      "command": "kafka-configs.sh --bootstrap-server 127.0.0.1:9092 --entity-type brokers --describe --entity-default",
+      "description": "查看集群级 Broker 动态配置与默认参数覆盖情况。",
+      "categoryId": "cat_kafka_hub_cluster",
+      "tags": [
+        "broker",
+        "configs"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_zookeeper_ls",
+      "name": "ZK 模式查看 brokers 节点",
+      "command": "kafka-zookeeper.sh --zookeeper 127.0.0.1:2181 ls /brokers/ids",
+      "description": "旧版 ZK 模式列出已注册的 broker.id；Kafka 3.5+ 提供 kafka-zookeeper.sh 替代外部 zkCli。",
+      "categoryId": "cat_kafka_hub_cluster",
+      "tags": [
+        "zookeeper",
+        "旧版"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_log_dirs",
+      "name": "查看各 Broker 日志目录大小",
+      "command": "du -sh /var/lib/kafka/data/*",
+      "description": "检查各分区目录磁盘占用是否均衡；Kafka 数据默认按 topic-partition 分目录存放。",
+      "categoryId": "cat_kafka_hub_cluster",
+      "tags": [
+        "磁盘",
+        "log.dirs"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_disk_free",
+      "name": "查看数据盘剩余空间",
+      "command": "df -h /var/lib/kafka/data",
+      "description": "磁盘写满会导致 Broker 直接退出或分区离线，应配置 log.retention.bytes 与清理策略并监控剩余空间。",
+      "categoryId": "cat_kafka_hub_cluster",
+      "tags": [
+        "磁盘",
+        "监控"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_dump_log",
+      "name": "解析消息日志文件",
+      "command": "kafka-dump-log.sh --files /var/lib/kafka/data/order-events-0/00000000000000000000.log --print-data-log",
+      "description": "直接解析底层 .log 段文件并打印 offset、时间戳与消息内容，用于磁盘层面排查数据是否真实落盘。",
+      "categoryId": "cat_kafka_hub_trouble",
+      "tags": [
+        "dump-log",
+        "排障"
+      ],
+      "params": [
+        {
+          "name": "--files <file1,file2>",
+          "desc": "指定 .log / .index / .timeindex 文件"
+        },
+        {
+          "name": "--print-data-log",
+          "desc": "打印消息正文"
+        },
+        {
+          "name": "--deep-iteration",
+          "desc": "遍历消息批次内的每条记录"
+        },
+        {
+          "name": "--offsets-decoder",
+          "desc": "按 offset 索引格式解码"
+        },
+        {
+          "name": "--verifiable",
+          "desc": "校验消息序号（配合 verifiable producer）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_delete_records",
+      "name": "按 offset 删除消息（危险）",
+      "command": "kafka-delete-records.sh --bootstrap-server 127.0.0.1:9092 --offset-json-file /tmp/delete-records.json",
+      "description": "⚠️ 把指定分区的 logStartOffset 前移到目标位点，之前的消息将无法再被消费；JSON 形如 {\"partitions\":[{\"topic\":\"order-events\",\"partition\":0,\"offset\":1000}],\"version\":1}。",
+      "categoryId": "cat_kafka_hub_trouble",
+      "tags": [
+        "delete-records",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_err_leader",
+      "name": "排查 LEADER_NOT_AVAILABLE",
+      "command": "kafka-topics.sh --bootstrap-server 127.0.0.1:9092 --describe --unavailable-partitions",
+      "description": "生产/消费报 LEADER_NOT_AVAILABLE 时先查是否有无 Leader 分区，再检查 Broker 存活与控制器选举日志。",
+      "categoryId": "cat_kafka_hub_trouble",
+      "tags": [
+        "排障",
+        "leader"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_err_offset",
+      "name": "排查 OFFSET_OUT_OF_RANGE",
+      "command": "kafka-consumer-groups.sh --bootstrap-server 127.0.0.1:9092 --describe --group order-service",
+      "description": "该错误通常是消息因保留期过期被清理，或位点被手工重置到越界值；核对 LOG-END-OFFSET 后按需重置位点。",
+      "categoryId": "cat_kafka_hub_trouble",
+      "tags": [
+        "排障",
+        "offset"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_err_msg_size",
+      "name": "排查 MSG_SIZE_TOO_LARGE",
+      "command": "kafka-configs.sh --bootstrap-server 127.0.0.1:9092 --entity-type topics --entity-name order-events --describe | grep max.message.bytes",
+      "description": "消息超过 Topic 的 max.message.bytes（默认 1MB）时报此错；可调大 Topic 配置或 Broker message.max.bytes / replica.fetch.max.bytes，并同步调整生产者 max.request.size。",
+      "categoryId": "cat_kafka_hub_trouble",
+      "tags": [
+        "排障",
+        "消息大小"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_err_rebalance",
+      "name": "排查频繁 Rebalance",
+      "command": "kafka-consumer-groups.sh --bootstrap-server 127.0.0.1:9092 --describe --group order-service --members --verbose",
+      "description": "查看成员列表与 client.id 是否频繁变化；常见原因是 max.poll.interval.ms 超时（处理太慢）、实例频繁重启或 session.timeout.ms 过短。",
+      "categoryId": "cat_kafka_hub_trouble",
+      "tags": [
+        "排障",
+        "rebalance"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_err_auth",
+      "name": "排查授权失败",
+      "command": "kafka-acls.sh --bootstrap-server 127.0.0.1:9092 --list --topic order-events",
+      "description": "TopicAuthorizationException 先核对 ACL 规则（消费需 Topic + Group 双重授权），再确认 JAAS / SASL 配置与 principal 名称。",
+      "categoryId": "cat_kafka_hub_trouble",
+      "tags": [
+        "排障",
+        "acl"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_log_controller",
+      "name": "查看 Controller 切换日志",
+      "command": "grep -i \"controller\\|elected\\|shutdown\" logs/server.log | tail -50",
+      "description": "排查频繁选主、Broker 反复上下线；重点查看「Elected as controller」时间线。",
+      "categoryId": "cat_kafka_hub_trouble",
+      "tags": [
+        "日志",
+        "controller"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_jstack",
+      "name": "查看 Broker JVM 线程栈",
+      "command": "jstack -l $(pgrep -f KafkaServer) | grep -A20 \"kafka-network-thread\\|kafka-scheduler\"",
+      "description": "网络线程或 IO 线程阻塞时抓取线程栈，定位 Full GC、磁盘 IO 卡顿或锁竞争。",
+      "categoryId": "cat_kafka_hub_trouble",
+      "tags": [
+        "jstack",
+        "jvm"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_kafka_hub_run_class",
+      "name": "直接调用 Kafka 工具类",
+      "command": "kafka-run-class.sh kafka.tools.GetOffsetShell --bootstrap-server 127.0.0.1:9092 --topic order-events --time -1",
+      "description": "GetOffsetShell 可查看每个分区最新 offset（--time -1 最新、-2 最早），适合监控脚本采集 LAG 基线。",
+      "categoryId": "cat_kafka_hub_trouble",
+      "tags": [
+        "run-class",
+        "offset",
+        "脚本"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    }
+  ]
+}

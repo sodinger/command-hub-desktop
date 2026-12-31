@@ -1,0 +1,2509 @@
+{
+  "version": 1,
+  "settings": {
+    "theme": "light",
+    "bg": "forest"
+  },
+  "categories": [
+    {
+      "id": "cat_docker_hub",
+      "name": "Docker 常用命令",
+      "parentId": null,
+      "order": 10,
+      "color": "#2496ed"
+    },
+    {
+      "id": "cat_docker_hub_lifecycle",
+      "name": "容器生命周期",
+      "parentId": "cat_docker_hub",
+      "order": 0,
+      "color": "#2496ed"
+    },
+    {
+      "id": "cat_docker_hub_exec",
+      "name": "进入容器与文件传输",
+      "parentId": "cat_docker_hub",
+      "order": 1,
+      "color": "#38bdf8"
+    },
+    {
+      "id": "cat_docker_hub_image",
+      "name": "镜像与构建",
+      "parentId": "cat_docker_hub",
+      "order": 2,
+      "color": "#60a5fa"
+    },
+    {
+      "id": "cat_docker_hub_registry",
+      "name": "仓库与登录",
+      "parentId": "cat_docker_hub",
+      "order": 3,
+      "color": "#818cf8"
+    },
+    {
+      "id": "cat_docker_hub_network",
+      "name": "网络管理",
+      "parentId": "cat_docker_hub",
+      "order": 4,
+      "color": "#34d399"
+    },
+    {
+      "id": "cat_docker_hub_volume",
+      "name": "数据卷与存储",
+      "parentId": "cat_docker_hub",
+      "order": 5,
+      "color": "#fbbf24"
+    },
+    {
+      "id": "cat_docker_hub_compose",
+      "name": "Docker Compose",
+      "parentId": "cat_docker_hub",
+      "order": 6,
+      "color": "#fb923c"
+    },
+    {
+      "id": "cat_docker_hub_logs",
+      "name": "日志与监控排查",
+      "parentId": "cat_docker_hub",
+      "order": 7,
+      "color": "#c084fc"
+    },
+    {
+      "id": "cat_docker_hub_clean",
+      "name": "系统信息与清理",
+      "parentId": "cat_docker_hub",
+      "order": 8,
+      "color": "#fb7185"
+    },
+    {
+      "id": "cat_docker_hub_swarm",
+      "name": "Swarm 集群与运维",
+      "parentId": "cat_docker_hub",
+      "order": 9,
+      "color": "#94a3b8"
+    }
+  ],
+  "commands": [
+    {
+      "id": "cmd_docker_hub_run",
+      "name": "创建并启动容器",
+      "command": "docker run -d --name <name> -p 8080:80 <image>",
+      "description": "基于镜像创建并启动一个新容器。\n示例：docker run -d --name web -p 8080:80 nginx:latest",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器",
+        "运行"
+      ],
+      "params": [
+        {
+          "name": "-d, --detach",
+          "desc": "后台运行容器并返回容器 ID"
+        },
+        {
+          "name": "-it",
+          "desc": "-i 保持 stdin 打开，-t 分配伪终端，交互运行必备"
+        },
+        {
+          "name": "--name=<name>",
+          "desc": "指定容器名称，便于后续按名称管理"
+        },
+        {
+          "name": "-p, --publish <host>:<container>",
+          "desc": "端口映射，如 -p 8080:80"
+        },
+        {
+          "name": "-P, --publish-all",
+          "desc": "随机映射镜像 EXPOSE 声明的所有端口"
+        },
+        {
+          "name": "-v, --volume <host>:<container>",
+          "desc": "挂载目录或数据卷，如 -v /data:/app/data"
+        },
+        {
+          "name": "-e, --env <KEY=VALUE>",
+          "desc": "设置环境变量，可多次使用"
+        },
+        {
+          "name": "--env-file=<file>",
+          "desc": "从文件批量读取环境变量"
+        },
+        {
+          "name": "--restart=<policy>",
+          "desc": "重启策略：no / always / on-failure / unless-stopped"
+        },
+        {
+          "name": "--network=<name>",
+          "desc": "指定容器接入的网络"
+        },
+        {
+          "name": "--rm",
+          "desc": "容器退出时自动删除，适合一次性任务"
+        },
+        {
+          "name": "--entrypoint=<cmd>",
+          "desc": "覆盖镜像默认 ENTRYPOINT"
+        },
+        {
+          "name": "-w, --workdir=<dir>",
+          "desc": "指定容器内工作目录"
+        },
+        {
+          "name": "-u, --user=<user>",
+          "desc": "指定运行容器的用户（推荐非 root）"
+        },
+        {
+          "name": "--memory=<limit>",
+          "desc": "限制内存，如 512m / 2g"
+        },
+        {
+          "name": "--cpus=<n>",
+          "desc": "限制 CPU 核数，如 0.5 / 2"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_run_it",
+      "name": "交互式启动容器",
+      "command": "docker run -it --rm <image> /bin/bash",
+      "description": "前台交互式运行容器并进入 Shell；--rm 表示退出后自动删除容器，适合临时调试。\nAlpine 镜像用 /bin/sh。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器",
+        "交互"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_run_env_volume",
+      "name": "带环境变量与目录挂载启动",
+      "command": "docker run -d --name <name> -e TZ=Asia/Shanghai -v <host>:/app/data -p 8080:80 <image>",
+      "description": "一次设置时区、宿主机目录挂载与端口映射，是部署服务最常见的组合形式。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器",
+        "部署"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_start",
+      "name": "启动已停止容器",
+      "command": "docker start <container>",
+      "description": "启动一个已存在但处于停止状态的容器，保留原有配置与数据。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器"
+      ],
+      "params": [
+        {
+          "name": "-a, --attach",
+          "desc": "启动并附着到容器的标准输入输出"
+        },
+        {
+          "name": "-i, --interactive",
+          "desc": "附着并保持 stdin 打开"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_stop",
+      "name": "停止容器",
+      "command": "docker stop <container>",
+      "description": "向容器主进程发送 SIGTERM，默认等待 10 秒后再 SIGKILL，优雅停止。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器"
+      ],
+      "params": [
+        {
+          "name": "-t, --time=<sec>",
+          "desc": "优雅停止等待秒数，默认 10"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_restart",
+      "name": "重启容器",
+      "command": "docker restart <container>",
+      "description": "先停止再启动容器，容器 ID、挂载、网络配置均保持不变。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器"
+      ],
+      "params": [
+        {
+          "name": "-t, --time=<sec>",
+          "desc": "停止前的等待秒数"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_kill",
+      "name": "强制终止容器",
+      "command": "docker kill <container>",
+      "description": "直接向容器发送 SIGKILL，跳过优雅停止流程；仅在 stop 无响应时使用。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器",
+        "危险"
+      ],
+      "params": [
+        {
+          "name": "-s, --signal=<sig>",
+          "desc": "指定发送的信号，默认 KILL"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_pause",
+      "name": "暂停容器",
+      "command": "docker pause <container>",
+      "description": "冻结容器内所有进程（cgroup freezer），恢复用 docker unpause。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_unpause",
+      "name": "恢复暂停容器",
+      "command": "docker unpause <container>",
+      "description": "恢复被 docker pause 冻结的容器进程。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_rm",
+      "name": "删除已停止容器",
+      "command": "docker rm <container>",
+      "description": "删除一个或多个已停止的容器；运行中的容器需先 stop 或加 -f。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器",
+        "删除"
+      ],
+      "params": [
+        {
+          "name": "-f, --force",
+          "desc": "强制删除正在运行的容器"
+        },
+        {
+          "name": "-v, --volumes",
+          "desc": "一并删除容器匿名数据卷"
+        },
+        {
+          "name": "-l, --link",
+          "desc": "删除指定的网络链接"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_rm_force",
+      "name": "强制删除运行中容器",
+      "command": "docker rm -f <container>",
+      "description": "强制停止并删除容器，不会二次确认；容器内未持久化的改动将丢失。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器",
+        "删除",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_rename",
+      "name": "重命名容器",
+      "command": "docker rename <old> <new>",
+      "description": "修改已有容器名称，不影响容器运行与数据。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_create",
+      "name": "仅创建不启动容器",
+      "command": "docker create --name <name> <image>",
+      "description": "创建容器但不运行，之后可用 docker start 启动；常用于先配置再启动。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_wait",
+      "name": "等待容器退出并取返回码",
+      "command": "docker wait <container>",
+      "description": "阻塞等待容器停止，并输出其退出码，常用于批处理脚本判断任务成败。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器",
+        "脚本"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_update",
+      "name": "动态调整容器资源限制",
+      "command": "docker update --memory 1g --cpus 1 <container>",
+      "description": "不重启容器即可调整内存 / CPU 配额，适合线上临时限流。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "资源",
+        "运维"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_ps",
+      "name": "查看运行中的容器",
+      "command": "docker ps",
+      "description": "列出当前正在运行的容器，显示端口映射、状态与名称。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "-a, --all",
+          "desc": "显示所有容器（含已停止）"
+        },
+        {
+          "name": "-q, --quiet",
+          "desc": "只输出容器 ID，常用于脚本批量操作"
+        },
+        {
+          "name": "--format=\"<tpl>\"",
+          "desc": "自定义输出格式，如 \"table {{.Names}}\\t{{.Status}}\""
+        },
+        {
+          "name": "-f, --filter=<expr>",
+          "desc": "按条件过滤，如 status=running / name=nginx"
+        },
+        {
+          "name": "-n <count>",
+          "desc": "只显示最近创建的 n 个容器"
+        },
+        {
+          "name": "--no-trunc",
+          "desc": "不截断输出"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_ps_a",
+      "name": "查看全部容器",
+      "command": "docker ps -a",
+      "description": "显示包括已停止在内的所有容器，排查旧容器占用名称或端口时常用。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_ps_ids",
+      "name": "列出全部容器 ID",
+      "command": "docker ps -aq",
+      "description": "只输出所有容器 ID，常配合 docker rm $(docker ps -aq) 批量清理。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器",
+        "脚本"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_attach",
+      "name": "附着到运行容器",
+      "command": "docker attach <container>",
+      "description": "连接到运行中容器的主进程标准输入输出；退出可能停止容器，进入 Shell 更推荐 exec -it。",
+      "categoryId": "cat_docker_hub_lifecycle",
+      "tags": [
+        "docker",
+        "容器",
+        "交互"
+      ],
+      "params": [
+        {
+          "name": "--no-stdin",
+          "desc": "不附着 stdin"
+        },
+        {
+          "name": "--sig-proxy",
+          "desc": "将收到的信号转发给容器（默认开启）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_exec_bash",
+      "name": "进入运行容器 Shell",
+      "command": "docker exec -it <container> /bin/bash",
+      "description": "在运行中的容器内打开交互式 Bash；exit 退出不会停止容器。\n Alpine / BusyBox 镜像没有 bash，改用 /bin/sh。",
+      "categoryId": "cat_docker_hub_exec",
+      "tags": [
+        "docker",
+        "exec",
+        "进入容器"
+      ],
+      "params": [
+        {
+          "name": "-it",
+          "desc": "交互式终端，进入容器 Shell 必备"
+        },
+        {
+          "name": "-u, --user=<user>",
+          "desc": "以指定用户执行命令"
+        },
+        {
+          "name": "-w, --workdir=<dir>",
+          "desc": "指定容器内执行目录"
+        },
+        {
+          "name": "-e, --env <KEY=VALUE>",
+          "desc": "设置单次执行的环境变量"
+        },
+        {
+          "name": "-d, --detach",
+          "desc": "后台执行命令"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_exec_sh",
+      "name": "进入容器（Alpine / sh）",
+      "command": "docker exec -it <container> /bin/sh",
+      "description": "适用于 Alpine、BusyBox 等只有 /bin/sh 的轻量镜像。",
+      "categoryId": "cat_docker_hub_exec",
+      "tags": [
+        "docker",
+        "exec"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_exec_cmd",
+      "name": "在容器内执行单次命令",
+      "command": "docker exec <container> ls -la /app",
+      "description": "不进入交互 Shell，直接在容器里执行一条命令并输出结果，适合脚本自动化。",
+      "categoryId": "cat_docker_hub_exec",
+      "tags": [
+        "docker",
+        "exec",
+        "脚本"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_exec_root",
+      "name": "以 root 进入容器",
+      "command": "docker exec -it -u root <container> /bin/sh",
+      "description": "以 root 身份进入容器排查权限问题；仅限调试，日常运行应避免使用 root。",
+      "categoryId": "cat_docker_hub_exec",
+      "tags": [
+        "docker",
+        "exec",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_cp_to",
+      "name": "复制宿主机文件进容器",
+      "command": "docker cp <host-path> <container>:<container-path>",
+      "description": "把宿主机文件或目录复制到运行中的容器内，容器停止时也可操作。",
+      "categoryId": "cat_docker_hub_exec",
+      "tags": [
+        "docker",
+        "cp",
+        "传输"
+      ],
+      "params": [
+        {
+          "name": "-a, --archive",
+          "desc": "保留文件属主与权限信息"
+        },
+        {
+          "name": "-L, --follow-link",
+          "desc": "跟随源路径中的符号链接"
+        },
+        {
+          "name": "<container>:<path>",
+          "desc": "容器内路径，容器停止时也可复制"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_cp_from",
+      "name": "复制容器文件到宿主机",
+      "command": "docker cp <container>:<container-path> <host-path>",
+      "description": "把容器内文件 / 日志 / 配置拷出到宿主机，常用于导出配置或故障取证。",
+      "categoryId": "cat_docker_hub_exec",
+      "tags": [
+        "docker",
+        "cp",
+        "传输"
+      ],
+      "params": [
+        {
+          "name": "-a, --archive",
+          "desc": "保留文件属主与权限信息"
+        },
+        {
+          "name": "-L, --follow-link",
+          "desc": "跟随源路径中的符号链接"
+        },
+        {
+          "name": "<container>:<path>",
+          "desc": "容器内路径，容器停止时也可复制"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_diff",
+      "name": "查看容器文件系统改动",
+      "command": "docker diff <container>",
+      "description": "列出容器启动后相对镜像新增(A)、修改(C)、删除(D) 的文件，检查是否有未持久化改动。",
+      "categoryId": "cat_docker_hub_exec",
+      "tags": [
+        "docker",
+        "排查",
+        "文件系统"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_images",
+      "name": "列出本地镜像",
+      "command": "docker images",
+      "description": "显示本地仓库中的镜像、标签、大小与创建时间。",
+      "categoryId": "cat_docker_hub_image",
+      "tags": [
+        "docker",
+        "镜像",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "-a, --all",
+          "desc": "显示所有镜像（含中间层镜像）"
+        },
+        {
+          "name": "-q, --quiet",
+          "desc": "只输出镜像 ID"
+        },
+        {
+          "name": "--digests",
+          "desc": "显示镜像摘要"
+        },
+        {
+          "name": "--format=\"<tpl>\"",
+          "desc": "自定义输出格式"
+        },
+        {
+          "name": "-f, --filter=<expr>",
+          "desc": "按条件过滤，如 dangling=true"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_build",
+      "name": "构建镜像",
+      "command": "docker build -t <name>:<tag> .",
+      "description": "根据当前目录的 Dockerfile 构建镜像并打标签；末尾的点表示构建上下文为当前目录。\n示例：docker build -t myapp:1.0 .",
+      "categoryId": "cat_docker_hub_image",
+      "tags": [
+        "docker",
+        "构建"
+      ],
+      "params": [
+        {
+          "name": "-t, --tag <name:tag>",
+          "desc": "给镜像命名并打标签，如 -t myapp:1.0"
+        },
+        {
+          "name": "-f, --file <Dockerfile>",
+          "desc": "指定 Dockerfile 路径"
+        },
+        {
+          "name": "--build-arg <KEY=VALUE>",
+          "desc": "传入构建参数，对应 Dockerfile 的 ARG"
+        },
+        {
+          "name": "--no-cache",
+          "desc": "不使用构建缓存，全部重新执行"
+        },
+        {
+          "name": "--target=<stage>",
+          "desc": "只构建多阶段构建中的指定阶段"
+        },
+        {
+          "name": "--platform=<arch>",
+          "desc": "指定目标平台，如 linux/amd64 / linux/arm64"
+        },
+        {
+          "name": "--network=<name>",
+          "desc": "指定构建阶段使用的网络"
+        },
+        {
+          "name": "--pull",
+          "desc": "构建前始终尝试拉取最新基础镜像"
+        },
+        {
+          "name": "--progress=plain",
+          "desc": "输出完整构建日志，便于排查"
+        },
+        {
+          "name": "-q, --quiet",
+          "desc": "静默构建，只输出镜像 ID"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_build_file",
+      "name": "指定 Dockerfile 构建",
+      "command": "docker build -f Dockerfile.prod -t <name>:<tag> .",
+      "description": "使用非默认名称的 Dockerfile（如区分开发/生产环境）构建镜像。",
+      "categoryId": "cat_docker_hub_image",
+      "tags": [
+        "docker",
+        "构建"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_build_nocache",
+      "name": "禁用缓存重新构建",
+      "command": "docker build --no-cache -t <name>:<tag> .",
+      "description": "忽略全部构建缓存重新执行每一层，用于基础镜像更新后或依赖安装异常时排查。",
+      "categoryId": "cat_docker_hub_image",
+      "tags": [
+        "docker",
+        "构建",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_build_arg",
+      "name": "带构建参数构建",
+      "command": "docker build --build-arg NODE_ENV=production -t <name>:<tag> .",
+      "description": "向 Dockerfile 中的 ARG 传值，常用于区分构建环境或注入版本号。",
+      "categoryId": "cat_docker_hub_image",
+      "tags": [
+        "docker",
+        "构建"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_buildx",
+      "name": "多平台构建并推送（Buildx）",
+      "command": "docker buildx build --platform linux/amd64,linux/arm64 -t <repo>/<name>:<tag> --push .",
+      "description": "一次构建 amd64 / arm64 多架构镜像并直接推送到仓库；需先 docker buildx create --use。",
+      "categoryId": "cat_docker_hub_image",
+      "tags": [
+        "docker",
+        "构建",
+        "多架构"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_tag",
+      "name": "给镜像打标签",
+      "command": "docker tag <image-id> <repo>/<name>:<tag>",
+      "description": "为已有镜像增加一个可推送的仓库标签，不产生新镜像层，只是新引用。",
+      "categoryId": "cat_docker_hub_image",
+      "tags": [
+        "docker",
+        "镜像",
+        "标签"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_rmi",
+      "name": "删除本地镜像",
+      "command": "docker rmi <image>",
+      "description": "删除未被容器引用的本地镜像；可用镜像名:标签或镜像 ID，被占用需先删容器。",
+      "categoryId": "cat_docker_hub_image",
+      "tags": [
+        "docker",
+        "镜像",
+        "删除"
+      ],
+      "params": [
+        {
+          "name": "-f, --force",
+          "desc": "强制删除镜像（不推荐，可能导致容器异常）"
+        },
+        {
+          "name": "--no-prune",
+          "desc": "不清理该镜像的悬空父层"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_inspect_image",
+      "name": "查看镜像详细信息",
+      "command": "docker image inspect <image>",
+      "description": "输出镜像完整元数据 JSON，包括环境变量、ENTRYPOINT、层信息、架构等。",
+      "categoryId": "cat_docker_hub_image",
+      "tags": [
+        "docker",
+        "镜像",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "-f, --format=\"<tpl>\"",
+          "desc": "提取指定字段，如 \"{{.State.Status}}\""
+        },
+        {
+          "name": "-s, --size",
+          "desc": "显示容器文件大小"
+        },
+        {
+          "name": "--type=<type>",
+          "desc": "指定对象类型：container / image / network / volume"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_history",
+      "name": "查看镜像构建历史",
+      "command": "docker history <image>",
+      "description": "逐层列出镜像的构建指令与大小，定位镜像体积过大的原因。",
+      "categoryId": "cat_docker_hub_image",
+      "tags": [
+        "docker",
+        "镜像",
+        "排查"
+      ],
+      "params": [
+        {
+          "name": "--no-trunc",
+          "desc": "显示完整命令，不截断"
+        },
+        {
+          "name": "-H, --human",
+          "desc": "以易读格式显示大小（默认）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_save",
+      "name": "导出镜像为 tar 包",
+      "command": "docker save -o <image>.tar <image>:<tag>",
+      "description": "把镜像（含全部层与标签）保存为 tar 文件，便于离线拷贝到无网环境。",
+      "categoryId": "cat_docker_hub_image",
+      "tags": [
+        "docker",
+        "镜像",
+        "离线"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_load",
+      "name": "导入 tar 镜像包",
+      "command": "docker load -i <image>.tar",
+      "description": "从 docker save 导出的 tar 文件恢复镜像到本地镜像库。",
+      "categoryId": "cat_docker_hub_image",
+      "tags": [
+        "docker",
+        "镜像",
+        "离线"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_export",
+      "name": "导出容器文件系统",
+      "command": "docker export -o <container>.tar <container>",
+      "description": "把容器的文件系统导出的 tar 包（不含镜像元数据与历史），可用 docker import 转为镜像。",
+      "categoryId": "cat_docker_hub_image",
+      "tags": [
+        "docker",
+        "容器",
+        "离线"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_import",
+      "name": "从容器 tar 创建镜像",
+      "command": "docker import <container>.tar <name>:<tag>",
+      "description": "把 docker export 导出的文件系统导入为一个全新镜像，不保留原历史与环境变量。",
+      "categoryId": "cat_docker_hub_image",
+      "tags": [
+        "docker",
+        "镜像",
+        "离线"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_login",
+      "name": "登录镜像仓库",
+      "command": "docker login",
+      "description": "登录 Docker Hub（默认）；私有仓库用 docker login <registry-url>。\n凭据保存在 ~/.docker/config.json。",
+      "categoryId": "cat_docker_hub_registry",
+      "tags": [
+        "docker",
+        "登录",
+        "仓库"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_logout",
+      "name": "退出镜像仓库",
+      "command": "docker logout",
+      "description": "清除本地保存的仓库登录凭据。",
+      "categoryId": "cat_docker_hub_registry",
+      "tags": [
+        "docker",
+        "登录"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_pull",
+      "name": "拉取镜像",
+      "command": "docker pull <image>:<tag>",
+      "description": "从仓库拉取指定标签镜像；省略 :tag 时默认拉取 latest。\n示例：docker pull nginx:1.25-alpine",
+      "categoryId": "cat_docker_hub_registry",
+      "tags": [
+        "docker",
+        "镜像",
+        "拉取"
+      ],
+      "params": [
+        {
+          "name": "-a, --all-tags",
+          "desc": "拉取该仓库的全部标签"
+        },
+        {
+          "name": "--platform=<arch>",
+          "desc": "指定目标平台架构"
+        },
+        {
+          "name": "--quiet",
+          "desc": "静默模式，不显示进度"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_pull_all",
+      "name": "拉取仓库全部标签",
+      "command": "docker pull -a <repo>",
+      "description": "下载指定仓库下的所有标签镜像，体积通常较大，谨慎使用。",
+      "categoryId": "cat_docker_hub_registry",
+      "tags": [
+        "docker",
+        "镜像",
+        "拉取"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_push",
+      "name": "推送镜像到仓库",
+      "command": "docker push <repo>/<name>:<tag>",
+      "description": "把本地镜像推送到远程注册表；推送前需先 docker login 且镜像名带仓库地址。",
+      "categoryId": "cat_docker_hub_registry",
+      "tags": [
+        "docker",
+        "镜像",
+        "推送"
+      ],
+      "params": [
+        {
+          "name": "-q, --quiet",
+          "desc": "静默模式，不显示进度"
+        },
+        {
+          "name": "--all-tags",
+          "desc": "推送该仓库的全部标签"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_search",
+      "name": "搜索 Docker Hub 镜像",
+      "command": "docker search <keyword>",
+      "description": "在 Docker Hub 搜索公开镜像，显示星级、官方认证与自动构建标记。",
+      "categoryId": "cat_docker_hub_registry",
+      "tags": [
+        "docker",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "--limit=<n>",
+          "desc": "限制返回条数，默认 25"
+        },
+        {
+          "name": "--filter=is-official=true",
+          "desc": "只看官方镜像"
+        },
+        {
+          "name": "--filter=stars=<n>",
+          "desc": "只显示星标数不少于 n 的镜像"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_trust",
+      "name": "查看镜像签名校验",
+      "command": "docker trust inspect --pretty <image>",
+      "description": "查看镜像的 Docker Content Trust 签名信息，验证镜像来源可信度。",
+      "categoryId": "cat_docker_hub_registry",
+      "tags": [
+        "docker",
+        "安全"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_network_ls",
+      "name": "列出网络",
+      "command": "docker network ls",
+      "description": "显示 bridge / host / none 及用户自定义网络。",
+      "categoryId": "cat_docker_hub_network",
+      "tags": [
+        "docker",
+        "网络",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "-f, --filter=<expr>",
+          "desc": "按条件过滤，如 driver=bridge"
+        },
+        {
+          "name": "--format=\"<tpl>\"",
+          "desc": "自定义输出格式"
+        },
+        {
+          "name": "-q, --quiet",
+          "desc": "只输出网络 ID"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_network_create",
+      "name": "创建自定义网络",
+      "command": "docker network create <name>",
+      "description": "创建 user-defined bridge 网络，容器加入后可通过容器名互相解析 DNS，推荐生产使用。",
+      "categoryId": "cat_docker_hub_network",
+      "tags": [
+        "docker",
+        "网络"
+      ],
+      "params": [
+        {
+          "name": "-d, --driver=<driver>",
+          "desc": "网络驱动：bridge / overlay / macvlan"
+        },
+        {
+          "name": "--subnet=<cidr>",
+          "desc": "指定子网，如 172.20.0.0/16"
+        },
+        {
+          "name": "--gateway=<ip>",
+          "desc": "指定网关地址"
+        },
+        {
+          "name": "--label <k=v>",
+          "desc": "添加网络标签"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_network_inspect",
+      "name": "查看网络详情",
+      "command": "docker network inspect <name>",
+      "description": "查看网络的子网、网关及已接入容器列表，排查容器间无法互通时常用。",
+      "categoryId": "cat_docker_hub_network",
+      "tags": [
+        "docker",
+        "网络",
+        "排查"
+      ],
+      "params": [
+        {
+          "name": "-f, --format=\"<tpl>\"",
+          "desc": "提取指定字段，如 \"{{.State.Status}}\""
+        },
+        {
+          "name": "-s, --size",
+          "desc": "显示容器文件大小"
+        },
+        {
+          "name": "--type=<type>",
+          "desc": "指定对象类型：container / image / network / volume"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_network_connect",
+      "name": "把容器接入网络",
+      "command": "docker network connect <network> <container>",
+      "description": "让运行中的容器动态加入另一个网络，无需重启。",
+      "categoryId": "cat_docker_hub_network",
+      "tags": [
+        "docker",
+        "网络"
+      ],
+      "params": [
+        {
+          "name": "--alias=<name>",
+          "desc": "在网络中为容器指定额外 DNS 别名"
+        },
+        {
+          "name": "--ip=<ip>",
+          "desc": "指定静态 IP（需自定义子网）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_network_disconnect",
+      "name": "把容器移出网络",
+      "command": "docker network disconnect <network> <container>",
+      "description": "断开容器与指定网络的连接。",
+      "categoryId": "cat_docker_hub_network",
+      "tags": [
+        "docker",
+        "网络"
+      ],
+      "params": [
+        {
+          "name": "-f, --force",
+          "desc": "强制断开"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_network_rm",
+      "name": "删除自定义网络",
+      "command": "docker network rm <name>",
+      "description": "删除未被容器使用的网络；默认 bridge / host / none 不可删除。",
+      "categoryId": "cat_docker_hub_network",
+      "tags": [
+        "docker",
+        "网络",
+        "删除"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_network_prune",
+      "name": "清理未使用网络",
+      "command": "docker network prune -f",
+      "description": "删除所有当前没有容器接入的自定义网络。",
+      "categoryId": "cat_docker_hub_network",
+      "tags": [
+        "docker",
+        "网络",
+        "清理"
+      ],
+      "params": [
+        {
+          "name": "-f, --force",
+          "desc": "跳过确认提示"
+        },
+        {
+          "name": "--filter=<expr>",
+          "desc": "按条件过滤，如 until=24h"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_port",
+      "name": "查看容器端口映射",
+      "command": "docker port <container>",
+      "description": "列出容器声明端口与宿主机实际映射端口。\n示例：docker port web 80/tcp",
+      "categoryId": "cat_docker_hub_network",
+      "tags": [
+        "docker",
+        "网络",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_volume_ls",
+      "name": "列出数据卷",
+      "command": "docker volume ls",
+      "description": "列出所有具名卷与匿名卷，检查残留卷占用磁盘时常用。",
+      "categoryId": "cat_docker_hub_volume",
+      "tags": [
+        "docker",
+        "数据卷",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "-f, --filter=<expr>",
+          "desc": "按条件过滤，如 dangling=true"
+        },
+        {
+          "name": "--format=\"<tpl>\"",
+          "desc": "自定义输出格式"
+        },
+        {
+          "name": "-q, --quiet",
+          "desc": "只输出卷名"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_volume_create",
+      "name": "创建具名数据卷",
+      "command": "docker volume create <name>",
+      "description": "创建具名卷，配合 -v <name>:/container/path 挂载，生命周期独立于容器。",
+      "categoryId": "cat_docker_hub_volume",
+      "tags": [
+        "docker",
+        "数据卷"
+      ],
+      "params": [
+        {
+          "name": "-d, --driver=<driver>",
+          "desc": "指定卷驱动，默认 local"
+        },
+        {
+          "name": "--label <k=v>",
+          "desc": "添加卷标签"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_volume_inspect",
+      "name": "查看数据卷详情",
+      "command": "docker volume inspect <name>",
+      "description": "查看数据卷在宿主机上的实际 Mountpoint 路径与驱动信息。",
+      "categoryId": "cat_docker_hub_volume",
+      "tags": [
+        "docker",
+        "数据卷",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "-f, --format=\"<tpl>\"",
+          "desc": "提取指定字段，如 \"{{.State.Status}}\""
+        },
+        {
+          "name": "-s, --size",
+          "desc": "显示容器文件大小"
+        },
+        {
+          "name": "--type=<type>",
+          "desc": "指定对象类型：container / image / network / volume"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_volume_rm",
+      "name": "删除数据卷",
+      "command": "docker volume rm <name>",
+      "description": "删除未被任何容器使用的具名卷；删除后卷内数据不可恢复，务必先备份。",
+      "categoryId": "cat_docker_hub_volume",
+      "tags": [
+        "docker",
+        "数据卷",
+        "删除",
+        "危险"
+      ],
+      "params": [
+        {
+          "name": "-f, --force",
+          "desc": "强制删除"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_volume_prune",
+      "name": "清理悬挂数据卷",
+      "command": "docker volume prune",
+      "description": "删除所有未被容器引用的匿名卷；默认不删除具名卷，加 -f 跳过确认。",
+      "categoryId": "cat_docker_hub_volume",
+      "tags": [
+        "docker",
+        "数据卷",
+        "清理"
+      ],
+      "params": [
+        {
+          "name": "-f, --force",
+          "desc": "跳过确认提示"
+        },
+        {
+          "name": "--filter=<expr>",
+          "desc": "按条件过滤"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_run_bind",
+      "name": "绑定挂载宿主机目录",
+      "command": "docker run -d --name <name> -v <host-dir>:<container-dir> <image>",
+      "description": "把宿主机目录直接挂载进容器，适合挂载代码、配置或需要宿主机直接访问的数据。\n注意：挂载会覆盖镜像中该目录的原有内容。",
+      "categoryId": "cat_docker_hub_volume",
+      "tags": [
+        "docker",
+        "数据卷",
+        "挂载"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_run_readonly",
+      "name": "只读挂载目录",
+      "command": "docker run -d -v <host-dir>:/app/data:ro <image>",
+      "description": "在挂载路径末尾加 :ro，容器内只能读取不能写入宿主机目录，提升安全性。",
+      "categoryId": "cat_docker_hub_volume",
+      "tags": [
+        "docker",
+        "数据卷",
+        "安全"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_run_tmpfs",
+      "name": "使用临时内存目录",
+      "command": "docker run -d --tmpfs /app/tmp <image>",
+      "description": "把容器内指定目录放到内存(tmpfs)，容器停止后数据自动消失，适合临时缓存。",
+      "categoryId": "cat_docker_hub_volume",
+      "tags": [
+        "docker",
+        "存储",
+        "高级"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_compose_up",
+      "name": "启动 Compose 服务",
+      "command": "docker compose up -d",
+      "description": "按 docker-compose.yml 后台创建并启动全部服务；新版用 docker compose（带空格），旧版为 docker-compose。",
+      "categoryId": "cat_docker_hub_compose",
+      "tags": [
+        "docker",
+        "compose",
+        "启动"
+      ],
+      "params": [
+        {
+          "name": "-d, --detach",
+          "desc": "后台启动所有服务"
+        },
+        {
+          "name": "--build",
+          "desc": "启动前重新构建镜像"
+        },
+        {
+          "name": "--force-recreate",
+          "desc": "强制重建容器，即使配置未变化"
+        },
+        {
+          "name": "--no-deps",
+          "desc": "不启动所依赖的其他服务"
+        },
+        {
+          "name": "-f, --file <file>",
+          "desc": "指定 compose 文件，可多次使用"
+        },
+        {
+          "name": "-p, --project-name <name>",
+          "desc": "指定项目名称"
+        },
+        {
+          "name": "--remove-orphans",
+          "desc": "清理 compose 文件中已移除的服务容器"
+        },
+        {
+          "name": "--wait",
+          "desc": "等待服务健康就绪后再返回"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_compose_up_build",
+      "name": "重新构建并启动服务",
+      "command": "docker compose up -d --build",
+      "description": "修改 Dockerfile 后重新构建镜像并重建容器，使代码改动生效。",
+      "categoryId": "cat_docker_hub_compose",
+      "tags": [
+        "docker",
+        "compose",
+        "启动"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_compose_down",
+      "name": "停止并移除 Compose 服务",
+      "command": "docker compose down",
+      "description": "停止并删除容器与默认网络，保留具名数据卷与镜像。",
+      "categoryId": "cat_docker_hub_compose",
+      "tags": [
+        "docker",
+        "compose",
+        "停止"
+      ],
+      "params": [
+        {
+          "name": "-v, --volumes",
+          "desc": "一并删除 compose 声明的具名数据卷"
+        },
+        {
+          "name": "--remove-orphans",
+          "desc": "删除未在 compose 中定义的孤儿容器"
+        },
+        {
+          "name": "-r, --rmi <type>",
+          "desc": "删除镜像：local / all"
+        },
+        {
+          "name": "-t, --timeout <sec>",
+          "desc": "停止容器等待秒数，默认 10"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_compose_down_v",
+      "name": "停止并连数据卷一起删除",
+      "command": "docker compose down -v",
+      "description": "停止服务并删除 compose 声明的具名数据卷，数据库数据会全部丢失，执行前务必确认。",
+      "categoryId": "cat_docker_hub_compose",
+      "tags": [
+        "docker",
+        "compose",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_compose_ps",
+      "name": "查看 Compose 服务状态",
+      "command": "docker compose ps",
+      "description": "列出当前项目的服务容器、状态与端口映射。",
+      "categoryId": "cat_docker_hub_compose",
+      "tags": [
+        "docker",
+        "compose",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "-a, --all",
+          "desc": "显示所有容器，含已停止"
+        },
+        {
+          "name": "-q, --quiet",
+          "desc": "只输出容器 ID"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_compose_logs",
+      "name": "查看 Compose 日志",
+      "command": "docker compose logs -f --tail=100",
+      "description": "持续跟踪所有服务的最后 100 行日志；可指定服务名只看单个服务。",
+      "categoryId": "cat_docker_hub_compose",
+      "tags": [
+        "docker",
+        "compose",
+        "日志"
+      ],
+      "params": [
+        {
+          "name": "-f, --follow",
+          "desc": "持续跟踪输出"
+        },
+        {
+          "name": "--tail=<n>",
+          "desc": "只显示最后 n 行"
+        },
+        {
+          "name": "--no-color",
+          "desc": "关闭彩色输出"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_compose_exec",
+      "name": "进入 Compose 服务容器",
+      "command": "docker compose exec <service> /bin/bash",
+      "description": "在运行中的 compose 服务容器内打开 Shell，服务名取自 yml 中的 services 键。",
+      "categoryId": "cat_docker_hub_compose",
+      "tags": [
+        "docker",
+        "compose",
+        "进入容器"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_compose_build",
+      "name": "仅构建 Compose 镜像",
+      "command": "docker compose build",
+      "description": "构建或重建 compose 文件中定义的服务镜像，不启动容器。",
+      "categoryId": "cat_docker_hub_compose",
+      "tags": [
+        "docker",
+        "compose",
+        "构建"
+      ],
+      "params": [
+        {
+          "name": "--no-cache",
+          "desc": "不使用构建缓存"
+        },
+        {
+          "name": "<service>",
+          "desc": "只构建指定服务"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_compose_pull",
+      "name": "拉取 Compose 服务镜像",
+      "command": "docker compose pull",
+      "description": "按 compose 文件拉取所有服务的最新镜像，配合 up -d 完成升级。",
+      "categoryId": "cat_docker_hub_compose",
+      "tags": [
+        "docker",
+        "compose",
+        "拉取"
+      ],
+      "params": [
+        {
+          "name": "--ignore-pull-failures",
+          "desc": "部分失败时继续拉取其他服务"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_compose_restart",
+      "name": "重启 Compose 服务",
+      "command": "docker compose restart <service>",
+      "description": "重启指定服务容器；省略服务名则重启全部服务，不重建容器。",
+      "categoryId": "cat_docker_hub_compose",
+      "tags": [
+        "docker",
+        "compose"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_compose_config",
+      "name": "校验并查看合并后配置",
+      "command": "docker compose config",
+      "description": "校验 yml 语法并输出合并多个 compose 文件、展开环境变量后的最终配置，部署前自查很有用。",
+      "categoryId": "cat_docker_hub_compose",
+      "tags": [
+        "docker",
+        "compose",
+        "排查"
+      ],
+      "params": [
+        {
+          "name": "--quiet",
+          "desc": "只校验语法不输出内容，返回退出码"
+        },
+        {
+          "name": "--services",
+          "desc": "只列出服务名称"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_compose_scale",
+      "name": "扩缩服务副本数",
+      "command": "docker compose up -d --scale <service>=3",
+      "description": "把指定服务扩展到 3 个副本（需避免端口冲突，通常配合负载均衡）。",
+      "categoryId": "cat_docker_hub_compose",
+      "tags": [
+        "docker",
+        "compose",
+        "运维"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_compose_top",
+      "name": "查看 Compose 容器进程",
+      "command": "docker compose top",
+      "description": "显示各服务容器内正在运行的进程。",
+      "categoryId": "cat_docker_hub_compose",
+      "tags": [
+        "docker",
+        "compose",
+        "监控"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_logs",
+      "name": "查看容器日志",
+      "command": "docker logs <container>",
+      "description": "输出容器主进程的标准输出与标准错误。",
+      "categoryId": "cat_docker_hub_logs",
+      "tags": [
+        "docker",
+        "日志",
+        "排查"
+      ],
+      "params": [
+        {
+          "name": "-f, --follow",
+          "desc": "持续跟踪日志输出（类似 tail -f）"
+        },
+        {
+          "name": "--tail=<n>",
+          "desc": "只显示最后 n 行，如 --tail=100"
+        },
+        {
+          "name": "-t, --timestamps",
+          "desc": "显示时间戳"
+        },
+        {
+          "name": "--since=<time>",
+          "desc": "只显示指定时间之后的日志，如 10m / 2026-01-01"
+        },
+        {
+          "name": "--until=<time>",
+          "desc": "只显示指定时间之前的日志"
+        },
+        {
+          "name": "2>&1",
+          "desc": "合并标准错误到标准输出（需 shell 支持）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_logs_tail",
+      "name": "查看最后 100 行日志",
+      "command": "docker logs --tail=100 <container>",
+      "description": "只看最近 100 行，避免日志量大时刷屏；排查启动失败时很常用。",
+      "categoryId": "cat_docker_hub_logs",
+      "tags": [
+        "docker",
+        "日志"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_logs_follow",
+      "name": "实时跟踪容器日志",
+      "command": "docker logs -f --tail=50 <container>",
+      "description": "持续输出最新日志，Ctrl+C 退出跟踪。",
+      "categoryId": "cat_docker_hub_logs",
+      "tags": [
+        "docker",
+        "日志",
+        "实时"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_inspect",
+      "name": "查看容器完整元数据",
+      "command": "docker inspect <container>",
+      "description": "输出容器 JSON 详情：状态、退出码、挂载、网络、环境变量等。\n提取单字段示例：docker inspect -f \"{{.State.Status}}\" <container>",
+      "categoryId": "cat_docker_hub_logs",
+      "tags": [
+        "docker",
+        "排查",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "-f, --format=\"<tpl>\"",
+          "desc": "提取指定字段，如 \"{{.State.Status}}\""
+        },
+        {
+          "name": "-s, --size",
+          "desc": "显示容器文件大小"
+        },
+        {
+          "name": "--type=<type>",
+          "desc": "指定对象类型：container / image / network / volume"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_inspect_exit",
+      "name": "查看容器退出码",
+      "command": "docker inspect -f \"{{.State.ExitCode}}\" <container>",
+      "description": "容器异常退出时查看返回码，配合日志定位崩溃原因。",
+      "categoryId": "cat_docker_hub_logs",
+      "tags": [
+        "docker",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_stats",
+      "name": "查看实时资源占用",
+      "command": "docker stats",
+      "description": "实时刷新各容器的 CPU、内存、网络 I/O 与块 I/O 使用情况，Ctrl+C 退出。",
+      "categoryId": "cat_docker_hub_logs",
+      "tags": [
+        "docker",
+        "监控",
+        "资源"
+      ],
+      "params": [
+        {
+          "name": "--no-stream",
+          "desc": "只输出一次当前统计后退出"
+        },
+        {
+          "name": "--format=\"<tpl>\"",
+          "desc": "自定义输出格式"
+        },
+        {
+          "name": "-a, --all",
+          "desc": "包含已停止的容器"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_stats_once",
+      "name": "查看一次资源快照",
+      "command": "docker stats --no-stream",
+      "description": "输出当前资源占用后立即退出，适合脚本采集或快速查看。",
+      "categoryId": "cat_docker_hub_logs",
+      "tags": [
+        "docker",
+        "监控"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_top",
+      "name": "查看容器内进程",
+      "command": "docker top <container>",
+      "description": "列出容器命名空间内的进程，等价于在宿主机上查看该容器的进程列表。",
+      "categoryId": "cat_docker_hub_logs",
+      "tags": [
+        "docker",
+        "排查",
+        "进程"
+      ],
+      "params": [
+        {
+          "name": "-ef, -eo <fields>",
+          "desc": "自定义 ps 输出列，如 -eo pid,cmd"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_events",
+      "name": "实时查看 Docker 事件",
+      "command": "docker events",
+      "description": "监听容器/镜像/网络的创建、启动、停止等事件流，排查自动重启等异常行为。",
+      "categoryId": "cat_docker_hub_logs",
+      "tags": [
+        "docker",
+        "排查",
+        "事件"
+      ],
+      "params": [
+        {
+          "name": "--since=<time>",
+          "desc": "从指定时间开始"
+        },
+        {
+          "name": "--filter=<expr>",
+          "desc": "按事件类型或容器过滤，如 container=web"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_info",
+      "name": "查看 Docker 引擎信息",
+      "command": "docker info",
+      "description": "显示守护进程版本、存储驱动、镜像/容器数量、CPU/内存与 Registry 镜像源配置。",
+      "categoryId": "cat_docker_hub_logs",
+      "tags": [
+        "docker",
+        "信息",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_version",
+      "name": "查看客户端与服务端版本",
+      "command": "docker version",
+      "description": "分别输出 Docker Client 与 Server 版本，确认版本不匹配或守护进程是否可连接。",
+      "categoryId": "cat_docker_hub_logs",
+      "tags": [
+        "docker",
+        "信息"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_df",
+      "name": "查看磁盘占用明细",
+      "command": "docker system df",
+      "description": "分类统计镜像、容器、本地卷与构建缓存占用的磁盘空间。",
+      "categoryId": "cat_docker_hub_clean",
+      "tags": [
+        "docker",
+        "磁盘",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "-v, --verbose",
+          "desc": "显示每项资源的详细占比与可回收空间"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_system_prune",
+      "name": "清理所有闲置资源",
+      "command": "docker system prune -f",
+      "description": "清理已停止容器、未被使用的网络、悬空镜像与构建缓存（不删具名数据卷）。",
+      "categoryId": "cat_docker_hub_clean",
+      "tags": [
+        "docker",
+        "清理"
+      ],
+      "params": [
+        {
+          "name": "-f, --force",
+          "desc": "跳过确认提示（脚本中必备）"
+        },
+        {
+          "name": "-a, --all",
+          "desc": "清理所有未使用镜像，含悬空与无引用镜像"
+        },
+        {
+          "name": "--filter=<expr>",
+          "desc": "按条件过滤，如 until=24h"
+        },
+        {
+          "name": "--volumes",
+          "desc": "同时清理未被使用的数据卷（谨慎，可能丢数据）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_prune_containers",
+      "name": "清理已停止容器",
+      "command": "docker container prune -f",
+      "description": "只删除所有处于 exited 状态的容器。",
+      "categoryId": "cat_docker_hub_clean",
+      "tags": [
+        "docker",
+        "清理",
+        "容器"
+      ],
+      "params": [
+        {
+          "name": "-f, --force",
+          "desc": "跳过确认提示"
+        },
+        {
+          "name": "--filter=<expr>",
+          "desc": "按条件过滤，如 until=24h"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_prune_images",
+      "name": "清理悬空镜像",
+      "command": "docker image prune -f",
+      "description": "只删除无标签、无容器引用的悬空镜像（<none>:<none>）。",
+      "categoryId": "cat_docker_hub_clean",
+      "tags": [
+        "docker",
+        "清理",
+        "镜像"
+      ],
+      "params": [
+        {
+          "name": "-f, --force",
+          "desc": "跳过确认提示（脚本中必备）"
+        },
+        {
+          "name": "-a, --all",
+          "desc": "清理所有未使用镜像，含悬空与无引用镜像"
+        },
+        {
+          "name": "--filter=<expr>",
+          "desc": "按条件过滤，如 until=24h"
+        },
+        {
+          "name": "--volumes",
+          "desc": "同时清理未被使用的数据卷（谨慎，可能丢数据）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_prune_images_all",
+      "name": "清理所有未使用镜像",
+      "command": "docker image prune -a -f",
+      "description": "删除当前没有任何容器引用的全部镜像，包括有标签镜像；下次启动需重新拉取。",
+      "categoryId": "cat_docker_hub_clean",
+      "tags": [
+        "docker",
+        "清理",
+        "镜像"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_prune_build",
+      "name": "清理构建缓存",
+      "command": "docker builder prune -f",
+      "description": "清理 BuildKit 构建缓存，释放磁盘空间；加 --all 清理全部缓存。",
+      "categoryId": "cat_docker_hub_clean",
+      "tags": [
+        "docker",
+        "清理",
+        "构建"
+      ],
+      "params": [
+        {
+          "name": "-a, --all",
+          "desc": "清理所有构建缓存"
+        },
+        {
+          "name": "--keep-storage=<size>",
+          "desc": "保留指定大小的缓存，如 2GB"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_rmi_dangling",
+      "name": "批量删除悬空镜像",
+      "command": "docker rmi $(docker images -f \"dangling=true\" -q)",
+      "description": "一次性删除所有 <none>:<none> 悬空镜像，等价于 docker image prune。",
+      "categoryId": "cat_docker_hub_clean",
+      "tags": [
+        "docker",
+        "镜像",
+        "清理"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_rm_stopped",
+      "name": "批量删除已停止容器",
+      "command": "docker rm $(docker ps -aq)",
+      "description": "删除全部容器（运行中的会报错停止）；更稳妥的做法是先 docker container prune。",
+      "categoryId": "cat_docker_hub_clean",
+      "tags": [
+        "docker",
+        "容器",
+        "清理",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_swarm_init",
+      "name": "初始化 Swarm 集群",
+      "command": "docker swarm init --advertise-addr <ip>",
+      "description": "把当前节点初始化为 Swarm 管理节点，并输出供工作节点加入的令牌命令。",
+      "categoryId": "cat_docker_hub_swarm",
+      "tags": [
+        "docker",
+        "swarm",
+        "集群"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_swarm_join",
+      "name": "加入 Swarm 集群",
+      "command": "docker swarm join --token <token> <manager-ip>:2377",
+      "description": "使用管理节点生成的 token 把当前节点加入为 worker 或 manager。",
+      "categoryId": "cat_docker_hub_swarm",
+      "tags": [
+        "docker",
+        "swarm",
+        "集群"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_swarm_leave",
+      "name": "离开 Swarm 集群",
+      "command": "docker swarm leave --force",
+      "description": "让当前节点退出集群；管理节点需加 --force，且集群最后一个管理节点离开后集群失效。",
+      "categoryId": "cat_docker_hub_swarm",
+      "tags": [
+        "docker",
+        "swarm",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_node_ls",
+      "name": "列出 Swarm 节点",
+      "command": "docker node ls",
+      "description": "显示集群所有节点、角色与在线状态（仅管理节点可用）。",
+      "categoryId": "cat_docker_hub_swarm",
+      "tags": [
+        "docker",
+        "swarm",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_service_ls",
+      "name": "列出 Swarm 服务",
+      "command": "docker service ls",
+      "description": "显示各服务的副本数与端口发布情况。",
+      "categoryId": "cat_docker_hub_swarm",
+      "tags": [
+        "docker",
+        "swarm",
+        "服务"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_service_scale",
+      "name": "扩缩 Swarm 服务副本",
+      "command": "docker service scale <service>=3",
+      "description": "将指定服务调整到 3 个副本，Swarm 自动调度到可用节点。",
+      "categoryId": "cat_docker_hub_swarm",
+      "tags": [
+        "docker",
+        "swarm",
+        "运维"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_service_logs",
+      "name": "查看 Swarm 服务日志",
+      "command": "docker service logs -f <service>",
+      "description": "聚合查看服务所有副本任务的日志输出。",
+      "categoryId": "cat_docker_hub_swarm",
+      "tags": [
+        "docker",
+        "swarm",
+        "日志"
+      ],
+      "params": [
+        {
+          "name": "--tail=<n>",
+          "desc": "只显示最后 n 行"
+        },
+        {
+          "name": "-f, --follow",
+          "desc": "持续跟踪"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_stack_deploy",
+      "name": "部署 Swarm Stack",
+      "command": "docker stack deploy -c docker-compose.yml <stack>",
+      "description": "基于 compose 文件在 Swarm 集群中部署或更新一组服务。",
+      "categoryId": "cat_docker_hub_swarm",
+      "tags": [
+        "docker",
+        "swarm",
+        "部署"
+      ],
+      "params": [
+        {
+          "name": "--prune",
+          "desc": "删除 stack 中已不再声明的服务"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_context_ls",
+      "name": "列出 Docker 上下文",
+      "command": "docker context ls",
+      "description": "查看本机配置的所有 Docker 端点（本地、远程 SSH、云主机），带 * 为当前上下文。",
+      "categoryId": "cat_docker_hub_swarm",
+      "tags": [
+        "docker",
+        "运维",
+        "上下文"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_docker_hub_context_use",
+      "name": "切换 Docker 上下文",
+      "command": "docker context use <name>",
+      "description": "切换后续 docker 命令作用的守护进程，如切换到远程服务器或 Colima/Rancher Desktop。",
+      "categoryId": "cat_docker_hub_swarm",
+      "tags": [
+        "docker",
+        "运维",
+        "上下文"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    }
+  ]
+}

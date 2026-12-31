@@ -1,0 +1,3072 @@
+{
+  "version": 1,
+  "settings": {
+    "theme": "light",
+    "bg": "forest"
+  },
+  "categories": [
+    {
+      "id": "cat_redis_hub",
+      "name": "Redis 常用命令",
+      "parentId": null,
+      "order": 10,
+      "color": "#dc382d"
+    },
+    {
+      "id": "cat_redis_hub_conn",
+      "name": "连接与客户端管理",
+      "parentId": "cat_redis_hub",
+      "order": 0,
+      "color": "#dc382d"
+    },
+    {
+      "id": "cat_redis_hub_key",
+      "name": "Key 操作与过期",
+      "parentId": "cat_redis_hub",
+      "order": 1,
+      "color": "#f97316"
+    },
+    {
+      "id": "cat_redis_hub_string",
+      "name": "String 与原子计数",
+      "parentId": "cat_redis_hub",
+      "order": 2,
+      "color": "#fbbf24"
+    },
+    {
+      "id": "cat_redis_hub_hash",
+      "name": "Hash 哈希",
+      "parentId": "cat_redis_hub",
+      "order": 3,
+      "color": "#84cc16"
+    },
+    {
+      "id": "cat_redis_hub_list",
+      "name": "List 列表",
+      "parentId": "cat_redis_hub",
+      "order": 4,
+      "color": "#22c55e"
+    },
+    {
+      "id": "cat_redis_hub_set",
+      "name": "Set 集合",
+      "parentId": "cat_redis_hub",
+      "order": 5,
+      "color": "#14b8a6"
+    },
+    {
+      "id": "cat_redis_hub_zset",
+      "name": "ZSet 有序集合",
+      "parentId": "cat_redis_hub",
+      "order": 6,
+      "color": "#06b6d4"
+    },
+    {
+      "id": "cat_redis_hub_tx",
+      "name": "事务、Lua 与发布订阅",
+      "parentId": "cat_redis_hub",
+      "order": 7,
+      "color": "#3b82f6"
+    },
+    {
+      "id": "cat_redis_hub_persist",
+      "name": "持久化与备份",
+      "parentId": "cat_redis_hub",
+      "order": 8,
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "cat_redis_hub_cluster",
+      "name": "主从、集群与哨兵",
+      "parentId": "cat_redis_hub",
+      "order": 9,
+      "color": "#c084fc"
+    },
+    {
+      "id": "cat_redis_hub_ops",
+      "name": "监控、性能与运维排查",
+      "parentId": "cat_redis_hub",
+      "order": 10,
+      "color": "#ec4899"
+    }
+  ],
+  "commands": [
+    {
+      "id": "cmd_redis_hub_cli",
+      "name": "连接本地 Redis",
+      "command": "redis-cli",
+      "description": "默认连接 127.0.0.1:6379 的 0 号库，进入交互式命令行；连通则 PING 返回 PONG。",
+      "categoryId": "cat_redis_hub_conn",
+      "tags": [
+        "redis-cli",
+        "连接"
+      ],
+      "params": [
+        {
+          "name": "-h <host>",
+          "desc": "服务器地址，默认 127.0.0.1"
+        },
+        {
+          "name": "-p <port>",
+          "desc": "端口，默认 6379"
+        },
+        {
+          "name": "-a <password>",
+          "desc": "密码认证（命令行明文有泄露风险，推荐用 REDISCLI_AUTH 环境变量）"
+        },
+        {
+          "name": "-n <db>",
+          "desc": "指定数据库编号，默认 0"
+        },
+        {
+          "name": "--raw",
+          "desc": "原始格式输出，便于脚本与管道处理"
+        },
+        {
+          "name": "--no-auth-warning",
+          "desc": "抑制命令行密码警告"
+        },
+        {
+          "name": "--scan",
+          "desc": "配合 --pattern 批量扫描匹配的 Key"
+        },
+        {
+          "name": "--rdb <file>",
+          "desc": "从远端导出 RDB 快照到本地文件"
+        },
+        {
+          "name": "--pipe",
+          "desc": "批量导入管道模式，配合 redis-check-rdb 或协议文件"
+        },
+        {
+          "name": "--bigkeys",
+          "desc": "采样分析大 Key 分布"
+        },
+        {
+          "name": "--stat",
+          "desc": "持续滚动显示每秒命令数与网络流量"
+        },
+        {
+          "name": "--latency",
+          "desc": "持续测量客户端到服务端的响应延迟"
+        },
+        {
+          "name": "--eval <file>",
+          "desc": "执行 Lua 脚本文件"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cli_auth",
+      "name": "连接带密码的 Redis",
+      "command": "redis-cli -h 127.0.0.1 -p 6379 -a <password>",
+      "description": "指定地址、端口与密码连接；⚠️ -a 会在命令行与进程列表中暴露明文密码，生产环境建议改用 REDISCLI_AUTH 环境变量后执行 redis-cli。",
+      "categoryId": "cat_redis_hub_conn",
+      "tags": [
+        "redis-cli",
+        "auth",
+        "密码"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cli_env_auth",
+      "name": "环境变量方式安全认证",
+      "command": "REDISCLI_AUTH=<password> redis-cli -h 127.0.0.1 -p 6379",
+      "description": "通过环境变量传密码，避免历史记录与 ps 输出泄露；Linux/macOS 写法，Windows PowerShell 用 $env:REDISCLI_AUTH=\"<password>\" 先设置再执行。",
+      "categoryId": "cat_redis_hub_conn",
+      "tags": [
+        "redis-cli",
+        "auth",
+        "安全"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cli_db",
+      "name": "连接指定数据库",
+      "command": "redis-cli -n 2",
+      "description": "连接 2 号库（Redis 默认 16 个库，编号 0~15，由 databases 配置决定）；交互中也可 SELECT <db> 切换。",
+      "categoryId": "cat_redis_hub_conn",
+      "tags": [
+        "redis-cli",
+        "database"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cli_raw",
+      "name": "原始格式输出",
+      "command": "redis-cli --raw GET user:1",
+      "description": "去掉引号与转义直接输出字符串，便于脚本、管道与换行文本查看。",
+      "categoryId": "cat_redis_hub_conn",
+      "tags": [
+        "redis-cli",
+        "raw",
+        "脚本"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_ping",
+      "name": "测试连通性",
+      "command": "PING",
+      "description": "服务端正常返回 PONG；带参数时原样返回参数，如 PING hello 返回 \"hello\"。",
+      "categoryId": "cat_redis_hub_conn",
+      "tags": [
+        "ping",
+        "连通性"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_auth",
+      "name": "交互中认证",
+      "command": "AUTH <password>",
+      "description": "在 redis-cli 交互界面内认证；若配置 requirepass 未认证执行命令会返回 NOAUTH。",
+      "categoryId": "cat_redis_hub_conn",
+      "tags": [
+        "auth",
+        "密码"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_select",
+      "name": "切换数据库",
+      "command": "SELECT 1",
+      "description": "切换到 1 号库；注意 Redis Cluster 仅支持 0 号库，SELECT 会报错。",
+      "categoryId": "cat_redis_hub_conn",
+      "tags": [
+        "select",
+        "database"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_hello",
+      "name": "查看协议与服务端信息",
+      "command": "HELLO 3",
+      "description": "切换到 RESP3 协议并返回服务端版本、模式、角色等信息（Redis 6.0+）。",
+      "categoryId": "cat_redis_hub_conn",
+      "tags": [
+        "hello",
+        "resp3"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_client_list",
+      "name": "查看客户端连接",
+      "command": "CLIENT LIST",
+      "description": "列出所有连接的 IP、端口、db、空闲时长、命令缓冲与客户端名称，排查连接泄漏。",
+      "categoryId": "cat_redis_hub_conn",
+      "tags": [
+        "client",
+        "连接数"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_client_setname",
+      "name": "给当前连接命名",
+      "command": "CLIENT SETNAME app-order-service",
+      "description": "为当前连接设置可识别的名称，便于在 CLIENT LIST 中定位是哪个服务占用了连接。",
+      "categoryId": "cat_redis_hub_conn",
+      "tags": [
+        "client",
+        "命名"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_client_kill",
+      "name": "踢掉指定客户端（危险）",
+      "command": "CLIENT KILL ADDR 10.0.0.5:54321",
+      "description": "按地址断开客户端连接，也可用 ID <id> / TYPE normal / SKIPME yes 过滤；⚠️ 会强制中断业务连接，请确认目标。",
+      "categoryId": "cat_redis_hub_conn",
+      "tags": [
+        "client",
+        "kill",
+        "危险"
+      ],
+      "params": [
+        {
+          "name": "ADDR <ip:port>",
+          "desc": "按客户端地址匹配"
+        },
+        {
+          "name": "ID <id>",
+          "desc": "按 CLIENT ID 匹配"
+        },
+        {
+          "name": "TYPE <type>",
+          "desc": "normal / replica / pubsub"
+        },
+        {
+          "name": "SKIPME yes/no",
+          "desc": "是否跳过当前连接"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_quit",
+      "name": "退出客户端",
+      "command": "QUIT",
+      "description": "正常关闭与 Redis 的连接并退出 redis-cli。",
+      "categoryId": "cat_redis_hub_conn",
+      "tags": [
+        "quit",
+        "退出"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_keys",
+      "name": "模式匹配查找 Key（危险）",
+      "command": "KEYS user:*",
+      "description": "⚠️ KEYS 会阻塞主线程遍历整个键空间，生产环境大数据量下严禁使用，请改用 SCAN 迭代。",
+      "categoryId": "cat_redis_hub_key",
+      "tags": [
+        "keys",
+        "查找",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_scan",
+      "name": "安全迭代扫描 Key",
+      "command": "SCAN 0 MATCH user:* COUNT 100",
+      "description": "基于游标分批扫描，不阻塞主线程；首次游标为 0，返回值第一个元素为下次游标，为 0 表示遍历结束。",
+      "categoryId": "cat_redis_hub_key",
+      "tags": [
+        "scan",
+        "遍历",
+        "推荐"
+      ],
+      "params": [
+        {
+          "name": "MATCH <pattern>",
+          "desc": "按 glob 模式过滤，如 user:*"
+        },
+        {
+          "name": "COUNT <n>",
+          "desc": "每次迭代建议扫描数量，默认 10"
+        },
+        {
+          "name": "TYPE <type>",
+          "desc": "只返回指定类型的 Key（Redis 6.0+）"
+        },
+        {
+          "name": "NOVALUES",
+          "desc": "HSCAN / SSCAN / ZSCAN 只返回字段名或成员"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cli_scan",
+      "name": "命令行批量扫描 Key",
+      "command": "redis-cli --scan --pattern \"user:*\"",
+      "description": "封装了 SCAN 迭代，一行一个 Key 输出，适合与 xargs 等管道配合做批量处理。",
+      "categoryId": "cat_redis_hub_key",
+      "tags": [
+        "redis-cli",
+        "scan",
+        "脚本"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_exists",
+      "name": "判断 Key 是否存在",
+      "command": "EXISTS user:1",
+      "description": "存在返回 1，不存在返回 0；可传多个 Key 返回存在的总数，如 EXISTS k1 k2 k3。",
+      "categoryId": "cat_redis_hub_key",
+      "tags": [
+        "exists",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_type",
+      "name": "查看 Key 数据类型",
+      "command": "TYPE user:1",
+      "description": "返回 string / hash / list / set / zstream / stream / none（不存在）。",
+      "categoryId": "cat_redis_hub_key",
+      "tags": [
+        "type",
+        "数据类型"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_del",
+      "name": "删除 Key（同步）",
+      "command": "DEL user:1",
+      "description": "删除一个或多个 Key，返回实际删除数量；大 Key 同步释放内存可能造成短暂阻塞，建议优先 UNLINK。",
+      "categoryId": "cat_redis_hub_key",
+      "tags": [
+        "del",
+        "删除"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_unlink",
+      "name": "异步删除 Key（推荐）",
+      "command": "UNLINK big:cache:1",
+      "description": "Redis 4.0+ 把内存释放放到后台线程异步执行，避免删除大 Key 阻塞主线程，生产环境推荐替代 DEL。",
+      "categoryId": "cat_redis_hub_key",
+      "tags": [
+        "unlink",
+        "异步删除",
+        "推荐"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_expire",
+      "name": "设置秒级过期",
+      "command": "EXPIRE session:123 3600",
+      "description": "设置 Key 在 3600 秒后过期，返回 1 表示成功、0 表示 Key 不存在。",
+      "categoryId": "cat_redis_hub_key",
+      "tags": [
+        "expire",
+        "过期",
+        "ttl"
+      ],
+      "params": [
+        {
+          "name": "EXPIRE <key> <sec>",
+          "desc": "设置秒级过期时间"
+        },
+        {
+          "name": "PEXPIRE <key> <ms>",
+          "desc": "设置毫秒级过期时间"
+        },
+        {
+          "name": "EXPIREAT <key> <timestamp>",
+          "desc": "设置 Unix 秒级过期时间点"
+        },
+        {
+          "name": "PERSIST <key>",
+          "desc": "移除过期时间，恢复永久有效"
+        },
+        {
+          "name": "TTL <key>",
+          "desc": "查看剩余秒数：-1 永不过期，-2 Key 不存在"
+        },
+        {
+          "name": "PTTL <key>",
+          "desc": "查看剩余毫秒数"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_pexpire",
+      "name": "设置毫秒级过期",
+      "command": "PEXPIRE lock:order 30000",
+      "description": "毫秒级过期，常用于分布式锁与短时限流计数，避免秒级精度不足。",
+      "categoryId": "cat_redis_hub_key",
+      "tags": [
+        "pexpire",
+        "过期",
+        "锁"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_ttl",
+      "name": "查看剩余过期时间",
+      "command": "TTL session:123",
+      "description": "返回剩余秒数；-1 表示永不过期，-2 表示 Key 不存在。配合 PTTL 可看毫秒精度。",
+      "categoryId": "cat_redis_hub_key",
+      "tags": [
+        "ttl",
+        "过期",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_persist",
+      "name": "移除过期时间",
+      "command": "PERSIST config:global",
+      "description": "取消 Key 的过期设置使其永久有效，返回 1 成功、0 表示 Key 不存在或本就无过期时间。",
+      "categoryId": "cat_redis_hub_key",
+      "tags": [
+        "persist",
+        "过期"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_rename",
+      "name": "重命名 Key",
+      "command": "RENAME user:old user:new",
+      "description": "若目标 Key 已存在会被覆盖；生产环境推荐 RENAMENX（仅目标不存在时才重命名）避免误覆盖。",
+      "categoryId": "cat_redis_hub_key",
+      "tags": [
+        "rename",
+        "重命名"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_randomkey",
+      "name": "随机返回一个 Key",
+      "command": "RANDOMKEY",
+      "description": "从当前库中随机取出一个 Key，用于抽样查看键空间内容。",
+      "categoryId": "cat_redis_hub_key",
+      "tags": [
+        "randomkey",
+        "抽样"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_dbsize",
+      "name": "查看当前库 Key 总数",
+      "command": "DBSIZE",
+      "description": "返回当前数据库 Key 数量；各库分布可用 INFO keyspace 一次查看。",
+      "categoryId": "cat_redis_hub_key",
+      "tags": [
+        "dbsize",
+        "统计"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_memory_usage",
+      "name": "估算 Key 内存占用",
+      "command": "MEMORY USAGE user:1",
+      "description": "返回指定 Key 及其值占用的字节数；加 SAMPLES 0 可精确统计嵌套结构（较慢）。",
+      "categoryId": "cat_redis_hub_key",
+      "tags": [
+        "memory",
+        "大key",
+        "内存"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_object_encoding",
+      "name": "查看底层编码",
+      "command": "OBJECT ENCODING user:1",
+      "description": "返回 embstr / raw / int / hashtable / listpack / quicklist / skiplist 等，排查内存优化与编码转换。",
+      "categoryId": "cat_redis_hub_key",
+      "tags": [
+        "object",
+        "编码",
+        "内存"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_touch",
+      "name": "更新 Key 最近访问时间",
+      "command": "TOUCH user:1",
+      "description": "刷新 LRU/LFU 访问时间，返回被触碰的 Key 数量；不影响值本身。",
+      "categoryId": "cat_redis_hub_key",
+      "tags": [
+        "touch",
+        "lru"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_set",
+      "name": "设置字符串值",
+      "command": "SET user:1 \"alice\"",
+      "description": "最基础的写入命令；可组合 EX / PX / NX / XX / KEEPTTL 实现缓存、分布式锁等常见语义。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "set",
+        "string"
+      ],
+      "params": [
+        {
+          "name": "EX <sec>",
+          "desc": "设置秒级过期时间"
+        },
+        {
+          "name": "PX <ms>",
+          "desc": "设置毫秒级过期时间"
+        },
+        {
+          "name": "NX",
+          "desc": "仅当 Key 不存在时才写入"
+        },
+        {
+          "name": "XX",
+          "desc": "仅当 Key 已存在时才写入"
+        },
+        {
+          "name": "KEEPTTL",
+          "desc": "保留原 Key 的剩余过期时间（Redis 6.0+）"
+        },
+        {
+          "name": "GET",
+          "desc": "写入前返回旧值（Redis 6.2+）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_set_nx_ex",
+      "name": "分布式锁 / 防重复写入",
+      "command": "SET lock:order:1001 \"owner-a\" NX EX 30",
+      "description": "仅当 Key 不存在时写入并设 30 秒过期，是经典的分布式锁获取写法；释放锁应用 Lua 校验 value 后再 DEL，防止误删他人锁。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "set",
+        "nx",
+        "分布式锁"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_get",
+      "name": "读取字符串值",
+      "command": "GET user:1",
+      "description": "Key 不存在或非 string 类型时返回 nil / WRONGTYPE 错误。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "get",
+        "string"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_getex",
+      "name": "读取并设置新过期时间",
+      "command": "GETEX user:1 EX 3600",
+      "description": "Redis 6.2+ 一次命令完成读取与续期，省去 GET + EXPIRE 两次往返；可加 PERSIST 移除过期。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "getex",
+        "续期",
+        "string"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_getdel",
+      "name": "读取并删除（原子）",
+      "command": "GETDEL token:abc",
+      "description": "Redis 6.2+ 原子地读取并删除，适合一次性令牌消费，避免 GET 与 DEL 之间的并发重复消费。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "getdel",
+        "原子",
+        "令牌"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_mset",
+      "name": "批量设置多个 Key",
+      "command": "MSET user:1 \"alice\" user:2 \"bob\"",
+      "description": "原子地写入多个 Key，会覆盖已有值；如需全部不存在才写入用 MSETNX。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "mset",
+        "批量"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_mget",
+      "name": "批量读取多个 Key",
+      "command": "MGET user:1 user:2 user:3",
+      "description": "一次网络往返读取多个 string，按请求顺序返回结果，不存在的位返回 nil；可大幅降低 RTT。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "mget",
+        "批量"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_setex",
+      "name": "写入并设秒级过期",
+      "command": "SETEX cache:homepage 300 \"html-content\"",
+      "description": "等价于 SET key value EX seconds，老版本 Redis 常用写法。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "setex",
+        "过期"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_setnx",
+      "name": "仅不存在时写入",
+      "command": "SETNX lock:init \"1\"",
+      "description": "存在时不改动并返回 0；由于无法同时设过期时间，分布式锁更推荐 SET ... NX EX。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "setnx",
+        "原子"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_getset",
+      "name": "设置新值并返回旧值",
+      "command": "GETSET counter:day 0",
+      "description": "原子地读取旧值并设置新值，常用于按天重置计数并取走前一日结果。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "getset",
+        "原子"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_incr",
+      "name": "原子自增 1",
+      "command": "INCR page:view:1",
+      "description": "值不存在时先初始化为 0 再自增；非整数会报错，可用于并发计数、ID 生成。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "incr",
+        "计数",
+        "原子"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_decr",
+      "name": "原子自减 1",
+      "command": "DECR stock:item:1",
+      "description": "原子减 1，可用于库存扣减；注意可能减成负数，需按业务校验或配合 Lua 控制。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "decr",
+        "计数",
+        "原子"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_incrby",
+      "name": "按步长自增",
+      "command": "INCRBY page:view:1 10",
+      "description": "按指定整数步长增减（负数即减），仍是单命令原子操作。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "incrby",
+        "计数"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_incrbyfloat",
+      "name": "按浮点步长自增",
+      "command": "INCRBYFLOAT account:balance 0.5",
+      "description": "支持浮点数增减，适合金额/评分等小数累加；浮点精度场景建议仍以分为单位用整数。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "incrbyfloat",
+        "浮点"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_append",
+      "name": "追加字符串",
+      "command": "APPEND log:tail \"line1\\n\"",
+      "description": "Key 不存在则新建；返回追加后的总字节长度。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "append",
+        "string"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_strlen",
+      "name": "查看字符串长度",
+      "command": "STRLEN user:1",
+      "description": "返回值的字节长度（非字符数），UTF-8 中文一个汉字占 3 字节。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "strlen",
+        "长度"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_bitcount",
+      "name": "统计位图中 1 的数量",
+      "command": "BITCOUNT sign:2026-12-31",
+      "description": "常用于日活/签到统计；可加起止字节范围，配合 BITOP 做多日 AND/OR 聚合。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "bitmap",
+        "bitcount",
+        "统计"
+      ],
+      "params": [
+        {
+          "name": "start end",
+          "desc": "只统计指定字节区间，支持负数索引"
+        },
+        {
+          "name": "BYTE / BIT",
+          "desc": "区间单位按字节或按位解释"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_setbit",
+      "name": "设置位图指定位",
+      "command": "SETBIT sign:2026-12-31 100 1",
+      "description": "把偏移 100 的 bit 置 1，返回该位原来的值；偏移量从 0 开始，用户 ID 较大时注意内存占用。",
+      "categoryId": "cat_redis_hub_string",
+      "tags": [
+        "bitmap",
+        "setbit"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_hset",
+      "name": "设置哈希字段",
+      "command": "HSET user:1 name \"alice\" age 30",
+      "description": "Redis 4.0+ 支持一次设置多个 field-value，返回新增字段数（更新已有字段返回 0）。",
+      "categoryId": "cat_redis_hub_hash",
+      "tags": [
+        "hset",
+        "hash"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_hget",
+      "name": "读取哈希单个字段",
+      "command": "HGET user:1 name",
+      "description": "读取指定 field 的值；字段或 Key 不存在返回 nil。",
+      "categoryId": "cat_redis_hub_hash",
+      "tags": [
+        "hget",
+        "hash"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_hmget",
+      "name": "批量读取哈希字段",
+      "command": "HMGET user:1 name age email",
+      "description": "一次读取多个字段，按请求顺序返回数组，不存在的字段为 nil。",
+      "categoryId": "cat_redis_hub_hash",
+      "tags": [
+        "hmget",
+        "hash",
+        "批量"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_hgetall",
+      "name": "读取整个哈希",
+      "command": "HGETALL user:1",
+      "description": "返回所有 field 与 value 的扁平列表；字段极多时请改用 HSCAN，避免大响应阻塞。",
+      "categoryId": "cat_redis_hub_hash",
+      "tags": [
+        "hgetall",
+        "hash"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_hscan",
+      "name": "迭代扫描哈希字段",
+      "command": "HSCAN user:1 0 MATCH \"addr:*\" COUNT 100",
+      "description": "游标式分批扫描 Hash 字段，适合字段数量大的对象，避免 HGETALL 造成大 Key 读取。",
+      "categoryId": "cat_redis_hub_hash",
+      "tags": [
+        "hscan",
+        "hash",
+        "推荐"
+      ],
+      "params": [
+        {
+          "name": "MATCH <pattern>",
+          "desc": "按 glob 模式过滤，如 user:*"
+        },
+        {
+          "name": "COUNT <n>",
+          "desc": "每次迭代建议扫描数量，默认 10"
+        },
+        {
+          "name": "TYPE <type>",
+          "desc": "只返回指定类型的 Key（Redis 6.0+）"
+        },
+        {
+          "name": "NOVALUES",
+          "desc": "HSCAN / SSCAN / ZSCAN 只返回字段名或成员"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_hdel",
+      "name": "删除哈希字段",
+      "command": "HDEL user:1 age email",
+      "description": "删除一个或多个字段，返回实际删除数量；字段全删完后 Key 自动移除。",
+      "categoryId": "cat_redis_hub_hash",
+      "tags": [
+        "hdel",
+        "hash"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_hexists",
+      "name": "判断字段是否存在",
+      "command": "HEXISTS user:1 name",
+      "description": "存在返回 1，否则返回 0。",
+      "categoryId": "cat_redis_hub_hash",
+      "tags": [
+        "hexists",
+        "hash"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_hlen",
+      "name": "查看字段数量",
+      "command": "HLEN user:1",
+      "description": "返回 Hash 中 field 的总数。",
+      "categoryId": "cat_redis_hub_hash",
+      "tags": [
+        "hlen",
+        "hash"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_hkeys",
+      "name": "列出所有字段名",
+      "command": "HKEYS user:1",
+      "description": "只返回 field 列表；大 Hash 应改用 HSCAN + NOVALUES。",
+      "categoryId": "cat_redis_hub_hash",
+      "tags": [
+        "hkeys",
+        "hash"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_hvals",
+      "name": "列出所有字段值",
+      "command": "HVALS user:1",
+      "description": "只返回 value 列表；大 Hash 应改用 HSCAN。",
+      "categoryId": "cat_redis_hub_hash",
+      "tags": [
+        "hvals",
+        "hash"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_hincrby",
+      "name": "字段值原子自增",
+      "command": "HINCRBY user:1 login_count 1",
+      "description": "对 Hash 中整数字段做原子增减，不存在则初始化为 0；适合对象内计数器。",
+      "categoryId": "cat_redis_hub_hash",
+      "tags": [
+        "hincrby",
+        "计数",
+        "hash"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_hsetnx",
+      "name": "仅字段不存在时设置",
+      "command": "HSETNX user:1 name \"alice\"",
+      "description": "字段已存在则不覆盖并返回 0。",
+      "categoryId": "cat_redis_hub_hash",
+      "tags": [
+        "hsetnx",
+        "hash"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_hrandfield",
+      "name": "随机返回字段",
+      "command": "HRANDFIELD user:1 3 WITHVALUES",
+      "description": "Redis 6.2+ 随机返回指定数量字段，加 WITHVALUES 同时返回值；适合抽样与随机推荐。",
+      "categoryId": "cat_redis_hub_hash",
+      "tags": [
+        "hrandfield",
+        "hash"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_lpush",
+      "name": "从左侧插入元素",
+      "command": "LPUSH queue:jobs \"job-1\"",
+      "description": "头插法，可一次插入多个值；常与 BRPOP 组合实现「左进右出」 FIFO 队列。",
+      "categoryId": "cat_redis_hub_list",
+      "tags": [
+        "lpush",
+        "list",
+        "队列"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_rpush",
+      "name": "从右侧插入元素",
+      "command": "RPUSH queue:jobs \"job-1\"",
+      "description": "尾插法，常与 BLPOP 组合实现 FIFO 队列，或与 LPOP 组合实现栈。",
+      "categoryId": "cat_redis_hub_list",
+      "tags": [
+        "rpush",
+        "list",
+        "队列"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_lpop",
+      "name": "从左侧弹出元素",
+      "command": "LPOP queue:jobs",
+      "description": "返回并移除头元素；可加数量参数一次弹出多个（Redis 6.2+）。",
+      "categoryId": "cat_redis_hub_list",
+      "tags": [
+        "lpop",
+        "list"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_rpop",
+      "name": "从右侧弹出元素",
+      "command": "RPOP queue:jobs",
+      "description": "返回并移除尾元素。",
+      "categoryId": "cat_redis_hub_list",
+      "tags": [
+        "rpop",
+        "list"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_blpop",
+      "name": "阻塞式左侧弹出",
+      "command": "BLPOP queue:jobs 5",
+      "description": "列表为空时最多阻塞 5 秒等待新元素，超时返回 nil；是简易消息队列的常用消费方式。",
+      "categoryId": "cat_redis_hub_list",
+      "tags": [
+        "blpop",
+        "阻塞",
+        "队列"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_brpop",
+      "name": "阻塞式右侧弹出",
+      "command": "BRPOP queue:jobs 5",
+      "description": "与 BLPOP 对应，从尾部阻塞弹出；可监听多个 Key，按给出的顺序检查。",
+      "categoryId": "cat_redis_hub_list",
+      "tags": [
+        "brpop",
+        "阻塞",
+        "队列"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_lrange",
+      "name": "查看列表区间元素",
+      "command": "LRANGE queue:jobs 0 -1",
+      "description": "0 -1 返回全部元素；下标从 0 开始，负数表示从尾部计数。列表很长时务必限制范围。",
+      "categoryId": "cat_redis_hub_list",
+      "tags": [
+        "lrange",
+        "list",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_llen",
+      "name": "查看列表长度",
+      "command": "LLEN queue:jobs",
+      "description": "返回列表元素总数，O(1) 复杂度。",
+      "categoryId": "cat_redis_hub_list",
+      "tags": [
+        "llen",
+        "list"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_lindex",
+      "name": "按索引获取元素",
+      "command": "LINDEX queue:jobs 0",
+      "description": "按下标取元素，负数从尾部计数；线性遍历，大列表中间位置访问较慢。",
+      "categoryId": "cat_redis_hub_list",
+      "tags": [
+        "lindex",
+        "list"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_lset",
+      "name": "按索引修改元素",
+      "command": "LSET queue:jobs 0 \"job-new\"",
+      "description": "设置指定下标元素的值，下标越界会报错。",
+      "categoryId": "cat_redis_hub_list",
+      "tags": [
+        "lset",
+        "list"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_lrem",
+      "name": "按值删除元素",
+      "command": "LREM queue:jobs 0 \"job-1\"",
+      "description": "count>0 从头删 N 个，count<0 从尾删，count=0 删除全部匹配项。",
+      "categoryId": "cat_redis_hub_list",
+      "tags": [
+        "lrem",
+        "list"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_ltrim",
+      "name": "裁剪列表保留区间",
+      "command": "LTRIM queue:jobs 0 99",
+      "description": "只保留下标 0~99 的元素，常用于限制最新 N 条日志/消息，避免列表无限增长。",
+      "categoryId": "cat_redis_hub_list",
+      "tags": [
+        "ltrim",
+        "裁剪",
+        "list"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_rpoplpush",
+      "name": "原子转移队列元素",
+      "command": "RPOPLPUSH queue:jobs queue:processing",
+      "description": "从源列表尾弹出并压入目标列表头，原子完成；用于可靠队列的「处理中」备份。",
+      "categoryId": "cat_redis_hub_list",
+      "tags": [
+        "rpoplpush",
+        "队列",
+        "原子"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_lmove",
+      "name": "原子移动列表元素",
+      "command": "LMOVE queue:jobs queue:processing RIGHT LEFT",
+      "description": "Redis 6.2+ 替代 RPOPLPUSH，可分别指定源/目标弹出与插入方向。",
+      "categoryId": "cat_redis_hub_list",
+      "tags": [
+        "lmove",
+        "队列",
+        "原子"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_lpos",
+      "name": "查找元素位置",
+      "command": "LPOS queue:jobs \"job-1\"",
+      "description": "Redis 6.0+ 返回匹配元素的下标列表，支持 COUNT 与 RANK 参数。",
+      "categoryId": "cat_redis_hub_list",
+      "tags": [
+        "lpos",
+        "list"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_sadd",
+      "name": "添加集合成员",
+      "command": "SADD tags:1 \"java\" \"redis\"",
+      "description": "添加一个或多个成员，自动去重，返回新增成员数。",
+      "categoryId": "cat_redis_hub_set",
+      "tags": [
+        "sadd",
+        "set",
+        "集合"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_srem",
+      "name": "删除集合成员",
+      "command": "SREM tags:1 \"java\"",
+      "description": "移除一个或多个成员，返回实际移除数量。",
+      "categoryId": "cat_redis_hub_set",
+      "tags": [
+        "srem",
+        "set"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_smembers",
+      "name": "查看全部成员",
+      "command": "SMEMBERS tags:1",
+      "description": "返回所有成员（无序）；大集合请改用 SSCAN 分批迭代。",
+      "categoryId": "cat_redis_hub_set",
+      "tags": [
+        "smembers",
+        "set"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_sscan",
+      "name": "迭代扫描集合",
+      "command": "SSCAN tags:1 0 MATCH \"j*\" COUNT 100",
+      "description": "游标式扫描 Set 成员，避免 SMEMBERS 一次性返回过多数据。",
+      "categoryId": "cat_redis_hub_set",
+      "tags": [
+        "sscan",
+        "set",
+        "推荐"
+      ],
+      "params": [
+        {
+          "name": "MATCH <pattern>",
+          "desc": "按 glob 模式过滤，如 user:*"
+        },
+        {
+          "name": "COUNT <n>",
+          "desc": "每次迭代建议扫描数量，默认 10"
+        },
+        {
+          "name": "TYPE <type>",
+          "desc": "只返回指定类型的 Key（Redis 6.0+）"
+        },
+        {
+          "name": "NOVALUES",
+          "desc": "HSCAN / SSCAN / ZSCAN 只返回字段名或成员"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_sismember",
+      "name": "判断成员是否存在",
+      "command": "SISMEMBER tags:1 \"java\"",
+      "description": "存在返回 1，否则返回 0；O(1) 复杂度。",
+      "categoryId": "cat_redis_hub_set",
+      "tags": [
+        "sismember",
+        "set"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_scard",
+      "name": "查看集合大小",
+      "command": "SCARD tags:1",
+      "description": "返回集合成员总数。",
+      "categoryId": "cat_redis_hub_set",
+      "tags": [
+        "scard",
+        "set"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_spop",
+      "name": "随机弹出成员",
+      "command": "SPOP tags:1 2",
+      "description": "随机移除并返回指定数量成员（默认 1），适合抽奖、随机任务分配。",
+      "categoryId": "cat_redis_hub_set",
+      "tags": [
+        "spop",
+        "随机",
+        "set"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_srandmember",
+      "name": "随机获取成员（不删除）",
+      "command": "SRANDMEMBER tags:1 3",
+      "description": "随机返回成员但不移除；count 为负数时允许重复返回。",
+      "categoryId": "cat_redis_hub_set",
+      "tags": [
+        "srandmember",
+        "随机",
+        "set"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_sdiff",
+      "name": "差集",
+      "command": "SDIFF tags:1 tags:2",
+      "description": "返回在 tags:1 中但不在 tags:2 中的成员；SDIFFSTORE 可把结果存入新 Key。",
+      "categoryId": "cat_redis_hub_set",
+      "tags": [
+        "sdiff",
+        "集合运算"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_sinter",
+      "name": "交集",
+      "command": "SINTER tags:1 tags:2",
+      "description": "返回多个集合共有的成员，常用于共同关注、标签筛选；SINTERSTORE 可存储结果。",
+      "categoryId": "cat_redis_hub_set",
+      "tags": [
+        "sinter",
+        "集合运算"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_sunion",
+      "name": "并集",
+      "command": "SUNION tags:1 tags:2",
+      "description": "返回多个集合的全部成员（去重）；SUNIONSTORE 可存储结果。",
+      "categoryId": "cat_redis_hub_set",
+      "tags": [
+        "sunion",
+        "集合运算"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_zadd",
+      "name": "添加带分数的成员",
+      "command": "ZADD rank:score 100 \"alice\" 95 \"bob\"",
+      "description": "按 score 有序存储，成员唯一；可组合 NX（仅新增）/ XX（仅更新）/ GT / LT / CH（返回变更数）。",
+      "categoryId": "cat_redis_hub_zset",
+      "tags": [
+        "zadd",
+        "zset",
+        "排行榜"
+      ],
+      "params": [
+        {
+          "name": "NX / XX",
+          "desc": "仅添加新成员 / 仅更新已有成员"
+        },
+        {
+          "name": "GT / LT",
+          "desc": "仅当新分数大于 / 小于原分数时更新"
+        },
+        {
+          "name": "CH",
+          "desc": "返回新增与更新的成员总数（默认只返回新增数）"
+        },
+        {
+          "name": "INCR",
+          "desc": "对已有成员的 score 做增量而非覆盖"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_zrange",
+      "name": "按排名范围升序查询",
+      "command": "ZRANGE rank:score 0 9 WITHSCORES",
+      "description": "按下标 0~9 升序返回前 10 名并带分数；Redis 6.2+ 支持 BYSCORE / BYLEX / REV 参数。",
+      "categoryId": "cat_redis_hub_zset",
+      "tags": [
+        "zrange",
+        "排行榜",
+        "zset"
+      ],
+      "params": [
+        {
+          "name": "WITHSCORES",
+          "desc": "同时返回成员分数"
+        },
+        {
+          "name": "BYSCORE <min> <max>",
+          "desc": "按分数区间返回，可用 ( 表示开区间、-inf / +inf"
+        },
+        {
+          "name": "REV",
+          "desc": "按降序（高分到低分）返回"
+        },
+        {
+          "name": "LIMIT <offset> <count>",
+          "desc": "分页，类似 SQL LIMIT"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_zrevrange",
+      "name": "按排名降序查询",
+      "command": "ZREVRANGE rank:score 0 9 WITHSCORES",
+      "description": "从高分到低分返回 Top 10，经典排行榜查询写法。",
+      "categoryId": "cat_redis_hub_zset",
+      "tags": [
+        "zrevrange",
+        "排行榜"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_zrangebyscore",
+      "name": "按分数区间查询",
+      "command": "ZRANGEBYSCORE rank:score 90 (100 WITHSCORES",
+      "description": "返回 90 ≤ score < 100 的成员；括号 ( 表示不包含端点，加 LIMIT 可分页。",
+      "categoryId": "cat_redis_hub_zset",
+      "tags": [
+        "zrangebyscore",
+        "分数",
+        "zset"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_zrank",
+      "name": "查询成员升序排名",
+      "command": "ZRANK rank:score \"alice\"",
+      "description": "返回从 0 开始的升序排名；ZREVRANK 返回降序排名（第 1 名返回 0）。",
+      "categoryId": "cat_redis_hub_zset",
+      "tags": [
+        "zrank",
+        "排名"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_zscore",
+      "name": "查询成员分数",
+      "command": "ZSCORE rank:score \"alice\"",
+      "description": "返回成员对应的 score 字符串；不存在返回 nil。",
+      "categoryId": "cat_redis_hub_zset",
+      "tags": [
+        "zscore",
+        "分数"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_zincrby",
+      "name": "原子增减成员分数",
+      "command": "ZINCRBY rank:score 10 \"alice\"",
+      "description": "给成员加分（负数即减分），成员不存在会自动创建；适合实时积分榜。",
+      "categoryId": "cat_redis_hub_zset",
+      "tags": [
+        "zincrby",
+        "排行榜",
+        "原子"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_zrem",
+      "name": "删除成员",
+      "command": "ZREM rank:score \"bob\"",
+      "description": "移除一个或多个成员，返回实际删除数量。",
+      "categoryId": "cat_redis_hub_zset",
+      "tags": [
+        "zrem",
+        "zset"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_zcount",
+      "name": "统计分数区间成员数",
+      "command": "ZCOUNT rank:score 90 100",
+      "description": "统计 score 落在 [90,100] 区间的成员数量，比取出后计数高效。",
+      "categoryId": "cat_redis_hub_zset",
+      "tags": [
+        "zcount",
+        "统计"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_zcard",
+      "name": "查看有序集合大小",
+      "command": "ZCARD rank:score",
+      "description": "返回 ZSet 成员总数。",
+      "categoryId": "cat_redis_hub_zset",
+      "tags": [
+        "zcard",
+        "zset"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_zpopmin",
+      "name": "弹出最低分成员",
+      "command": "ZPOPMIN rank:score 1",
+      "description": "移除并返回分数最低的成员及分数，适合优先级队列；ZPOPMAX 对应最高分。",
+      "categoryId": "cat_redis_hub_zset",
+      "tags": [
+        "zpopmin",
+        "队列"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_zremrangebyrank",
+      "name": "按排名区间删除",
+      "command": "ZREMRANGEBYRANK rank:score 0 -11",
+      "description": "删除排名 0 到倒数第 11 名的成员，常用于只保留 Top 10 的排行榜裁剪。",
+      "categoryId": "cat_redis_hub_zset",
+      "tags": [
+        "zremrangebyrank",
+        "裁剪"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_zremrangebyscore",
+      "name": "按分数区间删除",
+      "command": "ZREMRANGEBYSCORE rank:score -inf 60",
+      "description": "删除分数 ≤ 60 的成员，可用于清理过期热度数据。",
+      "categoryId": "cat_redis_hub_zset",
+      "tags": [
+        "zremrangebyscore",
+        "裁剪"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_zunionstore",
+      "name": "有序集合并集存储",
+      "command": "ZUNIONSTORE rank:total 2 rank:week rank:month WEIGHTS 1 2",
+      "description": "把多个 ZSet 按权重合并后存入目标 Key，聚合方式默认 SUM，可选 MIN / MAX。",
+      "categoryId": "cat_redis_hub_zset",
+      "tags": [
+        "zunionstore",
+        "集合运算"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_multi",
+      "name": "开启事务",
+      "command": "MULTI",
+      "description": "之后的命令进入队列不立即执行，直到 EXEC 原子提交；DISCARD 可放弃队列。",
+      "categoryId": "cat_redis_hub_tx",
+      "tags": [
+        "multi",
+        "事务"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_exec",
+      "name": "提交事务",
+      "command": "EXEC",
+      "description": "按入队顺序原子执行所有命令并返回结果数组；注意 Redis 事务不支持回滚。",
+      "categoryId": "cat_redis_hub_tx",
+      "tags": [
+        "exec",
+        "事务"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_discard",
+      "name": "取消事务",
+      "command": "DISCARD",
+      "description": "清空事务队列并退出 MULTI 状态。",
+      "categoryId": "cat_redis_hub_tx",
+      "tags": [
+        "discard",
+        "事务"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_watch",
+      "name": "乐观锁监视 Key",
+      "command": "WATCH stock:item:1",
+      "description": "监视一个或多个 Key，若 EXEC 前被其他客户端改动则事务取消（返回 nil）；配合 MULTI 实现 CAS。",
+      "categoryId": "cat_redis_hub_tx",
+      "tags": [
+        "watch",
+        "乐观锁"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_unwatch",
+      "name": "取消监视",
+      "command": "UNWATCH",
+      "description": "取消 WATCH 对所有 Key 的监视。",
+      "categoryId": "cat_redis_hub_tx",
+      "tags": [
+        "unwatch",
+        "乐观锁"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_eval",
+      "name": "执行 Lua 脚本",
+      "command": "EVAL \"return redis.call('SET', KEYS[1], ARGV[1])\" 1 user:1 alice",
+      "description": "KEYS 与 ARGV 分开传参是集群环境的规范要求；Lua 脚本执行期间原子阻塞，适合分布式锁释放、限流等复合操作。",
+      "categoryId": "cat_redis_hub_tx",
+      "tags": [
+        "eval",
+        "lua",
+        "原子"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_script_load",
+      "name": "预加载 Lua 脚本",
+      "command": "SCRIPT LOAD \"return redis.call('GET', KEYS[1])\"",
+      "description": "返回脚本 SHA1 摘要，后续用 EVALSHA <sha> 调用，避免每次传输完整脚本正文。",
+      "categoryId": "cat_redis_hub_tx",
+      "tags": [
+        "script",
+        "lua"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_script_flush",
+      "name": "清空脚本缓存",
+      "command": "SCRIPT FLUSH",
+      "description": "清空服务端所有 Lua 脚本缓存。",
+      "categoryId": "cat_redis_hub_tx",
+      "tags": [
+        "script",
+        "lua"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_publish",
+      "name": "发布消息",
+      "command": "PUBLISH channel:order \"new-order-1001\"",
+      "description": "向指定频道发布消息，返回收到消息的订阅客户端数；发布者不保存消息，订阅者不在线则丢失。",
+      "categoryId": "cat_redis_hub_tx",
+      "tags": [
+        "publish",
+        "pubsub"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_subscribe",
+      "name": "订阅频道",
+      "command": "SUBSCRIBE channel:order",
+      "description": "进入订阅模式后连接只能接收消息，Ctrl+C 退出；可用 PSUBSCRIBE 按通配符订阅。",
+      "categoryId": "cat_redis_hub_tx",
+      "tags": [
+        "subscribe",
+        "pubsub"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_pubsub_channels",
+      "name": "查看活跃频道",
+      "command": "PUBSUB CHANNELS",
+      "description": "列出当前有订阅者的频道；PUBSUB NUMSUB <channel> 可查看指定频道订阅数。",
+      "categoryId": "cat_redis_hub_tx",
+      "tags": [
+        "pubsub",
+        "频道"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_save",
+      "name": "同步生成 RDB 快照（危险）",
+      "command": "SAVE",
+      "description": "⚠️ 在主线程同步落盘，数据量大时会阻塞所有客户端请求，生产环境应使用 BGSAVE。",
+      "categoryId": "cat_redis_hub_persist",
+      "tags": [
+        "save",
+        "rdb",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_bgsave",
+      "name": "后台生成 RDB 快照",
+      "command": "BGSAVE",
+      "description": "fork 子进程异步生成 dump.rdb，主进程继续服务；可用 INFO persistence 查看 rdb_bgsave_in_progress。",
+      "categoryId": "cat_redis_hub_persist",
+      "tags": [
+        "bgsave",
+        "rdb",
+        "备份"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_bgrewriteaof",
+      "name": "后台重写 AOF",
+      "command": "BGREWRITEAOF",
+      "description": "压缩 AOF 文件，合并冗余写命令以减小体积；由 auto-aof-rewrite-percentage 也可自动触发。",
+      "categoryId": "cat_redis_hub_persist",
+      "tags": [
+        "aof",
+        "重写"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_lastsave",
+      "name": "查看上次成功保存时间",
+      "command": "LASTSAVE",
+      "description": "返回上次成功 SAVE/BGSAVE 的 Unix 时间戳，用于确认备份是否按时完成。",
+      "categoryId": "cat_redis_hub_persist",
+      "tags": [
+        "lastsave",
+        "rdb"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_config_get_dir",
+      "name": "查看 RDB / AOF 存储目录",
+      "command": "CONFIG GET dir",
+      "description": "查看持久化文件写入目录；配合 CONFIG GET dbfilename / appendfilename 定位实际文件。",
+      "categoryId": "cat_redis_hub_persist",
+      "tags": [
+        "config",
+        "rdb",
+        "目录"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_config_get_appendonly",
+      "name": "查看 AOF 是否开启",
+      "command": "CONFIG GET appendonly",
+      "description": "返回 yes/no；RDB 与 AOF 可同时开启，AOF 提供更好的数据安全性。",
+      "categoryId": "cat_redis_hub_persist",
+      "tags": [
+        "config",
+        "aof"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_info_persistence",
+      "name": "查看持久化状态",
+      "command": "INFO persistence",
+      "description": "查看 rdb_last_bgsave_status、aof_enabled、aof_last_bgrewrite_status 等关键指标。",
+      "categoryId": "cat_redis_hub_persist",
+      "tags": [
+        "info",
+        "持久化"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cli_rdb",
+      "name": "导出远端 RDB 到本机",
+      "command": "redis-cli -h <host> -p 6379 --rdb dump.rdb",
+      "description": "通过 REPLICATION 协议从远端拉取当前 RDB 快照到本地文件，适合备份与迁移。",
+      "categoryId": "cat_redis_hub_persist",
+      "tags": [
+        "redis-cli",
+        "rdb",
+        "备份"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_check_rdb",
+      "name": "校验 RDB 文件完整性",
+      "command": "redis-check-rdb dump.rdb",
+      "description": "检查 RDB 快照是否损坏，输出 Key 数量与校验结果。",
+      "categoryId": "cat_redis_hub_persist",
+      "tags": [
+        "redis-check-rdb",
+        "校验"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_check_aof",
+      "name": "校验并修复 AOF 文件",
+      "command": "redis-check-aof --fix appendonly.aof",
+      "description": "⚠️ 修复会截断末尾损坏的命令，操作前务必先备份原 AOF 文件。",
+      "categoryId": "cat_redis_hub_persist",
+      "tags": [
+        "redis-check-aof",
+        "修复",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_info_replication",
+      "name": "查看主从复制状态",
+      "command": "INFO replication",
+      "description": "查看 role（master/slave）、connected_slaves、master_link_status 与复制偏移量，排查主从延迟与断开。",
+      "categoryId": "cat_redis_hub_cluster",
+      "tags": [
+        "replication",
+        "主从"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_role",
+      "name": "查看节点角色与复制偏移",
+      "command": "ROLE",
+      "description": "返回当前节点角色、主节点复制偏移量与从节点列表，比 INFO replication 输出更精简。",
+      "categoryId": "cat_redis_hub_cluster",
+      "tags": [
+        "role",
+        "主从"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_replicaof",
+      "name": "配置为从节点",
+      "command": "REPLICAOF 10.0.0.1 6379",
+      "description": "把当前节点设为指定主节点的副本；执行 REPLICAOF NO ONE 可恢复为主节点。",
+      "categoryId": "cat_redis_hub_cluster",
+      "tags": [
+        "replicaof",
+        "主从"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_wait",
+      "name": "等待复制到指定从节点数",
+      "command": "WAIT 1 5000",
+      "description": "阻塞最多 5000 毫秒，等待写命令同步到至少 1 个从节点，提升写一致性（非强一致）。",
+      "categoryId": "cat_redis_hub_cluster",
+      "tags": [
+        "wait",
+        "主从",
+        "一致性"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cluster_info",
+      "name": "查看集群概况",
+      "command": "CLUSTER INFO",
+      "description": "查看 cluster_state（ok/fail）、slots_assigned、known_nodes 与故障节点数。",
+      "categoryId": "cat_redis_hub_cluster",
+      "tags": [
+        "cluster",
+        "info"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cluster_nodes",
+      "name": "查看集群节点详情",
+      "command": "CLUSTER NODES",
+      "description": "列出所有节点 ID、地址、角色、主从关系、槽位范围与 ping/pong 状态。",
+      "categoryId": "cat_redis_hub_cluster",
+      "tags": [
+        "cluster",
+        "nodes"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cluster_slots",
+      "name": "查看哈希槽分布",
+      "command": "CLUSTER SLOTS",
+      "description": "展示 16384 个哈希槽在各主节点间的分配区间与对应从节点。",
+      "categoryId": "cat_redis_hub_cluster",
+      "tags": [
+        "cluster",
+        "slots"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cli_cluster_create",
+      "name": "创建 Redis 集群",
+      "command": "redis-cli --cluster create 10.0.0.1:6379 10.0.0.2:6379 10.0.0.3:6379 --cluster-replicas 0",
+      "description": "把多个节点组建为集群并自动均分 16384 个槽位；生产环境建议至少 3 主 3 从（--cluster-replicas 1）。",
+      "categoryId": "cat_redis_hub_cluster",
+      "tags": [
+        "redis-cli",
+        "cluster",
+        "创建"
+      ],
+      "params": [
+        {
+          "name": "--cluster create <host:port...>",
+          "desc": "创建集群，可加 --cluster-replicas <n> 指定副本数"
+        },
+        {
+          "name": "--cluster check <host:port>",
+          "desc": "检查集群槽位分配与节点健康"
+        },
+        {
+          "name": "--cluster info <host:port>",
+          "desc": "查看集群槽位覆盖与 Key 分布"
+        },
+        {
+          "name": "--cluster reshard <host:port>",
+          "desc": "在线迁移哈希槽"
+        },
+        {
+          "name": "--cluster rebalance <host:port>",
+          "desc": "重新平衡各节点槽位"
+        },
+        {
+          "name": "--cluster add-node <new> <existing>",
+          "desc": "向集群添加节点"
+        },
+        {
+          "name": "--cluster del-node <host:port> <node-id>",
+          "desc": "移除节点（需先迁移槽位）"
+        },
+        {
+          "name": "-c",
+          "desc": "redis-cli 启用集群模式，自动跟随 MOVED/ASK 重定向"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cli_cluster_check",
+      "name": "检查集群健康",
+      "command": "redis-cli --cluster check 127.0.0.1:6379",
+      "description": "校验槽位是否全覆盖、节点是否可达、主从是否正常，并给出修复建议。",
+      "categoryId": "cat_redis_hub_cluster",
+      "tags": [
+        "redis-cli",
+        "cluster",
+        "检查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cli_cluster_reshard",
+      "name": "在线迁移哈希槽",
+      "command": "redis-cli --cluster reshard 127.0.0.1:6379",
+      "description": "交互式把指定数量槽位迁移到目标节点，用于扩容后数据均衡；执行前建议先备份并评估网络带宽。",
+      "categoryId": "cat_redis_hub_cluster",
+      "tags": [
+        "cluster",
+        "reshard",
+        "扩容"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cli_cluster_rebalance",
+      "name": "重新平衡集群槽位",
+      "command": "redis-cli --cluster rebalance 127.0.0.1:6379 --cluster-use-empty-masters",
+      "description": "自动在各主节点间调整槽位分布使 Key 与槽位均衡。",
+      "categoryId": "cat_redis_hub_cluster",
+      "tags": [
+        "cluster",
+        "rebalance"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cli_cluster_addnode",
+      "name": "向集群添加节点",
+      "command": "redis-cli --cluster add-node 10.0.0.4:6379 10.0.0.1:6379",
+      "description": "把新节点加入集群（此时尚无槽位），随后需执行 reshard 分配槽位；作为从节点可加 --cluster-slave --cluster-master-id <id>。",
+      "categoryId": "cat_redis_hub_cluster",
+      "tags": [
+        "cluster",
+        "add-node",
+        "扩容"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cli_cluster_delnode",
+      "name": "从集群移除节点",
+      "command": "redis-cli --cluster del-node 10.0.0.1:6379 <node-id>",
+      "description": "⚠️ 移除前必须先把该节点的槽位全部迁移出去，否则会丢失数据。",
+      "categoryId": "cat_redis_hub_cluster",
+      "tags": [
+        "cluster",
+        "del-node",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_sentinel_masters",
+      "name": "哨兵查看主节点",
+      "command": "redis-cli -p 26379 SENTINEL masters",
+      "description": "向 Sentinel（默认 26379）查询被监控的所有主节点及其状态、从节点数与 quorum。",
+      "categoryId": "cat_redis_hub_cluster",
+      "tags": [
+        "sentinel",
+        "主从"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_sentinel_getmaster",
+      "name": "哨兵查询主节点地址",
+      "command": "redis-cli -p 26379 SENTINEL get-master-addr-by-name mymaster",
+      "description": "返回当前主节点的 IP 与端口；应用连接哨兵时靠它发现主节点，故障转移后地址会变化。",
+      "categoryId": "cat_redis_hub_cluster",
+      "tags": [
+        "sentinel",
+        "故障转移"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_sentinel_failover",
+      "name": "手动触发故障转移",
+      "command": "redis-cli -p 26379 SENTINEL failover mymaster",
+      "description": "⚠️ 强制让 Sentinel 对指定主节点执行故障转移，会短暂中断写入，请先在维护窗口执行。",
+      "categoryId": "cat_redis_hub_cluster",
+      "tags": [
+        "sentinel",
+        "failover",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_info",
+      "name": "查看全部运行信息",
+      "command": "INFO",
+      "description": "一次性输出 server / clients / memory / stats / replication / cpu / keyspace 等全部段落，排查第一步。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "info",
+        "监控"
+      ],
+      "params": [
+        {
+          "name": "INFO server",
+          "desc": "服务器版本、运行时间、端口、进程 ID"
+        },
+        {
+          "name": "INFO clients",
+          "desc": "连接数、阻塞客户端、输出缓冲区"
+        },
+        {
+          "name": "INFO memory",
+          "desc": "内存占用、碎片率、淘汰策略"
+        },
+        {
+          "name": "INFO stats",
+          "desc": "总命令数、命中率、过期与淘汰 Key 数量"
+        },
+        {
+          "name": "INFO replication",
+          "desc": "主从角色、复制偏移量与从节点列表"
+        },
+        {
+          "name": "INFO cpu / commandstats",
+          "desc": "CPU 消耗与各命令调用统计"
+        },
+        {
+          "name": "INFO keyspace",
+          "desc": "各db的 Key 数、过期 Key 数与平均 TTL"
+        },
+        {
+          "name": "INFO persistence",
+          "desc": "RDB / AOF 持久化状态与上次保存时间"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_info_memory",
+      "name": "查看内存与碎片率",
+      "command": "INFO memory",
+      "description": "重点看 used_memory、mem_fragmentation_ratio（>1.5 说明碎片偏高）、maxmemory 与 evicted_keys。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "info",
+        "内存",
+        "碎片"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_info_stats",
+      "name": "查看命中率与命令统计",
+      "command": "INFO stats",
+      "description": "关注 keyspace_hits / keyspace_misses 计算的缓存命中率、expired_keys、evicted_keys 与 total_commands_processed。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "info",
+        "命中率",
+        "统计"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_info_keyspace",
+      "name": "查看各库 Key 分布",
+      "command": "INFO keyspace",
+      "description": "按 db 展示 keys、expires 与 avg_ttl，快速定位哪个库 Key 堆积或过期设置缺失。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "info",
+        "keyspace",
+        "统计"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_monitor",
+      "name": "实时监听所有命令（危险）",
+      "command": "MONITOR",
+      "description": "⚠️ 实时打印服务端收到的每一条命令，高并发下会显著消耗性能并可能泄露含密码/敏感数据的命令，仅限短时调试。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "monitor",
+        "调试",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_slowlog_get",
+      "name": "查看慢查询日志",
+      "command": "SLOWLOG GET 20",
+      "description": "列出最近 20 条超过阈值的慢命令，含耗时微秒、命令与参数，定位 KEYS、大 Key、HGETALL 等问题。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "slowlog",
+        "慢查询",
+        "性能"
+      ],
+      "params": [
+        {
+          "name": "SLOWLOG GET [n]",
+          "desc": "查看最近的慢查询记录，可指定条数"
+        },
+        {
+          "name": "SLOWLOG LEN",
+          "desc": "查看慢查询日志条数"
+        },
+        {
+          "name": "SLOWLOG RESET",
+          "desc": "清空慢查询日志"
+        },
+        {
+          "name": "CONFIG SET slowlog-log-slower-than <us>",
+          "desc": "设置慢查询阈值（微秒）"
+        },
+        {
+          "name": "CONFIG SET slowlog-max-len <n>",
+          "desc": "设置慢日志保留条数"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_slowlog_reset",
+      "name": "清空慢查询日志",
+      "command": "SLOWLOG RESET",
+      "description": "清空当前慢查询记录，便于在新一轮压测前重新采集。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "slowlog",
+        "清理"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_latency_doctor",
+      "name": "延迟问题诊断建议",
+      "command": "LATENCY DOCTOR",
+      "description": "Redis 自带延迟专家诊断，分析 LATENCY LATEST 记录并给出可能原因与优化建议。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "latency",
+        "诊断",
+        "性能"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_latency_latest",
+      "name": "查看最近延迟事件",
+      "command": "LATENCY LATEST",
+      "description": "列出各类事件（command / fork / aof-fsync-always / expired-key）的最新延迟峰值。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "latency",
+        "延迟"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_memory_stats",
+      "name": "查看内存详细统计",
+      "command": "MEMORY STATS",
+      "description": "分解数据集、复制缓冲、客户端缓冲、查询缓冲与内存碎片等各项占用。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "memory",
+        "内存",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_memory_doctor",
+      "name": "内存诊断建议",
+      "command": "MEMORY DOCTOR",
+      "description": "给出内存使用、碎片率与淘汰压力方面的诊断结论与优化建议。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "memory",
+        "诊断"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_commandstats",
+      "name": "查看各命令调用统计",
+      "command": "INFO commandstats",
+      "description": "按命令统计调用次数、总耗时与平均耗时，找出最耗时的命令类型。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "commandstats",
+        "性能"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_config_get_maxmemory",
+      "name": "查看内存上限与淘汰策略",
+      "command": "CONFIG GET maxmemory maxmemory-policy",
+      "description": "查看 maxmemory 字节数与淘汰策略（如 allkeys-lru / volatile-lru / noeviction）；maxmemory 为 0 表示不限制。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "config",
+        "maxmemory",
+        "淘汰"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_config_set",
+      "name": "运行时修改配置",
+      "command": "CONFIG SET timeout 300",
+      "description": "无需重启即可修改部分参数；支持 CONFIG GET <pattern> 查询、CONFIG REWRITE 持久化写回 redis.conf。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "config",
+        "set"
+      ],
+      "params": [
+        {
+          "name": "CONFIG GET <pattern>",
+          "desc": "按通配符查询配置项当前值"
+        },
+        {
+          "name": "CONFIG SET <name> <value>",
+          "desc": "运行时修改配置（重启后可能失效）"
+        },
+        {
+          "name": "CONFIG REWRITE",
+          "desc": "把当前配置写回 redis.conf 文件"
+        },
+        {
+          "name": "CONFIG RESETSTAT",
+          "desc": "重置 INFO stats 中的统计计数器"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_acl_whoami",
+      "name": "查看当前 ACL 用户",
+      "command": "ACL WHOAMI",
+      "description": "Redis 6.0+ 返回当前认证用户名，默认 default。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "acl",
+        "安全"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_acl_list",
+      "name": "列出 ACL 用户与权限",
+      "command": "ACL LIST",
+      "description": "查看各用户启用的命令类别、Key 模式与密码配置，排查权限不足（NOPERM）问题。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "acl",
+        "权限"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cli_bigkeys",
+      "name": "采样分析大 Key",
+      "command": "redis-cli --bigkeys",
+      "description": "用 SCAN 采样各类数据中体积最大的 Key，输出每类最大 Key 与字节数；生产环境建议加 -i 0.1 降低影响。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "redis-cli",
+        "bigkeys",
+        "大key"
+      ],
+      "params": [
+        {
+          "name": "-i <sec>",
+          "desc": "每次 SCAN 之间休眠秒数，降低对线上影响"
+        },
+        {
+          "name": "--sampling <n>",
+          "desc": "每类 Key 的采样数量"
+        },
+        {
+          "name": "--HotKeys",
+          "desc": "配合 --bigkeys 查找高频访问 Key"
+        },
+        {
+          "name": "--summary",
+          "desc": "只输出汇总，不打印单个 Key"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cli_hotkeys",
+      "name": "查找热点 Key",
+      "command": "redis-cli --hotkeys",
+      "description": "基于 LFU 策略找出访问频率最高的 Key，需 maxmemory-policy 为 allkeys-lfu 或 volatile-lfu。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "redis-cli",
+        "hotkeys",
+        "热点"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cli_stat",
+      "name": "持续查看命令与流量速率",
+      "command": "redis-cli --stat",
+      "description": "每秒滚动输出连接数、内存、总命令数与每秒增减量，适合压测时观察实时负载。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "redis-cli",
+        "stat",
+        "监控"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_cli_latency",
+      "name": "持续测量响应延迟",
+      "command": "redis-cli --latency",
+      "description": "循环发送 PING 统计最小/最大/平均延迟；加 --latency-history 可每 15 秒输出一次趋势。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "redis-cli",
+        "latency",
+        "延迟"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_flushdb",
+      "name": "清空当前库（危险）",
+      "command": "FLUSHDB",
+      "description": "⚠️ 删除当前数据库全部 Key 且不可恢复；加 ASYNC（Redis 4.0+）可异步释放内存减少阻塞。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "flushdb",
+        "危险",
+        "清空"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_flushall",
+      "name": "清空所有库（极危险）",
+      "command": "FLUSHALL",
+      "description": "⚠️⚠️ 删除全部 16 个数据库中的 Key，生产环境严禁直接执行；务必先确认连接的是测试实例。建议改用 FLUSHDB ASYNC 或按前缀 UNLINK 清理。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "flushall",
+        "危险",
+        "清空"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_redis_hub_shutdown_nosave",
+      "name": "关闭服务且不保存（危险）",
+      "command": "SHUTDOWN NOSAVE",
+      "description": "⚠️ 立即停止 Redis 且不生成 RDB 快照，内存中尚未持久化的数据会丢失；仅在故障处置或明确放弃数据时使用。",
+      "categoryId": "cat_redis_hub_ops",
+      "tags": [
+        "shutdown",
+        "危险",
+        "运维"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    }
+  ]
+}

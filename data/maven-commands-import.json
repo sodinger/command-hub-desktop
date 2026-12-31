@@ -1,0 +1,2614 @@
+{
+  "version": 1,
+  "settings": {
+    "theme": "light",
+    "bg": "forest"
+  },
+  "categories": [
+    {
+      "id": "cat_mvn_hub",
+      "name": "Maven 常用命令",
+      "parentId": null,
+      "order": 10,
+      "color": "#c71a36"
+    },
+    {
+      "id": "cat_mvn_hub_lifecycle",
+      "name": "构建生命周期",
+      "parentId": "cat_mvn_hub",
+      "order": 0,
+      "color": "#c71a36"
+    },
+    {
+      "id": "cat_mvn_hub_dependency",
+      "name": "依赖管理与排查",
+      "parentId": "cat_mvn_hub",
+      "order": 1,
+      "color": "#38bdf8"
+    },
+    {
+      "id": "cat_mvn_hub_multi",
+      "name": "多模块与构建参数",
+      "parentId": "cat_mvn_hub",
+      "order": 2,
+      "color": "#60a5fa"
+    },
+    {
+      "id": "cat_mvn_hub_test",
+      "name": "测试与覆盖率",
+      "parentId": "cat_mvn_hub",
+      "order": 3,
+      "color": "#818cf8"
+    },
+    {
+      "id": "cat_mvn_hub_spring",
+      "name": "Spring Boot 与运行",
+      "parentId": "cat_mvn_hub",
+      "order": 4,
+      "color": "#34d399"
+    },
+    {
+      "id": "cat_mvn_hub_repo",
+      "name": "仓库与 Setting 配置",
+      "parentId": "cat_mvn_hub",
+      "order": 5,
+      "color": "#fbbf24"
+    },
+    {
+      "id": "cat_mvn_hub_help",
+      "name": "POM 解析与插件帮助",
+      "parentId": "cat_mvn_hub",
+      "order": 6,
+      "color": "#c084fc"
+    },
+    {
+      "id": "cat_mvn_hub_quality",
+      "name": "代码质量与文档",
+      "parentId": "cat_mvn_hub",
+      "order": 7,
+      "color": "#2dd4bf"
+    },
+    {
+      "id": "cat_mvn_hub_version",
+      "name": "版本与发布管理",
+      "parentId": "cat_mvn_hub",
+      "order": 8,
+      "color": "#fb923c"
+    },
+    {
+      "id": "cat_mvn_hub_debug",
+      "name": "调试与网络排查",
+      "parentId": "cat_mvn_hub",
+      "order": 9,
+      "color": "#fb7185"
+    }
+  ],
+  "commands": [
+    {
+      "id": "cmd_mvn_hub_version",
+      "name": "查看 Maven 与 JDK 版本",
+      "command": "mvn -v",
+      "description": "输出 Maven 版本、Java 版本、HOME 路径与操作系统，排查构建环境的第一步。\nmvn -version 等价。",
+      "categoryId": "cat_mvn_hub_lifecycle",
+      "tags": [
+        "maven",
+        "版本",
+        "环境"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_clean",
+      "name": "清理 target 目录",
+      "command": "mvn clean",
+      "description": "删除各模块 target 构建输出目录，解决缓存残留导致的诡异编译问题。",
+      "categoryId": "cat_mvn_hub_lifecycle",
+      "tags": [
+        "maven",
+        "清理"
+      ],
+      "params": [
+        {
+          "name": "-q",
+          "desc": "静默执行"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_compile",
+      "name": "编译主代码",
+      "command": "mvn compile",
+      "description": "编译 src/main/java 下的主源码到 target/classes，不处理测试代码。",
+      "categoryId": "cat_mvn_hub_lifecycle",
+      "tags": [
+        "maven",
+        "编译"
+      ],
+      "params": [
+        {
+          "name": "-DskipTests",
+          "desc": "跳过测试执行，但仍编译测试代码"
+        },
+        {
+          "name": "-Dmaven.test.skip=true",
+          "desc": "跳过测试编译与执行（比 -DskipTests 更彻底）"
+        },
+        {
+          "name": "-o, --offline",
+          "desc": "离线模式，只使用本地仓库，不访问远程"
+        },
+        {
+          "name": "-U, --update-snapshots",
+          "desc": "强制更新 SNAPSHOT 与缺失的发布版依赖"
+        },
+        {
+          "name": "-T <threads>",
+          "desc": "并行构建，如 -T 1C（每核 1 线程）、-T 4"
+        },
+        {
+          "name": "-P <profile>",
+          "desc": "激活指定 Profile，可逗号分隔多个"
+        },
+        {
+          "name": "-pl <modules>",
+          "desc": "只构建指定模块，逗号分隔模块名或相对路径"
+        },
+        {
+          "name": "-am, --also-make",
+          "desc": "连带构建所选模块依赖的其他模块"
+        },
+        {
+          "name": "-B, --batch-mode",
+          "desc": "批处理模式，关闭交互与进度色，适合 CI"
+        },
+        {
+          "name": "-q, --quiet",
+          "desc": "只输出错误，静默构建"
+        },
+        {
+          "name": "-X, --debug",
+          "desc": "输出完整调试日志"
+        },
+        {
+          "name": "-e, --errors",
+          "desc": "出错时打印完整异常堆栈"
+        },
+        {
+          "name": "-f, --file <pom>",
+          "desc": "指定 pom.xml 路径"
+        },
+        {
+          "name": "-s, --settings <file>",
+          "desc": "指定 settings.xml 路径"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_test_compile",
+      "name": "编译测试代码",
+      "command": "mvn test-compile",
+      "description": "编译主代码与 src/test/java 测试代码，验证测试类是否能通过编译。",
+      "categoryId": "cat_mvn_hub_lifecycle",
+      "tags": [
+        "maven",
+        "编译",
+        "测试"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_test",
+      "name": "执行单元测试",
+      "command": "mvn test",
+      "description": "依次执行 compile、test-compile 并运行 Surefire 单元测试。",
+      "categoryId": "cat_mvn_hub_lifecycle",
+      "tags": [
+        "maven",
+        "测试"
+      ],
+      "params": [
+        {
+          "name": "-Dtest=<ClassName>",
+          "desc": "只运行指定测试类，支持通配符，如 -Dtest=User*Test"
+        },
+        {
+          "name": "-Dtest=<Class>#<method>",
+          "desc": "只运行类中某个测试方法"
+        },
+        {
+          "name": "-Dtest=<A,B>",
+          "desc": "运行多个测试类，逗号分隔"
+        },
+        {
+          "name": "-DfailIfNoTests=false",
+          "desc": "未匹配到测试时不报错"
+        },
+        {
+          "name": "-Dsurefire.failIfNoSpecifiedTests=false",
+          "desc": "新版 Surefire 指定测试不存在时不失败"
+        },
+        {
+          "name": "-Dgroups=<tag>",
+          "desc": "按 JUnit 标签分组执行"
+        },
+        {
+          "name": "-DargLine=\"-Xmx512m\"",
+          "desc": "向测试 JVM 传递参数"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_package",
+      "name": "打包（生成 jar / war）",
+      "command": "mvn package",
+      "description": "编译、测试并打包成 jar / war；Spring Boot 项目配合 repackage 生成可执行 fat jar。",
+      "categoryId": "cat_mvn_hub_lifecycle",
+      "tags": [
+        "maven",
+        "打包"
+      ],
+      "params": [
+        {
+          "name": "-DskipTests",
+          "desc": "跳过测试执行，但仍编译测试代码"
+        },
+        {
+          "name": "-Dmaven.test.skip=true",
+          "desc": "跳过测试编译与执行（比 -DskipTests 更彻底）"
+        },
+        {
+          "name": "-o, --offline",
+          "desc": "离线模式，只使用本地仓库，不访问远程"
+        },
+        {
+          "name": "-U, --update-snapshots",
+          "desc": "强制更新 SNAPSHOT 与缺失的发布版依赖"
+        },
+        {
+          "name": "-T <threads>",
+          "desc": "并行构建，如 -T 1C（每核 1 线程）、-T 4"
+        },
+        {
+          "name": "-P <profile>",
+          "desc": "激活指定 Profile，可逗号分隔多个"
+        },
+        {
+          "name": "-pl <modules>",
+          "desc": "只构建指定模块，逗号分隔模块名或相对路径"
+        },
+        {
+          "name": "-am, --also-make",
+          "desc": "连带构建所选模块依赖的其他模块"
+        },
+        {
+          "name": "-B, --batch-mode",
+          "desc": "批处理模式，关闭交互与进度色，适合 CI"
+        },
+        {
+          "name": "-q, --quiet",
+          "desc": "只输出错误，静默构建"
+        },
+        {
+          "name": "-X, --debug",
+          "desc": "输出完整调试日志"
+        },
+        {
+          "name": "-e, --errors",
+          "desc": "出错时打印完整异常堆栈"
+        },
+        {
+          "name": "-f, --file <pom>",
+          "desc": "指定 pom.xml 路径"
+        },
+        {
+          "name": "-s, --settings <file>",
+          "desc": "指定 settings.xml 路径"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_package_skip",
+      "name": "跳过测试快速打包",
+      "command": "mvn package -DskipTests",
+      "description": "本地快速验证打包结果时跳过测试执行；正式发布前务必跑一遍完整测试。",
+      "categoryId": "cat_mvn_hub_lifecycle",
+      "tags": [
+        "maven",
+        "打包"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_verify",
+      "name": "执行集成测试与验证",
+      "command": "mvn verify",
+      "description": "在 package 之后运行 Failsafe 集成测试与各类验证插件，是 CI 发布前推荐阶段。",
+      "categoryId": "cat_mvn_hub_lifecycle",
+      "tags": [
+        "maven",
+        "验证",
+        "CI"
+      ],
+      "params": [
+        {
+          "name": "-DskipTests",
+          "desc": "跳过测试执行，但仍编译测试代码"
+        },
+        {
+          "name": "-Dmaven.test.skip=true",
+          "desc": "跳过测试编译与执行（比 -DskipTests 更彻底）"
+        },
+        {
+          "name": "-o, --offline",
+          "desc": "离线模式，只使用本地仓库，不访问远程"
+        },
+        {
+          "name": "-U, --update-snapshots",
+          "desc": "强制更新 SNAPSHOT 与缺失的发布版依赖"
+        },
+        {
+          "name": "-T <threads>",
+          "desc": "并行构建，如 -T 1C（每核 1 线程）、-T 4"
+        },
+        {
+          "name": "-P <profile>",
+          "desc": "激活指定 Profile，可逗号分隔多个"
+        },
+        {
+          "name": "-pl <modules>",
+          "desc": "只构建指定模块，逗号分隔模块名或相对路径"
+        },
+        {
+          "name": "-am, --also-make",
+          "desc": "连带构建所选模块依赖的其他模块"
+        },
+        {
+          "name": "-B, --batch-mode",
+          "desc": "批处理模式，关闭交互与进度色，适合 CI"
+        },
+        {
+          "name": "-q, --quiet",
+          "desc": "只输出错误，静默构建"
+        },
+        {
+          "name": "-X, --debug",
+          "desc": "输出完整调试日志"
+        },
+        {
+          "name": "-e, --errors",
+          "desc": "出错时打印完整异常堆栈"
+        },
+        {
+          "name": "-f, --file <pom>",
+          "desc": "指定 pom.xml 路径"
+        },
+        {
+          "name": "-s, --settings <file>",
+          "desc": "指定 settings.xml 路径"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_install",
+      "name": "安装到本地仓库",
+      "command": "mvn install",
+      "description": "打包并安装到 ~/.m2/repository，供本机其他 Maven 项目依赖引用。",
+      "categoryId": "cat_mvn_hub_lifecycle",
+      "tags": [
+        "maven",
+        "安装",
+        "本地仓库"
+      ],
+      "params": [
+        {
+          "name": "-DskipTests",
+          "desc": "跳过测试执行，但仍编译测试代码"
+        },
+        {
+          "name": "-Dmaven.test.skip=true",
+          "desc": "跳过测试编译与执行（比 -DskipTests 更彻底）"
+        },
+        {
+          "name": "-o, --offline",
+          "desc": "离线模式，只使用本地仓库，不访问远程"
+        },
+        {
+          "name": "-U, --update-snapshots",
+          "desc": "强制更新 SNAPSHOT 与缺失的发布版依赖"
+        },
+        {
+          "name": "-T <threads>",
+          "desc": "并行构建，如 -T 1C（每核 1 线程）、-T 4"
+        },
+        {
+          "name": "-P <profile>",
+          "desc": "激活指定 Profile，可逗号分隔多个"
+        },
+        {
+          "name": "-pl <modules>",
+          "desc": "只构建指定模块，逗号分隔模块名或相对路径"
+        },
+        {
+          "name": "-am, --also-make",
+          "desc": "连带构建所选模块依赖的其他模块"
+        },
+        {
+          "name": "-B, --batch-mode",
+          "desc": "批处理模式，关闭交互与进度色，适合 CI"
+        },
+        {
+          "name": "-q, --quiet",
+          "desc": "只输出错误，静默构建"
+        },
+        {
+          "name": "-X, --debug",
+          "desc": "输出完整调试日志"
+        },
+        {
+          "name": "-e, --errors",
+          "desc": "出错时打印完整异常堆栈"
+        },
+        {
+          "name": "-f, --file <pom>",
+          "desc": "指定 pom.xml 路径"
+        },
+        {
+          "name": "-s, --settings <file>",
+          "desc": "指定 settings.xml 路径"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_install_skip",
+      "name": "跳过测试安装到本地仓库",
+      "command": "mvn clean install -DskipTests",
+      "description": "多模块联调时最常用：一键清理、编译、打包并安装所有模块到本地仓库。",
+      "categoryId": "cat_mvn_hub_lifecycle",
+      "tags": [
+        "maven",
+        "安装"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_deploy",
+      "name": "部署到远程仓库",
+      "command": "mvn deploy",
+      "description": "将构建产物发布到 pom.xml 中 distributionManagement 指定的 Nexus / Artifactory 仓库。",
+      "categoryId": "cat_mvn_hub_lifecycle",
+      "tags": [
+        "maven",
+        "发布",
+        "部署"
+      ],
+      "params": [
+        {
+          "name": "-DskipTests",
+          "desc": "跳过测试执行，但仍编译测试代码"
+        },
+        {
+          "name": "-Dmaven.test.skip=true",
+          "desc": "跳过测试编译与执行（比 -DskipTests 更彻底）"
+        },
+        {
+          "name": "-o, --offline",
+          "desc": "离线模式，只使用本地仓库，不访问远程"
+        },
+        {
+          "name": "-U, --update-snapshots",
+          "desc": "强制更新 SNAPSHOT 与缺失的发布版依赖"
+        },
+        {
+          "name": "-T <threads>",
+          "desc": "并行构建，如 -T 1C（每核 1 线程）、-T 4"
+        },
+        {
+          "name": "-P <profile>",
+          "desc": "激活指定 Profile，可逗号分隔多个"
+        },
+        {
+          "name": "-pl <modules>",
+          "desc": "只构建指定模块，逗号分隔模块名或相对路径"
+        },
+        {
+          "name": "-am, --also-make",
+          "desc": "连带构建所选模块依赖的其他模块"
+        },
+        {
+          "name": "-B, --batch-mode",
+          "desc": "批处理模式，关闭交互与进度色，适合 CI"
+        },
+        {
+          "name": "-q, --quiet",
+          "desc": "只输出错误，静默构建"
+        },
+        {
+          "name": "-X, --debug",
+          "desc": "输出完整调试日志"
+        },
+        {
+          "name": "-e, --errors",
+          "desc": "出错时打印完整异常堆栈"
+        },
+        {
+          "name": "-f, --file <pom>",
+          "desc": "指定 pom.xml 路径"
+        },
+        {
+          "name": "-s, --settings <file>",
+          "desc": "指定 settings.xml 路径"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_validate",
+      "name": "校验 POM 与项目结构",
+      "command": "mvn validate",
+      "description": "只验证项目是否正确、POM 是否合法，不编译任何代码。",
+      "categoryId": "cat_mvn_hub_lifecycle",
+      "tags": [
+        "maven",
+        "校验"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_site",
+      "name": "生成项目站点文档",
+      "command": "mvn site",
+      "description": "生成包含依赖、插件、测试报告等信息的静态站点到 target/site。",
+      "categoryId": "cat_mvn_hub_lifecycle",
+      "tags": [
+        "maven",
+        "文档"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_dep_tree",
+      "name": "查看依赖树",
+      "command": "mvn dependency:tree",
+      "description": "以树形列出所有直接和传递依赖及版本，排查版本冲突与重复引入的首选命令。",
+      "categoryId": "cat_mvn_hub_dependency",
+      "tags": [
+        "maven",
+        "依赖",
+        "排查"
+      ],
+      "params": [
+        {
+          "name": "-Dincludes=<g:a>",
+          "desc": "只显示匹配依赖及其路径，如 -Dincludes=org.springframework"
+        },
+        {
+          "name": "-Dexcludes=<g:a>",
+          "desc": "排除指定依赖不显示"
+        },
+        {
+          "name": "-Dscope=<scope>",
+          "desc": "按 scope 过滤：compile / test / runtime / provided"
+        },
+        {
+          "name": "-Dverbose",
+          "desc": "显示完整冲突与省略的依赖项"
+        },
+        {
+          "name": "-DoutputType=<dot|text|json>",
+          "desc": "切换输出格式，dot 可配合图形工具"
+        },
+        {
+          "name": "-DoutputFile=<file>",
+          "desc": "把结果输出到文件而非控制台，常用于 CI 归档"
+        },
+        {
+          "name": "-DappendOutput=true",
+          "desc": "追加写入输出文件而不覆盖"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_dep_tree_filter",
+      "name": "按关键字筛选依赖来源",
+      "command": "mvn dependency:tree -Dincludes=<groupId>:<artifactId>",
+      "description": "追踪某个依赖是谁传递进来的，例如排查 log4j / slf4j 冲突。\n示例：mvn dependency:tree -Dincludes=org.slf4j",
+      "categoryId": "cat_mvn_hub_dependency",
+      "tags": [
+        "maven",
+        "依赖",
+        "冲突"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_dep_tree_verbose",
+      "name": "显示冲突与省略依赖",
+      "command": "mvn dependency:tree -Dverbose",
+      "description": "输出被仲裁排除的冲突版本（omitted for conflict with ...），定位版本被覆盖的原因。",
+      "categoryId": "cat_mvn_hub_dependency",
+      "tags": [
+        "maven",
+        "依赖",
+        "冲突"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_dep_analyze",
+      "name": "分析未使用与未声明依赖",
+      "command": "mvn dependency:analyze",
+      "description": "列出 Used undeclared（直接用却未声明）与 Unused declared（声明了却未用）的依赖，清理 pom.xml 很有用。",
+      "categoryId": "cat_mvn_hub_dependency",
+      "tags": [
+        "maven",
+        "依赖",
+        "优化"
+      ],
+      "params": [
+        {
+          "name": "-DignoreNonCompile=true",
+          "desc": "忽略非 compile scope 依赖的告警"
+        },
+        {
+          "name": "-DfailOnWarning=true",
+          "desc": "发现告警时让构建失败（CI 强约束）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_dep_resolve",
+      "name": "解析并下载全部依赖",
+      "command": "mvn dependency:resolve",
+      "description": "强制解析并下载项目声明的所有依赖到本地仓库，常用于准备离线环境。",
+      "categoryId": "cat_mvn_hub_dependency",
+      "tags": [
+        "maven",
+        "依赖"
+      ],
+      "params": [
+        {
+          "name": "-DincludeScope=<scope>",
+          "desc": "只解析指定 scope，如 runtime / test"
+        },
+        {
+          "name": "-DexcludeTransitive=true",
+          "desc": "不解析传递依赖"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_dep_list",
+      "name": "列出已解析依赖",
+      "command": "mvn dependency:list",
+      "description": "按 groupId:artifactId:type:version:scope 清单列出所有已解析依赖。",
+      "categoryId": "cat_mvn_hub_dependency",
+      "tags": [
+        "maven",
+        "依赖",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_dep_copy",
+      "name": "复制依赖到指定目录",
+      "command": "mvn dependency:copy-dependencies -DoutputDirectory=target/lib",
+      "description": "把项目运行所需依赖 jar 全部拷贝到 target/lib，部署到无 Maven 环境或打自定义包时用。",
+      "categoryId": "cat_mvn_hub_dependency",
+      "tags": [
+        "maven",
+        "依赖",
+        "导出"
+      ],
+      "params": [
+        {
+          "name": "-DoutputDirectory=<dir>",
+          "desc": "输出目录，默认 target/dependency"
+        },
+        {
+          "name": "-DincludeScope=runtime",
+          "desc": "只复制运行期依赖，排除 test/provided"
+        },
+        {
+          "name": "-DexcludeTransitive=true",
+          "desc": "不复制传递依赖"
+        },
+        {
+          "name": "-DstripVersion=true",
+          "desc": "复制时去掉文件名中的版本号"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_dep_build_classpath",
+      "name": "输出完整 classpath",
+      "command": "mvn dependency:build-classpath -Dmdep.outputFile=target/cp.txt",
+      "description": "生成运行时 classpath 字符串并写入文件，手工执行 java -cp 时非常方便。",
+      "categoryId": "cat_mvn_hub_dependency",
+      "tags": [
+        "maven",
+        "classpath"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_dep_get",
+      "name": "直接下载单个构件",
+      "command": "mvn dependency:get -Dartifact=<groupId>:<artifactId>:<version>",
+      "description": "不依赖当前项目，直接从仓库下载指定构件到本地 ~/.m2，测试依赖是否可获取。",
+      "categoryId": "cat_mvn_hub_dependency",
+      "tags": [
+        "maven",
+        "依赖",
+        "下载"
+      ],
+      "params": [
+        {
+          "name": "-Dartifact=<g:a:v>",
+          "desc": "目标构件坐标"
+        },
+        {
+          "name": "-Dtransitive=false",
+          "desc": "只下载该构件，不下载传递依赖"
+        },
+        {
+          "name": "-DremoteRepositories=<url>",
+          "desc": "指定额外远程仓库"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_dep_purge",
+      "name": "清理并重新下载某依赖",
+      "command": "mvn dependency:purge-local-repository -DmanualInclude=<groupId>:<artifactId>",
+      "description": "删除本地仓库中的指定依赖并重新解析，适合本地 jar 损坏或私服版本更新后拉取失败。",
+      "categoryId": "cat_mvn_hub_dependency",
+      "tags": [
+        "maven",
+        "依赖",
+        "清理"
+      ],
+      "params": [
+        {
+          "name": "-DreResolve=true",
+          "desc": "清理后立即重新解析（默认 true）"
+        },
+        {
+          "name": "-DactTransitively=false",
+          "desc": "不连带清理传递依赖"
+        },
+        {
+          "name": "-DsnapshotsOnly=true",
+          "desc": "只清理 SNAPSHOT 版本"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_dep_exclude",
+      "name": "在命令行临时排除依赖",
+      "command": "mvn dependency:tree -Dexcludes=*:log4j",
+      "description": "按排除模式查看或过滤依赖；要真正排除需在 pom.xml 的 <exclusions> 中声明。",
+      "categoryId": "cat_mvn_hub_dependency",
+      "tags": [
+        "maven",
+        "依赖"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_build_all",
+      "name": "构建整个多模块项目",
+      "command": "mvn clean install",
+      "description": "在根目录执行，按 Reactor 依赖顺序构建全部子模块并安装到本地仓库。",
+      "categoryId": "cat_mvn_hub_multi",
+      "tags": [
+        "maven",
+        "多模块"
+      ],
+      "params": [
+        {
+          "name": "-DskipTests",
+          "desc": "跳过测试执行，但仍编译测试代码"
+        },
+        {
+          "name": "-Dmaven.test.skip=true",
+          "desc": "跳过测试编译与执行（比 -DskipTests 更彻底）"
+        },
+        {
+          "name": "-o, --offline",
+          "desc": "离线模式，只使用本地仓库，不访问远程"
+        },
+        {
+          "name": "-U, --update-snapshots",
+          "desc": "强制更新 SNAPSHOT 与缺失的发布版依赖"
+        },
+        {
+          "name": "-T <threads>",
+          "desc": "并行构建，如 -T 1C（每核 1 线程）、-T 4"
+        },
+        {
+          "name": "-P <profile>",
+          "desc": "激活指定 Profile，可逗号分隔多个"
+        },
+        {
+          "name": "-pl <modules>",
+          "desc": "只构建指定模块，逗号分隔模块名或相对路径"
+        },
+        {
+          "name": "-am, --also-make",
+          "desc": "连带构建所选模块依赖的其他模块"
+        },
+        {
+          "name": "-B, --batch-mode",
+          "desc": "批处理模式，关闭交互与进度色，适合 CI"
+        },
+        {
+          "name": "-q, --quiet",
+          "desc": "只输出错误，静默构建"
+        },
+        {
+          "name": "-X, --debug",
+          "desc": "输出完整调试日志"
+        },
+        {
+          "name": "-e, --errors",
+          "desc": "出错时打印完整异常堆栈"
+        },
+        {
+          "name": "-f, --file <pom>",
+          "desc": "指定 pom.xml 路径"
+        },
+        {
+          "name": "-s, --settings <file>",
+          "desc": "指定 settings.xml 路径"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_build_one",
+      "name": "仅构建指定模块",
+      "command": "mvn -pl <module-name> install",
+      "description": "只构建某个子模块，要求其依赖已安装到本地仓库；-pl 支持模块目录名或 groupId:artifactId。",
+      "categoryId": "cat_mvn_hub_multi",
+      "tags": [
+        "maven",
+        "多模块"
+      ],
+      "params": [
+        {
+          "name": "-DskipTests",
+          "desc": "跳过测试执行，但仍编译测试代码"
+        },
+        {
+          "name": "-Dmaven.test.skip=true",
+          "desc": "跳过测试编译与执行（比 -DskipTests 更彻底）"
+        },
+        {
+          "name": "-o, --offline",
+          "desc": "离线模式，只使用本地仓库，不访问远程"
+        },
+        {
+          "name": "-U, --update-snapshots",
+          "desc": "强制更新 SNAPSHOT 与缺失的发布版依赖"
+        },
+        {
+          "name": "-T <threads>",
+          "desc": "并行构建，如 -T 1C（每核 1 线程）、-T 4"
+        },
+        {
+          "name": "-P <profile>",
+          "desc": "激活指定 Profile，可逗号分隔多个"
+        },
+        {
+          "name": "-pl <modules>",
+          "desc": "只构建指定模块，逗号分隔模块名或相对路径"
+        },
+        {
+          "name": "-am, --also-make",
+          "desc": "连带构建所选模块依赖的其他模块"
+        },
+        {
+          "name": "-B, --batch-mode",
+          "desc": "批处理模式，关闭交互与进度色，适合 CI"
+        },
+        {
+          "name": "-q, --quiet",
+          "desc": "只输出错误，静默构建"
+        },
+        {
+          "name": "-X, --debug",
+          "desc": "输出完整调试日志"
+        },
+        {
+          "name": "-e, --errors",
+          "desc": "出错时打印完整异常堆栈"
+        },
+        {
+          "name": "-f, --file <pom>",
+          "desc": "指定 pom.xml 路径"
+        },
+        {
+          "name": "-s, --settings <file>",
+          "desc": "指定 settings.xml 路径"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_build_one_with_deps",
+      "name": "构建指定模块及其依赖",
+      "command": "mvn -pl <module-name> -am install",
+      "description": "构建目标模块并连带构建它所依赖的同项目模块（-am = also-make），联调最常用。",
+      "categoryId": "cat_mvn_hub_multi",
+      "tags": [
+        "maven",
+        "多模块"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_build_dependents",
+      "name": "构建依赖某模块的下游模块",
+      "command": "mvn -pl <module-name> -amd install",
+      "description": "-amd = also-make-dependents，构建目标模块及所有依赖它的模块，改公共包后验证影响面很有用。",
+      "categoryId": "cat_mvn_hub_multi",
+      "tags": [
+        "maven",
+        "多模块"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_build_exclude",
+      "name": "排除某个模块构建",
+      "command": "mvn install -pl '!<module-name>'",
+      "description": "感叹号表示排除指定模块，例如 mvn install -pl '!demo' 构建其余全部模块。",
+      "categoryId": "cat_mvn_hub_multi",
+      "tags": [
+        "maven",
+        "多模块"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_build_profile",
+      "name": "激活指定 Profile 构建",
+      "command": "mvn clean package -Pprod",
+      "description": "按环境激活 pom.xml 中定义的 Profile（如 dev / test / prod），切换数据库与打包配置。",
+      "categoryId": "cat_mvn_hub_multi",
+      "tags": [
+        "maven",
+        "profile",
+        "环境"
+      ],
+      "params": [
+        {
+          "name": "-DskipTests",
+          "desc": "跳过测试执行，但仍编译测试代码"
+        },
+        {
+          "name": "-Dmaven.test.skip=true",
+          "desc": "跳过测试编译与执行（比 -DskipTests 更彻底）"
+        },
+        {
+          "name": "-o, --offline",
+          "desc": "离线模式，只使用本地仓库，不访问远程"
+        },
+        {
+          "name": "-U, --update-snapshots",
+          "desc": "强制更新 SNAPSHOT 与缺失的发布版依赖"
+        },
+        {
+          "name": "-T <threads>",
+          "desc": "并行构建，如 -T 1C（每核 1 线程）、-T 4"
+        },
+        {
+          "name": "-P <profile>",
+          "desc": "激活指定 Profile，可逗号分隔多个"
+        },
+        {
+          "name": "-pl <modules>",
+          "desc": "只构建指定模块，逗号分隔模块名或相对路径"
+        },
+        {
+          "name": "-am, --also-make",
+          "desc": "连带构建所选模块依赖的其他模块"
+        },
+        {
+          "name": "-B, --batch-mode",
+          "desc": "批处理模式，关闭交互与进度色，适合 CI"
+        },
+        {
+          "name": "-q, --quiet",
+          "desc": "只输出错误，静默构建"
+        },
+        {
+          "name": "-X, --debug",
+          "desc": "输出完整调试日志"
+        },
+        {
+          "name": "-e, --errors",
+          "desc": "出错时打印完整异常堆栈"
+        },
+        {
+          "name": "-f, --file <pom>",
+          "desc": "指定 pom.xml 路径"
+        },
+        {
+          "name": "-s, --settings <file>",
+          "desc": "指定 settings.xml 路径"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_build_parallel",
+      "name": "并行构建加速",
+      "command": "mvn -T 1C clean install",
+      "description": "-T 1C 表示每个 CPU 核心开启 1 个构建线程；多模块项目可显著缩短构建时间。\n注意：插件或测试非线程安全时可能失败。",
+      "categoryId": "cat_mvn_hub_multi",
+      "tags": [
+        "maven",
+        "性能",
+        "加速"
+      ],
+      "params": [
+        {
+          "name": "-T <n>",
+          "desc": "固定线程数，如 -T 4"
+        },
+        {
+          "name": "-T <n>C",
+          "desc": "每核线程数，如 -T 1C / -T 0.5C"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_offline",
+      "name": "离线构建",
+      "command": "mvn -o clean install",
+      "description": "禁用网络只查本地仓库，飞机上或内网隔离环境使用；缺依赖会直接报错。",
+      "categoryId": "cat_mvn_hub_multi",
+      "tags": [
+        "maven",
+        "离线"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_update_snapshots",
+      "name": "强制更新 SNAPSHOT 依赖",
+      "command": "mvn -U clean install",
+      "description": "跳过 SNAPSHOT 缓存更新检查，确保拉到私服上最新发布的快照包。",
+      "categoryId": "cat_mvn_hub_multi",
+      "tags": [
+        "maven",
+        "snapshot"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_batch_ci",
+      "name": "CI 批处理构建",
+      "command": "mvn -B -e clean verify",
+      "description": "关闭颜色与交互、出错打印堆栈，适合 Jenkins / GitLab CI 流水线。",
+      "categoryId": "cat_mvn_hub_multi",
+      "tags": [
+        "maven",
+        "CI"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_specify_pom",
+      "name": "指定 pom.xml 构建",
+      "command": "mvn -f sub-module/pom.xml clean install",
+      "description": "不切换到子目录也能直接构建指定模块的 POM。",
+      "categoryId": "cat_mvn_hub_multi",
+      "tags": [
+        "maven",
+        "多模块"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_root_only",
+      "name": "仅构建根 POM（不递归子模块）",
+      "command": "mvn -N install",
+      "description": "-N = --non-recursive，只处理当前 POM，常用于仅更新父 POM 版本到本地仓库。",
+      "categoryId": "cat_mvn_hub_multi",
+      "tags": [
+        "maven",
+        "多模块"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_skip_all_tests",
+      "name": "完全跳过测试编译与执行",
+      "command": "mvn clean package -Dmaven.test.skip=true",
+      "description": "连测试代码都不编译，比 -DskipTests 更彻底；测试代码有编译错误时临时打包可用。",
+      "categoryId": "cat_mvn_hub_multi",
+      "tags": [
+        "maven",
+        "跳过测试"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_test_single",
+      "name": "运行单个测试类",
+      "command": "mvn test -Dtest=UserServiceTest",
+      "description": "只执行指定测试类，开发时快速回归；支持通配符 -Dtest=*ServiceTest。",
+      "categoryId": "cat_mvn_hub_test",
+      "tags": [
+        "maven",
+        "测试",
+        "单测"
+      ],
+      "params": [
+        {
+          "name": "-Dtest=<ClassName>",
+          "desc": "只运行指定测试类，支持通配符，如 -Dtest=User*Test"
+        },
+        {
+          "name": "-Dtest=<Class>#<method>",
+          "desc": "只运行类中某个测试方法"
+        },
+        {
+          "name": "-Dtest=<A,B>",
+          "desc": "运行多个测试类，逗号分隔"
+        },
+        {
+          "name": "-DfailIfNoTests=false",
+          "desc": "未匹配到测试时不报错"
+        },
+        {
+          "name": "-Dsurefire.failIfNoSpecifiedTests=false",
+          "desc": "新版 Surefire 指定测试不存在时不失败"
+        },
+        {
+          "name": "-Dgroups=<tag>",
+          "desc": "按 JUnit 标签分组执行"
+        },
+        {
+          "name": "-DargLine=\"-Xmx512m\"",
+          "desc": "向测试 JVM 传递参数"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_test_method",
+      "name": "运行单个测试方法",
+      "command": "mvn test -Dtest=UserServiceTest#testCreateUser",
+      "description": "精确运行某个测试方法，支持 -Dtest=Class#method1+method2 运行多个方法。",
+      "categoryId": "cat_mvn_hub_test",
+      "tags": [
+        "maven",
+        "测试"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_test_multi",
+      "name": "运行多个测试类",
+      "command": "mvn test -Dtest=UserTest,OrderTest",
+      "description": "逗号分隔多个测试类，JUnit 5 也可用 -Dtest=UserTest,OrderTest。",
+      "categoryId": "cat_mvn_hub_test",
+      "tags": [
+        "maven",
+        "测试"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_surefire",
+      "name": "直接调用 Surefire 插件",
+      "command": "mvn surefire:test",
+      "description": "不重新编译，直接运行已编译好的单元测试类。",
+      "categoryId": "cat_mvn_hub_test",
+      "tags": [
+        "maven",
+        "surefire"
+      ],
+      "params": [
+        {
+          "name": "-Dtest=<Class>",
+          "desc": "指定测试类"
+        },
+        {
+          "name": "-DfailIfNoTests=false",
+          "desc": "无匹配测试时不报错"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_failsafe",
+      "name": "运行集成测试",
+      "command": "mvn failsafe:integration-test failsafe:verify",
+      "description": "Failsafe 默认绑定 verify 阶段，用于运行 *IT.java 形式的集成测试。",
+      "categoryId": "cat_mvn_hub_test",
+      "tags": [
+        "maven",
+        "集成测试"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_test_rerun",
+      "name": "失败时自动重跑失败用例",
+      "command": "mvn test -Dsurefire.rerunFailingTestsCount=2",
+      "description": "对偶发失败的用例自动重试最多 2 次，CI 中降低 flaky test 干扰。",
+      "categoryId": "cat_mvn_hub_test",
+      "tags": [
+        "maven",
+        "测试",
+        "CI"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_test_jvm",
+      "name": "调整测试 JVM 内存",
+      "command": "mvn test -DargLine=\"-Xmx1024m -Dfile.encoding=UTF-8\"",
+      "description": "测试 OOM 或中文乱码时调整测试进程的 JVM 参数。",
+      "categoryId": "cat_mvn_hub_test",
+      "tags": [
+        "maven",
+        "测试",
+        "JVM"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_jacoco",
+      "name": "生成 JaCoCo 覆盖率报告",
+      "command": "mvn test jacoco:report",
+      "description": "在 target/site/jacoco/index.html 生成单测覆盖率报告，检查行覆盖与分支覆盖。",
+      "categoryId": "cat_mvn_hub_test",
+      "tags": [
+        "maven",
+        "覆盖率"
+      ],
+      "params": [
+        {
+          "name": "jacoco:prepare-agent",
+          "desc": "在测试前植入探针（通常已在 pom 中绑定）"
+        },
+        {
+          "name": "jacoco:report",
+          "desc": "生成 HTML / XML 覆盖率报告"
+        },
+        {
+          "name": "jacoco:check",
+          "desc": "按规则校验覆盖率阈值，不达标则失败"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_jacoco_check",
+      "name": "校验覆盖率阈值",
+      "command": "mvn jacoco:check",
+      "description": "按 pom.xml 中配置的覆盖率规则检查是否达标，常用于 CI 质量门禁。",
+      "categoryId": "cat_mvn_hub_test",
+      "tags": [
+        "maven",
+        "覆盖率",
+        "CI"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_spring_run",
+      "name": "直接运行 Spring Boot 应用",
+      "command": "mvn spring-boot:run",
+      "description": "无需先打包，直接以当前模块启动 Spring Boot 主类，开发调试最常用。",
+      "categoryId": "cat_mvn_hub_spring",
+      "tags": [
+        "maven",
+        "springboot",
+        "启动"
+      ],
+      "params": [
+        {
+          "name": "-Dspring-boot.run.profiles=dev",
+          "desc": "指定激活的 Spring Profile"
+        },
+        {
+          "name": "-Dspring-boot.run.arguments=\"--server.port=8081\"",
+          "desc": "向应用传递启动参数"
+        },
+        {
+          "name": "-Dspring-boot.run.jvmArguments=\"-Xdebug ...\"",
+          "desc": "传递 JVM 参数，常用于远程调试"
+        },
+        {
+          "name": "-Dspring-boot.run.fork=false",
+          "desc": "不fork 新 JVM，在当前进程运行"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_spring_run_dev",
+      "name": "指定 dev Profile 启动",
+      "command": "mvn spring-boot:run -Dspring-boot.run.profiles=dev",
+      "description": "用开发环境配置启动应用，读取 application-dev.yml。",
+      "categoryId": "cat_mvn_hub_spring",
+      "tags": [
+        "maven",
+        "springboot",
+        "profile"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_spring_debug",
+      "name": "以调试模式启动应用",
+      "command": "mvn spring-boot:run -Dspring-boot.run.jvmArguments=\"-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005\"",
+      "description": "开启 5005 调试端口，在 IDEA / Eclipse 中远程断点调试 Spring Boot 应用。",
+      "categoryId": "cat_mvn_hub_spring",
+      "tags": [
+        "maven",
+        "springboot",
+        "调试"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_spring_repackage",
+      "name": "生成可执行 fat jar",
+      "command": "mvn spring-boot:repackage",
+      "description": "把普通 jar 重打包为含全部依赖的可执行 Spring Boot jar；通常已绑定 package 阶段自动执行。",
+      "categoryId": "cat_mvn_hub_spring",
+      "tags": [
+        "maven",
+        "springboot",
+        "打包"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_spring_start",
+      "name": "后台启动 Spring Boot 应用",
+      "command": "mvn spring-boot:start",
+      "description": "在后台启动应用，配合 spring-boot:stop 停止，适合集成测试前置启动。",
+      "categoryId": "cat_mvn_hub_spring",
+      "tags": [
+        "maven",
+        "springboot"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_spring_stop",
+      "name": "停止后台 Spring Boot 应用",
+      "command": "mvn spring-boot:stop",
+      "description": "停止由 mvn spring-boot:start 启动的后台应用。",
+      "categoryId": "cat_mvn_hub_spring",
+      "tags": [
+        "maven",
+        "springboot"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_spring_build_image",
+      "name": "构建容器镜像（Boot 2.3+）",
+      "command": "mvn spring-boot:build-image",
+      "description": "使用 Cloud Native Buildpacks 直接生成 OCI 镜像，无需编写 Dockerfile。",
+      "categoryId": "cat_mvn_hub_spring",
+      "tags": [
+        "maven",
+        "springboot",
+        "镜像"
+      ],
+      "params": [
+        {
+          "name": "-Dspring-boot.build-image.imageName=<name>",
+          "desc": "指定镜像名称与标签"
+        },
+        {
+          "name": "-Dspring-boot.build-image.builder=<builder>",
+          "desc": "指定构建器镜像"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_run_jar",
+      "name": "运行打包后的 Spring Boot jar",
+      "command": "java -jar target/app.jar",
+      "description": "生产环境最直接的启动方式；可追加 --spring.profiles.active=prod 覆盖配置。",
+      "categoryId": "cat_mvn_hub_spring",
+      "tags": [
+        "java",
+        "springboot",
+        "启动"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_local_repo",
+      "name": "查看本地仓库路径",
+      "command": "mvn help:evaluate -Dexpression=settings.localRepository -q -DforceStdout",
+      "description": "输出当前生效的 ~/.m2/repository 路径，排查依赖下载到哪里或配置了自定义仓库。",
+      "categoryId": "cat_mvn_hub_repo",
+      "tags": [
+        "maven",
+        "仓库",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_settings",
+      "name": "指定自定义 settings.xml",
+      "command": "mvn -s <settings.xml> clean install",
+      "description": "切换公司私服或国内镜像配置而不修改全局 ~/.m2/settings.xml。",
+      "categoryId": "cat_mvn_hub_repo",
+      "tags": [
+        "maven",
+        "settings",
+        "镜像"
+      ],
+      "params": [
+        {
+          "name": "-DskipTests",
+          "desc": "跳过测试执行，但仍编译测试代码"
+        },
+        {
+          "name": "-Dmaven.test.skip=true",
+          "desc": "跳过测试编译与执行（比 -DskipTests 更彻底）"
+        },
+        {
+          "name": "-o, --offline",
+          "desc": "离线模式，只使用本地仓库，不访问远程"
+        },
+        {
+          "name": "-U, --update-snapshots",
+          "desc": "强制更新 SNAPSHOT 与缺失的发布版依赖"
+        },
+        {
+          "name": "-T <threads>",
+          "desc": "并行构建，如 -T 1C（每核 1 线程）、-T 4"
+        },
+        {
+          "name": "-P <profile>",
+          "desc": "激活指定 Profile，可逗号分隔多个"
+        },
+        {
+          "name": "-pl <modules>",
+          "desc": "只构建指定模块，逗号分隔模块名或相对路径"
+        },
+        {
+          "name": "-am, --also-make",
+          "desc": "连带构建所选模块依赖的其他模块"
+        },
+        {
+          "name": "-B, --batch-mode",
+          "desc": "批处理模式，关闭交互与进度色，适合 CI"
+        },
+        {
+          "name": "-q, --quiet",
+          "desc": "只输出错误，静默构建"
+        },
+        {
+          "name": "-X, --debug",
+          "desc": "输出完整调试日志"
+        },
+        {
+          "name": "-e, --errors",
+          "desc": "出错时打印完整异常堆栈"
+        },
+        {
+          "name": "-f, --file <pom>",
+          "desc": "指定 pom.xml 路径"
+        },
+        {
+          "name": "-s, --settings <file>",
+          "desc": "指定 settings.xml 路径"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_repo_local",
+      "name": "指定本地仓库目录",
+      "command": "mvn -Dmaven.repo.local=<path> clean install",
+      "description": "临时把本地仓库指向其他目录，常用于隔离构建或磁盘空间不足时换盘。",
+      "categoryId": "cat_mvn_hub_repo",
+      "tags": [
+        "maven",
+        "仓库"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_install_file",
+      "name": "手工安装第三方 jar 到本地仓库",
+      "command": "mvn install:install-file -Dfile=<path.jar> -DgroupId=<g> -DartifactId=<a> -Dversion=<v> -Dpackaging=jar",
+      "description": "把中央仓库没有的私有或老 jar 安装进本地 ~/.m2，之后即可在 pom.xml 中正常引用。",
+      "categoryId": "cat_mvn_hub_repo",
+      "tags": [
+        "maven",
+        "jar",
+        "本地仓库"
+      ],
+      "params": [
+        {
+          "name": "-Dfile=<path>",
+          "desc": "本地 jar 文件路径"
+        },
+        {
+          "name": "-DgroupId=<g>",
+          "desc": "依赖 groupId"
+        },
+        {
+          "name": "-DartifactId=<a>",
+          "desc": "依赖 artifactId"
+        },
+        {
+          "name": "-Dversion=<v>",
+          "desc": "依赖版本号"
+        },
+        {
+          "name": "-Dpackaging=jar",
+          "desc": "打包类型，默认 jar"
+        },
+        {
+          "name": "-DgeneratePom=true",
+          "desc": "自动生成 POM 文件"
+        },
+        {
+          "name": "-Durl=<url> 与 -DrepositoryId=<id>",
+          "desc": "deploy-file 指定远程仓库地址与 settings 中的 server id"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_deploy_file",
+      "name": "手工上传 jar 到私服",
+      "command": "mvn deploy:deploy-file -Dfile=<path.jar> -DgroupId=<g> -DartifactId=<a> -Dversion=<v> -Durl=<repo-url> -DrepositoryId=<server-id>",
+      "description": "把第三方 jar 上传到 Nexus/Artifactory；repositoryId 需与 settings.xml 中 <server><id> 一致以便认证。",
+      "categoryId": "cat_mvn_hub_repo",
+      "tags": [
+        "maven",
+        "jar",
+        "私服"
+      ],
+      "params": [
+        {
+          "name": "-Dfile=<path>",
+          "desc": "本地 jar 文件路径"
+        },
+        {
+          "name": "-DgroupId=<g>",
+          "desc": "依赖 groupId"
+        },
+        {
+          "name": "-DartifactId=<a>",
+          "desc": "依赖 artifactId"
+        },
+        {
+          "name": "-Dversion=<v>",
+          "desc": "依赖版本号"
+        },
+        {
+          "name": "-Dpackaging=jar",
+          "desc": "打包类型，默认 jar"
+        },
+        {
+          "name": "-DgeneratePom=true",
+          "desc": "自动生成 POM 文件"
+        },
+        {
+          "name": "-Durl=<url> 与 -DrepositoryId=<id>",
+          "desc": "deploy-file 指定远程仓库地址与 settings 中的 server id"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_settings_effective",
+      "name": "查看合并后的有效 settings",
+      "command": "mvn help:effective-settings",
+      "description": "输出全局与用户级 settings.xml 合并后的最终配置，排查镜像/代理/认证是否生效。",
+      "categoryId": "cat_mvn_hub_repo",
+      "tags": [
+        "maven",
+        "settings",
+        "排查"
+      ],
+      "params": [
+        {
+          "name": "-Doutput=<file>",
+          "desc": "输出到文件"
+        },
+        {
+          "name": "-DshowPasswords=true",
+          "desc": "显示密码（注意泄露风险）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_list_settings",
+      "name": "查看生效的镜像与服务器配置",
+      "command": "mvn help:evaluate -Dexpression=settings.mirrors -q -DforceStdout",
+      "description": "检查当前实际使用的镜像仓库列表。",
+      "categoryId": "cat_mvn_hub_repo",
+      "tags": [
+        "maven",
+        "镜像"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_clean_repo_artifact",
+      "name": "删除本地仓库中某构件",
+      "command": "mvn dependency:purge-local-repository -DmanualInclude=<groupId>:<artifactId>",
+      "description": "本地 jar 损坏或私服同版本重新发布后，删除缓存重新拉取。",
+      "categoryId": "cat_mvn_hub_repo",
+      "tags": [
+        "maven",
+        "仓库",
+        "清理"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_effective_pom",
+      "name": "查看合并后的有效 POM",
+      "command": "mvn help:effective-pom",
+      "description": "展开父 POM 继承、属性与 Profile 后输出最终生效的完整 POM，排查配置来自哪里必备。",
+      "categoryId": "cat_mvn_hub_help",
+      "tags": [
+        "maven",
+        "pom",
+        "排查"
+      ],
+      "params": [
+        {
+          "name": "-Doutput=<file>",
+          "desc": "输出到指定文件"
+        },
+        {
+          "name": "-Dverbose",
+          "desc": "显示各配置来源"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_active_profiles",
+      "name": "查看已激活的 Profile",
+      "command": "mvn help:active-profiles",
+      "description": "列出当前构建实际激活的所有 Profile（含默认激活与 -P 指定）。",
+      "categoryId": "cat_mvn_hub_help",
+      "tags": [
+        "maven",
+        "profile",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_evaluate",
+      "name": "求值单个 POM 属性",
+      "command": "mvn help:evaluate -Dexpression=project.version -q -DforceStdout",
+      "description": "获取版本号、属性值或路径，常配合脚本使用；-DforceStdout 只输出结果不含日志。",
+      "categoryId": "cat_mvn_hub_help",
+      "tags": [
+        "maven",
+        "pom",
+        "脚本"
+      ],
+      "params": [
+        {
+          "name": "-Dexpression=<expr>",
+          "desc": "要计算的表达式，如 project.version / project.build.finalName"
+        },
+        {
+          "name": "-q -DforceStdout",
+          "desc": "只输出纯结果，适合变量赋值"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_help_describe",
+      "name": "查看插件目标参数说明",
+      "command": "mvn help:describe -Dplugin=compiler -Dgoal=compile -Ddetail",
+      "description": "查询 Maven 插件某个 goal 支持的所有参数及默认值，无需查官网文档。",
+      "categoryId": "cat_mvn_hub_help",
+      "tags": [
+        "maven",
+        "插件",
+        "文档"
+      ],
+      "params": [
+        {
+          "name": "-Dplugin=<name|g:a>",
+          "desc": "插件名或坐标"
+        },
+        {
+          "name": "-Dgoal=<goal>",
+          "desc": "具体目标名"
+        },
+        {
+          "name": "-Ddetail",
+          "desc": "显示每个参数的详细说明"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_plugin_help",
+      "name": "查看某插件的帮助目标",
+      "command": "mvn compiler:help -Ddetail=true -Dgoal=compile",
+      "description": "与 help:describe 类似，直接调用插件自带的 help 目标。",
+      "categoryId": "cat_mvn_hub_help",
+      "tags": [
+        "maven",
+        "插件"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_archetype",
+      "name": "生成 Maven 项目骨架",
+      "command": "mvn archetype:generate -DgroupId=<g> -DartifactId=<a> -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false",
+      "description": "按原型快速创建标准 Maven 项目；Spring Boot 项目建议使用 start.spring.io 或 IDEA 脚手架。",
+      "categoryId": "cat_mvn_hub_help",
+      "tags": [
+        "maven",
+        "脚手架"
+      ],
+      "params": [
+        {
+          "name": "-DgroupId=<g>",
+          "desc": "组织名，如 com.example"
+        },
+        {
+          "name": "-DartifactId=<a>",
+          "desc": "项目名"
+        },
+        {
+          "name": "-DinteractiveMode=false",
+          "desc": "非交互模式，适合脚本"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_checkstyle",
+      "name": "运行 Checkstyle 代码规范检查",
+      "command": "mvn checkstyle:check",
+      "description": "按项目配置的 checkstyle.xml 检查代码风格，不合规时构建失败。",
+      "categoryId": "cat_mvn_hub_quality",
+      "tags": [
+        "maven",
+        "代码规范",
+        "CI"
+      ],
+      "params": [
+        {
+          "name": "-D<key>=<value>",
+          "desc": "向插件目标传递用户属性"
+        },
+        {
+          "name": "-DskipTests",
+          "desc": "多数插件通用的跳过测试参数"
+        },
+        {
+          "name": "-X",
+          "desc": "查看插件执行的详细调试信息"
+        },
+        {
+          "name": "plugin:help -Ddetail=true -Dgoal=<goal>",
+          "desc": "查看某插件目标的所有参数说明"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_pmd",
+      "name": "运行 PMD 静态代码分析",
+      "command": "mvn pmd:check",
+      "description": "检查潜在 bug、未使用变量与不良实践；pmd:pmd 生成详细报告。",
+      "categoryId": "cat_mvn_hub_quality",
+      "tags": [
+        "maven",
+        "静态分析"
+      ],
+      "params": [
+        {
+          "name": "-D<key>=<value>",
+          "desc": "向插件目标传递用户属性"
+        },
+        {
+          "name": "-DskipTests",
+          "desc": "多数插件通用的跳过测试参数"
+        },
+        {
+          "name": "-X",
+          "desc": "查看插件执行的详细调试信息"
+        },
+        {
+          "name": "plugin:help -Ddetail=true -Dgoal=<goal>",
+          "desc": "查看某插件目标的所有参数说明"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_spotbugs",
+      "name": "运行 SpotBugs 缺陷检查",
+      "command": "mvn spotbugs:check",
+      "description": "基于字节码分析空指针、资源未关闭等常见缺陷（FindBugs 后继项目）。",
+      "categoryId": "cat_mvn_hub_quality",
+      "tags": [
+        "maven",
+        "静态分析"
+      ],
+      "params": [
+        {
+          "name": "-D<key>=<value>",
+          "desc": "向插件目标传递用户属性"
+        },
+        {
+          "name": "-DskipTests",
+          "desc": "多数插件通用的跳过测试参数"
+        },
+        {
+          "name": "-X",
+          "desc": "查看插件执行的详细调试信息"
+        },
+        {
+          "name": "plugin:help -Ddetail=true -Dgoal=<goal>",
+          "desc": "查看某插件目标的所有参数说明"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_javadoc",
+      "name": "生成 Javadoc 文档",
+      "command": "mvn javadoc:javadoc",
+      "description": "在 target/site/apidocs 生成 API 文档；可加 -Ddoclint=none 放宽注释校验。",
+      "categoryId": "cat_mvn_hub_quality",
+      "tags": [
+        "maven",
+        "文档"
+      ],
+      "params": [
+        {
+          "name": "-Ddoclint=none",
+          "desc": "关闭严格 Javadoc 格式校验（JDK 8+）"
+        },
+        {
+          "name": "-Dcharset=UTF-8",
+          "desc": "指定源码编码"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_source_jar",
+      "name": "生成源码包与 Javadoc 包",
+      "command": "mvn source:jar javadoc:jar",
+      "description": "发布到 Maven Central 等仓库通常要求同时提供 sources.jar 与 javadoc.jar。",
+      "categoryId": "cat_mvn_hub_quality",
+      "tags": [
+        "maven",
+        "发布",
+        "文档"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_enforcer",
+      "name": "执行 Maven Enforcer 规则",
+      "command": "mvn enforcer:enforce",
+      "description": "校验 JDK 版本、Maven 版本、依赖收敛等规则，防止环境不一致导致构建异常。",
+      "categoryId": "cat_mvn_hub_quality",
+      "tags": [
+        "maven",
+        "规则",
+        "CI"
+      ],
+      "params": [
+        {
+          "name": "-D<key>=<value>",
+          "desc": "向插件目标传递用户属性"
+        },
+        {
+          "name": "-DskipTests",
+          "desc": "多数插件通用的跳过测试参数"
+        },
+        {
+          "name": "-X",
+          "desc": "查看插件执行的详细调试信息"
+        },
+        {
+          "name": "plugin:help -Ddetail=true -Dgoal=<goal>",
+          "desc": "查看某插件目标的所有参数说明"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_versions_display_deps",
+      "name": "检查依赖是否有新版本",
+      "command": "mvn versions:display-dependency-updates",
+      "description": "扫描 pom.xml 中依赖与中央仓库/私服最新版本，输出可升级清单。",
+      "categoryId": "cat_mvn_hub_version",
+      "tags": [
+        "maven",
+        "版本",
+        "升级"
+      ],
+      "params": [
+        {
+          "name": "-DprocessDependencyManagement=false",
+          "desc": "不检查 dependencyManagement 中的版本"
+        },
+        {
+          "name": "-Dincludes=<g:a>",
+          "desc": "只检查指定依赖"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_versions_display_plugins",
+      "name": "检查插件是否有新版本",
+      "command": "mvn versions:display-plugin-updates",
+      "description": "列出 pom.xml 中 Maven 插件可升级的版本，并提示所需最低 Maven 版本。",
+      "categoryId": "cat_mvn_hub_version",
+      "tags": [
+        "maven",
+        "版本",
+        "插件"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_versions_set",
+      "name": "批量设置项目版本号",
+      "command": "mvn versions:set -DnewVersion=1.1.0 -DgenerateBackupPoms=false",
+      "description": "把当前模块（含子模块）版本统一改为新版本；发布前常用。",
+      "categoryId": "cat_mvn_hub_version",
+      "tags": [
+        "maven",
+        "版本",
+        "发布"
+      ],
+      "params": [
+        {
+          "name": "-DnewVersion=<v>",
+          "desc": "要设置的新版本号"
+        },
+        {
+          "name": "-DprocessAllModules",
+          "desc": "同时更新所有子模块版本"
+        },
+        {
+          "name": "-DgenerateBackupPoms=false",
+          "desc": "不生成 pom.xml.versionsBackup 备份文件"
+        },
+        {
+          "name": "-DoldVersion=<v>",
+          "desc": "仅替换指定旧版本"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_versions_commit",
+      "name": "确认版本号修改",
+      "command": "mvn versions:commit",
+      "description": "执行 versions:set 后删除生成的 pom.xml.versionsBackup 备份文件。",
+      "categoryId": "cat_mvn_hub_version",
+      "tags": [
+        "maven",
+        "版本"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_versions_revert",
+      "name": "撤销版本号修改",
+      "command": "mvn versions:revert",
+      "description": "用 versions:set 生成的备份文件恢复所有 pom.xml。",
+      "categoryId": "cat_mvn_hub_version",
+      "tags": [
+        "maven",
+        "版本",
+        "回滚"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_versions_use_latest",
+      "name": "升级依赖到最新版本",
+      "command": "mvn versions:use-latest-versions",
+      "description": "直接把 pom.xml 中的依赖版本改为最新（建议先 display-dependency-updates 审查再手工改）。",
+      "categoryId": "cat_mvn_hub_version",
+      "tags": [
+        "maven",
+        "版本",
+        "升级"
+      ],
+      "params": [
+        {
+          "name": "-DallowSnapshots=true",
+          "desc": "允许升级到 SNAPSHOT"
+        },
+        {
+          "name": "-Dexcludes=<g:a>",
+          "desc": "排除不升级的依赖"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_deploy_dry",
+      "name": "发布前本地完整验证",
+      "command": "mvn -B clean verify",
+      "description": "执行 mvn deploy 前的本地完整流水线验证（编译、单测、集成测试、打包），确保可安全发布。",
+      "categoryId": "cat_mvn_hub_version",
+      "tags": [
+        "maven",
+        "发布",
+        "CI"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_debug_x",
+      "name": "输出详细调试日志",
+      "command": "mvn -X clean install",
+      "description": "打印完整执行计划、依赖解析、插件参数与环境变量，排查奇怪构建失败的最后手段。\n输出量大，建议重定向到文件：mvn -X clean install > mvn-debug.log 2>&1",
+      "categoryId": "cat_mvn_hub_debug",
+      "tags": [
+        "maven",
+        "调试",
+        "排查"
+      ],
+      "params": [
+        {
+          "name": "-DskipTests",
+          "desc": "跳过测试执行，但仍编译测试代码"
+        },
+        {
+          "name": "-Dmaven.test.skip=true",
+          "desc": "跳过测试编译与执行（比 -DskipTests 更彻底）"
+        },
+        {
+          "name": "-o, --offline",
+          "desc": "离线模式，只使用本地仓库，不访问远程"
+        },
+        {
+          "name": "-U, --update-snapshots",
+          "desc": "强制更新 SNAPSHOT 与缺失的发布版依赖"
+        },
+        {
+          "name": "-T <threads>",
+          "desc": "并行构建，如 -T 1C（每核 1 线程）、-T 4"
+        },
+        {
+          "name": "-P <profile>",
+          "desc": "激活指定 Profile，可逗号分隔多个"
+        },
+        {
+          "name": "-pl <modules>",
+          "desc": "只构建指定模块，逗号分隔模块名或相对路径"
+        },
+        {
+          "name": "-am, --also-make",
+          "desc": "连带构建所选模块依赖的其他模块"
+        },
+        {
+          "name": "-B, --batch-mode",
+          "desc": "批处理模式，关闭交互与进度色，适合 CI"
+        },
+        {
+          "name": "-q, --quiet",
+          "desc": "只输出错误，静默构建"
+        },
+        {
+          "name": "-X, --debug",
+          "desc": "输出完整调试日志"
+        },
+        {
+          "name": "-e, --errors",
+          "desc": "出错时打印完整异常堆栈"
+        },
+        {
+          "name": "-f, --file <pom>",
+          "desc": "指定 pom.xml 路径"
+        },
+        {
+          "name": "-s, --settings <file>",
+          "desc": "指定 settings.xml 路径"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_errors_e",
+      "name": "打印完整异常堆栈",
+      "command": "mvn -e clean install",
+      "description": "构建失败时输出完整 Java 异常堆栈，快速定位是哪个插件或依赖抛错。",
+      "categoryId": "cat_mvn_hub_debug",
+      "tags": [
+        "maven",
+        "调试"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_debug_log",
+      "name": "把调试日志保存到文件",
+      "command": "mvn -X clean install > mvn-debug.log 2>&1",
+      "description": "将调试输出重定向到文件，便于搜索关键字或发给同事排查。",
+      "categoryId": "cat_mvn_hub_debug",
+      "tags": [
+        "maven",
+        "调试",
+        "日志"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_tls",
+      "name": "强制使用 TLS 1.2 下载依赖",
+      "command": "mvn clean install -Dhttps.protocols=TLSv1.2",
+      "description": "老版本 JDK（如 JDK 8u161 之前）连接 HTTPS 私服/中央仓库报 SSLHandshakeException 时使用。",
+      "categoryId": "cat_mvn_hub_debug",
+      "tags": [
+        "maven",
+        "网络",
+        "SSL"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_retry",
+      "name": "调整依赖下载失败重试次数",
+      "command": "mvn clean install -Dmaven.wagon.http.retryHandler.count=3 -Dmaven.wagon.httpconnectionManager.ttlSeconds=30",
+      "description": "网络抖动导致偶发下载失败时增加重试次数与连接存活时间。",
+      "categoryId": "cat_mvn_hub_debug",
+      "tags": [
+        "maven",
+        "网络",
+        "重试"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_skip_ssl_verify",
+      "name": "临时跳过 HTTPS 证书校验",
+      "command": "mvn clean install -Dmaven.wagon.http.ssl.insecure=true -Dmaven.wagon.http.ssl.allowall=true",
+      "description": "仅用于内网自签名证书临时排障，存在安全风险，生产构建不建议长期使用。",
+      "categoryId": "cat_mvn_hub_debug",
+      "tags": [
+        "maven",
+        "网络",
+        "证书",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_encoding",
+      "name": "指定源码与输出编码为 UTF-8",
+      "command": "mvn clean install -Dproject.build.sourceEncoding=UTF-8 -Dfile.encoding=UTF-8",
+      "description": "Windows 下 Maven 编译中文注释报「编码 GBK 的不可映射字符」时的标准处理方式。",
+      "categoryId": "cat_mvn_hub_debug",
+      "tags": [
+        "maven",
+        "编码",
+        "Windows"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_jdk_compat",
+      "name": "指定编译 JDK 版本",
+      "command": "mvn clean compile -Dmaven.compiler.source=8 -Dmaven.compiler.target=8",
+      "description": "临时覆盖 pom.xml 中的编译目标版本；也可以配置 maven-compiler-plugin 的 release 参数。",
+      "categoryId": "cat_mvn_hub_debug",
+      "tags": [
+        "maven",
+        "JDK",
+        "编译"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_reactor_failure",
+      "name": "出错时继续构建其余模块",
+      "command": "mvn clean install -fae",
+      "description": "-fae = fail at end，先把所有模块都构建完再汇总失败，一次性看清多模块全部问题。",
+      "categoryId": "cat_mvn_hub_debug",
+      "tags": [
+        "maven",
+        "多模块",
+        "排查"
+      ],
+      "params": [
+        {
+          "name": "-fae",
+          "desc": "全部执行完后报告失败"
+        },
+        {
+          "name": "-fn",
+          "desc": "fail never，遇错仍继续（谨慎）"
+        },
+        {
+          "name": "-ff",
+          "desc": "fail fast，默认行为，首个失败即停止"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_mvn_hub_resume_from",
+      "name": "从失败的模块继续构建",
+      "command": "mvn -rf :<module-artifact-id> install",
+      "description": "-rf = --resume-from，跳过前面已成功的模块，从指定模块继续 Reactor 构建。",
+      "categoryId": "cat_mvn_hub_debug",
+      "tags": [
+        "maven",
+        "多模块",
+        "恢复"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    }
+  ]
+}

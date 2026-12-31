@@ -1,0 +1,1629 @@
+{
+  "version": 1,
+  "settings": {
+    "theme": "light",
+    "bg": "forest"
+  },
+  "categories": [
+    {
+      "id": "cat_npm_hub",
+      "name": "npm 常用命令",
+      "parentId": null,
+      "order": 9,
+      "color": "#cb3837"
+    },
+    {
+      "id": "cat_npm_install",
+      "name": "安装与依赖",
+      "parentId": "cat_npm_hub",
+      "order": 0,
+      "color": "#cb3837"
+    },
+    {
+      "id": "cat_npm_scripts",
+      "name": "脚本与运行",
+      "parentId": "cat_npm_hub",
+      "order": 1,
+      "color": "#f472b6"
+    },
+    {
+      "id": "cat_npm_query",
+      "name": "查询与信息",
+      "parentId": "cat_npm_hub",
+      "order": 2,
+      "color": "#60a5fa"
+    },
+    {
+      "id": "cat_npm_publish",
+      "name": "发布与包管理",
+      "parentId": "cat_npm_hub",
+      "order": 3,
+      "color": "#fbbf24"
+    },
+    {
+      "id": "cat_npm_config",
+      "name": "配置与镜像",
+      "parentId": "cat_npm_hub",
+      "order": 4,
+      "color": "#34d399"
+    },
+    {
+      "id": "cat_npm_cache",
+      "name": "缓存与清理",
+      "parentId": "cat_npm_hub",
+      "order": 5,
+      "color": "#c084fc"
+    },
+    {
+      "id": "cat_npm_audit",
+      "name": "审计与安全",
+      "parentId": "cat_npm_hub",
+      "order": 6,
+      "color": "#fb7185"
+    },
+    {
+      "id": "cat_npm_workspace",
+      "name": "工作区与 Monorepo",
+      "parentId": "cat_npm_hub",
+      "order": 7,
+      "color": "#38bdf8"
+    }
+  ],
+  "commands": [
+    {
+      "id": "cmd_npm_install",
+      "name": "安装项目全部依赖",
+      "command": "npm install",
+      "description": "按 package.json 安装依赖并生成/更新 package-lock.json。\n常缩写为 npm i；首次拉取项目后先执行。",
+      "categoryId": "cat_npm_install",
+      "tags": [
+        "npm",
+        "安装",
+        "依赖"
+      ],
+      "params": [
+        {
+          "name": "-D, --save-dev",
+          "desc": "保存到 devDependencies（开发依赖）"
+        },
+        {
+          "name": "-P, --save-prod",
+          "desc": "保存到 dependencies（默认行为）"
+        },
+        {
+          "name": "-g, --global",
+          "desc": "全局安装到系统 node_modules"
+        },
+        {
+          "name": "--no-save",
+          "desc": "只安装到 node_modules，不改动 package.json"
+        },
+        {
+          "name": "--save-exact",
+          "desc": "锁定精确版本号，不添加 ^ 或 ~"
+        },
+        {
+          "name": "--legacy-peer-deps",
+          "desc": "忽略 peerDependencies 冲突（旧项目兼容）"
+        },
+        {
+          "name": "--prefer-offline",
+          "desc": "优先使用本地缓存，缺失时再请求网络"
+        },
+        {
+          "name": "--ignore-scripts",
+          "desc": "不执行包的安装脚本（安全排查时常用）"
+        },
+        {
+          "name": "--registry=<url>",
+          "desc": "本次安装临时指定 registry 源"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_install_pkg",
+      "name": "安装指定包",
+      "command": "npm install <package>",
+      "description": "安装指定包并写入 dependencies。\n示例：npm install axios",
+      "categoryId": "cat_npm_install",
+      "tags": [
+        "npm",
+        "安装",
+        "依赖"
+      ],
+      "params": [
+        {
+          "name": "-D, --save-dev",
+          "desc": "保存到 devDependencies（开发依赖）"
+        },
+        {
+          "name": "-P, --save-prod",
+          "desc": "保存到 dependencies（默认行为）"
+        },
+        {
+          "name": "-g, --global",
+          "desc": "全局安装到系统 node_modules"
+        },
+        {
+          "name": "--no-save",
+          "desc": "只安装到 node_modules，不改动 package.json"
+        },
+        {
+          "name": "--save-exact",
+          "desc": "锁定精确版本号，不添加 ^ 或 ~"
+        },
+        {
+          "name": "--legacy-peer-deps",
+          "desc": "忽略 peerDependencies 冲突（旧项目兼容）"
+        },
+        {
+          "name": "--prefer-offline",
+          "desc": "优先使用本地缓存，缺失时再请求网络"
+        },
+        {
+          "name": "--ignore-scripts",
+          "desc": "不执行包的安装脚本（安全排查时常用）"
+        },
+        {
+          "name": "--registry=<url>",
+          "desc": "本次安装临时指定 registry 源"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_install_dev",
+      "name": "安装开发依赖",
+      "command": "npm install -D <package>",
+      "description": "安装到 devDependencies，仅用于本地开发/构建，不随生产环境发布。\n示例：npm install -D vite typescript",
+      "categoryId": "cat_npm_install",
+      "tags": [
+        "npm",
+        "开发依赖"
+      ],
+      "params": [
+        {
+          "name": "-D, --save-dev",
+          "desc": "保存到 devDependencies（开发依赖）"
+        },
+        {
+          "name": "-P, --save-prod",
+          "desc": "保存到 dependencies（默认行为）"
+        },
+        {
+          "name": "-g, --global",
+          "desc": "全局安装到系统 node_modules"
+        },
+        {
+          "name": "--no-save",
+          "desc": "只安装到 node_modules，不改动 package.json"
+        },
+        {
+          "name": "--save-exact",
+          "desc": "锁定精确版本号，不添加 ^ 或 ~"
+        },
+        {
+          "name": "--legacy-peer-deps",
+          "desc": "忽略 peerDependencies 冲突（旧项目兼容）"
+        },
+        {
+          "name": "--prefer-offline",
+          "desc": "优先使用本地缓存，缺失时再请求网络"
+        },
+        {
+          "name": "--ignore-scripts",
+          "desc": "不执行包的安装脚本（安全排查时常用）"
+        },
+        {
+          "name": "--registry=<url>",
+          "desc": "本次安装临时指定 registry 源"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_install_global",
+      "name": "全局安装包",
+      "command": "npm install -g <package>",
+      "description": "安装到全局 node_modules，可在任意目录直接调用其命令。\n查看全局路径：npm root -g",
+      "categoryId": "cat_npm_install",
+      "tags": [
+        "npm",
+        "全局"
+      ],
+      "params": [
+        {
+          "name": "-D, --save-dev",
+          "desc": "保存到 devDependencies（开发依赖）"
+        },
+        {
+          "name": "-P, --save-prod",
+          "desc": "保存到 dependencies（默认行为）"
+        },
+        {
+          "name": "-g, --global",
+          "desc": "全局安装到系统 node_modules"
+        },
+        {
+          "name": "--no-save",
+          "desc": "只安装到 node_modules，不改动 package.json"
+        },
+        {
+          "name": "--save-exact",
+          "desc": "锁定精确版本号，不添加 ^ 或 ~"
+        },
+        {
+          "name": "--legacy-peer-deps",
+          "desc": "忽略 peerDependencies 冲突（旧项目兼容）"
+        },
+        {
+          "name": "--prefer-offline",
+          "desc": "优先使用本地缓存，缺失时再请求网络"
+        },
+        {
+          "name": "--ignore-scripts",
+          "desc": "不执行包的安装脚本（安全排查时常用）"
+        },
+        {
+          "name": "--registry=<url>",
+          "desc": "本次安装临时指定 registry 源"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_install_ver",
+      "name": "安装指定版本",
+      "command": "npm install <package>@<version>",
+      "description": "安装精确版本或版本范围。\n示例：npm install lodash@4.17.21",
+      "categoryId": "cat_npm_install",
+      "tags": [
+        "npm",
+        "版本"
+      ],
+      "params": [
+        {
+          "name": "-D, --save-dev",
+          "desc": "保存到 devDependencies（开发依赖）"
+        },
+        {
+          "name": "-P, --save-prod",
+          "desc": "保存到 dependencies（默认行为）"
+        },
+        {
+          "name": "-g, --global",
+          "desc": "全局安装到系统 node_modules"
+        },
+        {
+          "name": "--no-save",
+          "desc": "只安装到 node_modules，不改动 package.json"
+        },
+        {
+          "name": "--save-exact",
+          "desc": "锁定精确版本号，不添加 ^ 或 ~"
+        },
+        {
+          "name": "--legacy-peer-deps",
+          "desc": "忽略 peerDependencies 冲突（旧项目兼容）"
+        },
+        {
+          "name": "--prefer-offline",
+          "desc": "优先使用本地缓存，缺失时再请求网络"
+        },
+        {
+          "name": "--ignore-scripts",
+          "desc": "不执行包的安装脚本（安全排查时常用）"
+        },
+        {
+          "name": "--registry=<url>",
+          "desc": "本次安装临时指定 registry 源"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_ci",
+      "name": "干净安装（CI 推荐）",
+      "command": "npm ci",
+      "description": "严格按 package-lock.json 安装，会先删除现有 node_modules。\n要求 lock 文件与 package.json 一致，适合 CI/CD 与可复现构建。",
+      "categoryId": "cat_npm_install",
+      "tags": [
+        "npm",
+        "CI",
+        "锁文件"
+      ],
+      "params": [
+        {
+          "name": "--omit=dev",
+          "desc": "跳过 devDependencies，仅安装生产依赖"
+        },
+        {
+          "name": "--ignore-scripts",
+          "desc": "不执行安装脚本"
+        },
+        {
+          "name": "--prefer-offline",
+          "desc": "优先使用本地缓存"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_uninstall",
+      "name": "卸载包",
+      "command": "npm uninstall <package>",
+      "description": "从 node_modules 移除包，并同步更新 package.json 与 lock 文件。\n可加 -g 卸载全局包。",
+      "categoryId": "cat_npm_install",
+      "tags": [
+        "npm",
+        "卸载"
+      ],
+      "params": [
+        {
+          "name": "-g, --global",
+          "desc": "卸载全局包"
+        },
+        {
+          "name": "--no-save",
+          "desc": "仅删除本地文件，不改 package.json"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_update",
+      "name": "按范围更新依赖",
+      "command": "npm update",
+      "description": "按 package.json 中的语义化版本范围升级依赖并更新 lock，不会跨大版本。",
+      "categoryId": "cat_npm_install",
+      "tags": [
+        "npm",
+        "更新"
+      ],
+      "params": [
+        {
+          "name": "-g, --global",
+          "desc": "更新全局包"
+        },
+        {
+          "name": "--depth=<n>",
+          "desc": "控制递归检查深度"
+        },
+        {
+          "name": "--dry-run",
+          "desc": "仅预览将发生的变化，不实际安装"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_dedupe",
+      "name": "去重依赖树",
+      "command": "npm dedupe",
+      "description": "尝试把重复的依赖合并到顶层，减少 node_modules 体积与嵌套层级。",
+      "categoryId": "cat_npm_install",
+      "tags": [
+        "npm",
+        "优化"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_lock_only",
+      "name": "仅更新 lock 文件",
+      "command": "npm install --package-lock-only",
+      "description": "只解析依赖并更新 package-lock.json，不下载安装到 node_modules。",
+      "categoryId": "cat_npm_install",
+      "tags": [
+        "npm",
+        "锁文件"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_rebuild",
+      "name": "重新编译原生模块",
+      "command": "npm rebuild",
+      "description": "重新执行原生模块的编译脚本，切换 Node.js 版本或重装后遇到 node-gyp 报错时常用。",
+      "categoryId": "cat_npm_install",
+      "tags": [
+        "npm",
+        "原生模块"
+      ],
+      "params": [
+        {
+          "name": "--force",
+          "desc": "强制全部重编"
+        },
+        {
+          "name": "<package>",
+          "desc": "仅重编指定的包"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_run",
+      "name": "运行自定义脚本",
+      "command": "npm run <script>",
+      "description": "执行 package.json 的 scripts 中同名脚本。\n示例：npm run lint",
+      "categoryId": "cat_npm_scripts",
+      "tags": [
+        "npm",
+        "脚本"
+      ],
+      "params": [
+        {
+          "name": "--silent",
+          "desc": "减少 npm 本身的输出，只保留脚本输出"
+        },
+        {
+          "name": "--",
+          "desc": "该符号之后的参数原样透传给脚本实际命令"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_start",
+      "name": "启动项目",
+      "command": "npm start",
+      "description": "执行 scripts.start，未定义时会尝试运行 node server.js。",
+      "categoryId": "cat_npm_scripts",
+      "tags": [
+        "npm",
+        "启动"
+      ],
+      "params": [
+        {
+          "name": "--silent",
+          "desc": "减少 npm 本身的输出，只保留脚本输出"
+        },
+        {
+          "name": "--",
+          "desc": "该符号之后的参数原样透传给脚本实际命令"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_test",
+      "name": "运行测试",
+      "command": "npm test",
+      "description": "执行 scripts.test。\n透传参数示例：npm test -- --watch --coverage",
+      "categoryId": "cat_npm_scripts",
+      "tags": [
+        "npm",
+        "测试"
+      ],
+      "params": [
+        {
+          "name": "--",
+          "desc": "之后的参数透传给测试框架，如 -- --watch"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_run_dev",
+      "name": "开发模式运行",
+      "command": "npm run dev",
+      "description": "常见前端/Node 项目的开发启动脚本，通常带热重载与源码监听。",
+      "categoryId": "cat_npm_scripts",
+      "tags": [
+        "npm",
+        "开发"
+      ],
+      "params": [
+        {
+          "name": "--silent",
+          "desc": "减少 npm 本身的输出，只保留脚本输出"
+        },
+        {
+          "name": "--",
+          "desc": "该符号之后的参数原样透传给脚本实际命令"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_run_build",
+      "name": "构建生产包",
+      "command": "npm run build",
+      "description": "执行 scripts.build，生成可部署产物（如 dist/）。",
+      "categoryId": "cat_npm_scripts",
+      "tags": [
+        "npm",
+        "构建"
+      ],
+      "params": [
+        {
+          "name": "--silent",
+          "desc": "减少 npm 本身的输出，只保留脚本输出"
+        },
+        {
+          "name": "--",
+          "desc": "该符号之后的参数原样透传给脚本实际命令"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_run_args",
+      "name": "向脚本透传参数",
+      "command": "npm run <script> -- <args>",
+      "description": "双横杠后的参数不再由 npm 解析，直接传给实际执行的命令。\n示例：npm run build -- --mode production",
+      "categoryId": "cat_npm_scripts",
+      "tags": [
+        "npm",
+        "参数"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_exec",
+      "name": "临时执行包命令",
+      "command": "npm exec -- <command>",
+      "description": "从本地或远程包执行命令（npm 7+），不写入 package.json。\n示例：npm exec -- vite --version",
+      "categoryId": "cat_npm_scripts",
+      "tags": [
+        "npm",
+        "exec"
+      ],
+      "params": [
+        {
+          "name": "-y, --yes",
+          "desc": "需要下载时自动确认，不弹交互提示"
+        },
+        {
+          "name": "-p, --package=<pkg>",
+          "desc": "指定要从中执行命令的包"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npx",
+      "name": "npx 临时运行",
+      "command": "npx <package>",
+      "description": "临时下载并运行包中的可执行命令，默认不写入依赖。\n示例：npx create-vite my-app",
+      "categoryId": "cat_npm_scripts",
+      "tags": [
+        "npm",
+        "npx"
+      ],
+      "params": [
+        {
+          "name": "-y, --yes",
+          "desc": "跳过安装确认提示"
+        },
+        {
+          "name": "-p, --package=<pkg>",
+          "desc": "指定包名"
+        },
+        {
+          "name": "--no-install",
+          "desc": "只使用本地已安装的命令，缺失则报错"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_init_y",
+      "name": "快速初始化 package.json",
+      "command": "npm init -y",
+      "description": "以默认值直接生成 package.json，省去交互式问答。",
+      "categoryId": "cat_npm_scripts",
+      "tags": [
+        "npm",
+        "初始化"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_init",
+      "name": "交互式初始化",
+      "command": "npm init",
+      "description": "逐项询问包名、版本、入口、脚本等，生成 package.json。",
+      "categoryId": "cat_npm_scripts",
+      "tags": [
+        "npm",
+        "初始化"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_pkg_set",
+      "name": "修改 package.json 字段",
+      "command": "npm pkg set <key>=<value>",
+      "description": "无需手动编辑 JSON 即可修改字段。\n示例：npm pkg set scripts.dev=\"vite\"",
+      "categoryId": "cat_npm_scripts",
+      "tags": [
+        "npm",
+        "配置"
+      ],
+      "params": [
+        {
+          "name": "--json",
+          "desc": "把值按 JSON 类型解析"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_pkg_get",
+      "name": "读取 package.json 字段",
+      "command": "npm pkg get <key>",
+      "description": "按点分路径读取字段。\n示例：npm pkg get name version",
+      "categoryId": "cat_npm_scripts",
+      "tags": [
+        "npm",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "--json",
+          "desc": "以 JSON 格式输出"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_list_top",
+      "name": "查看顶层依赖",
+      "command": "npm list --depth=0",
+      "description": "只列出当前项目直接安装的依赖及其版本（npm ls 为别名）。",
+      "categoryId": "cat_npm_query",
+      "tags": [
+        "npm",
+        "查询",
+        "依赖"
+      ],
+      "params": [
+        {
+          "name": "-g, --global",
+          "desc": "查看全局包"
+        },
+        {
+          "name": "--depth=<n>",
+          "desc": "依赖树展开深度，0 表示仅顶层"
+        },
+        {
+          "name": "--json",
+          "desc": "以 JSON 格式输出"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_list_global",
+      "name": "查看全局已安装包",
+      "command": "npm list -g --depth=0",
+      "description": "列出全局安装的包，常用来确认 CLI 工具是否安装成功。",
+      "categoryId": "cat_npm_query",
+      "tags": [
+        "npm",
+        "全局",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_ls_pkg",
+      "name": "查看指定包依赖路径",
+      "command": "npm ls <package>",
+      "description": "追踪某个包在项目中的安装位置与父级依赖，用于排查版本冲突。",
+      "categoryId": "cat_npm_query",
+      "tags": [
+        "npm",
+        "排查"
+      ],
+      "params": [
+        {
+          "name": "--all",
+          "desc": "显示所有嵌套副本"
+        },
+        {
+          "name": "--json",
+          "desc": "以 JSON 格式输出"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_outdated",
+      "name": "检查过期依赖",
+      "command": "npm outdated",
+      "description": "对比当前版本、期望范围与最新版本，列出可升级的依赖。",
+      "categoryId": "cat_npm_query",
+      "tags": [
+        "npm",
+        "更新",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "--long",
+          "desc": "显示包首页与依赖类型"
+        },
+        {
+          "name": "--json",
+          "desc": "以 JSON 格式输出"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_view_ver",
+      "name": "查看包最新版本",
+      "command": "npm view <package> version",
+      "description": "查询 registry 上该包的最新版本号。\n示例：npm view vite version",
+      "categoryId": "cat_npm_query",
+      "tags": [
+        "npm",
+        "查询",
+        "版本"
+      ],
+      "params": [
+        {
+          "name": "--registry=<url>",
+          "desc": "指定查询的 registry"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_view_vers",
+      "name": "查看包全部历史版本",
+      "command": "npm view <package> versions --json",
+      "description": "以 JSON 数组列出该包所有已发布版本，便于挑选稳定版本。",
+      "categoryId": "cat_npm_query",
+      "tags": [
+        "npm",
+        "版本",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_info",
+      "name": "查看包完整信息",
+      "command": "npm info <package>",
+      "description": "展示描述、版本、依赖、维护者、license、dist-tags 等元信息。",
+      "categoryId": "cat_npm_query",
+      "tags": [
+        "npm",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "--json",
+          "desc": "以 JSON 格式输出"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_root_g",
+      "name": "查看全局模块路径",
+      "command": "npm root -g",
+      "description": "输出全局 node_modules 目录，配合 where/which 排查全局命令来源。",
+      "categoryId": "cat_npm_query",
+      "tags": [
+        "npm",
+        "全局",
+        "路径"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_prefix",
+      "name": "查看项目根目录",
+      "command": "npm prefix",
+      "description": "输出最近包含 package.json 的目录路径。",
+      "categoryId": "cat_npm_query",
+      "tags": [
+        "npm",
+        "路径"
+      ],
+      "params": [
+        {
+          "name": "-g, --global",
+          "desc": "输出全局安装前缀目录"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_explain",
+      "name": "解释依赖来源",
+      "command": "npm explain <package>",
+      "description": "说明某个包为何被安装，展示完整的依赖引入链（npm 7+）。",
+      "categoryId": "cat_npm_query",
+      "tags": [
+        "npm",
+        "排查"
+      ],
+      "params": [
+        {
+          "name": "--json",
+          "desc": "以 JSON 格式输出"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_pack",
+      "name": "本地打包当前项目",
+      "command": "npm pack",
+      "description": "按 package.json 的 files 规则生成 .tgz，可用于发布前检查或离线安装。",
+      "categoryId": "cat_npm_publish",
+      "tags": [
+        "npm",
+        "打包"
+      ],
+      "params": [
+        {
+          "name": "--dry-run",
+          "desc": "只列出会打包进 tarball 的文件，不生成文件"
+        },
+        {
+          "name": "--pack-destination=<dir>",
+          "desc": "指定 tarball 输出目录"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_pack_pkg",
+      "name": "下载指定包 tarball",
+      "command": "npm pack <package>",
+      "description": "从 registry 下载指定包的 .tgz 文件到本地。\n示例：npm pack lodash@4.17.21",
+      "categoryId": "cat_npm_publish",
+      "tags": [
+        "npm",
+        "下载"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_publish",
+      "name": "发布包",
+      "command": "npm publish",
+      "description": "将当前包发布到 registry（发布前需 npm login）。\n注意：版本号需未在 registry 上存在。",
+      "categoryId": "cat_npm_publish",
+      "tags": [
+        "npm",
+        "发布"
+      ],
+      "params": [
+        {
+          "name": "--access public",
+          "desc": "公开作用域包（@scope/name 默认受限）"
+        },
+        {
+          "name": "--tag <tag>",
+          "desc": "指定 dist-tag，如 beta、next"
+        },
+        {
+          "name": "--dry-run",
+          "desc": "预演发布，不实际上传"
+        },
+        {
+          "name": "--registry=<url>",
+          "desc": "发布到私有 registry"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_publish_public",
+      "name": "公开发布作用域包",
+      "command": "npm publish --access public",
+      "description": "发布 @scope/name 格式的包并设为公开可见。",
+      "categoryId": "cat_npm_publish",
+      "tags": [
+        "npm",
+        "发布"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_publish_dry",
+      "name": "预演发布",
+      "command": "npm publish --dry-run",
+      "description": "检查打包内容与发布流程，不会真正上传，发布前强烈建议先执行。",
+      "categoryId": "cat_npm_publish",
+      "tags": [
+        "npm",
+        "发布",
+        "检查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_unpublish",
+      "name": "撤销已发布版本",
+      "command": "npm unpublish <package>@<version>",
+      "description": "撤销指定版本（通常仅限发布后 72 小时内，且不可逆，请谨慎）。\n替代方案：用 npm deprecate 标记弃用。",
+      "categoryId": "cat_npm_publish",
+      "tags": [
+        "npm",
+        "撤销"
+      ],
+      "params": [
+        {
+          "name": "--force",
+          "desc": "撤销整个包（高风险）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_deprecate",
+      "name": "标记版本弃用",
+      "command": "npm deprecate <package>@<version> \"<message>\"",
+      "description": "给旧版本添加弃用警告与迁移提示，安装时终端会显示该信息，优于直接 unpublish。",
+      "categoryId": "cat_npm_publish",
+      "tags": [
+        "npm",
+        "维护"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_disttag_ls",
+      "name": "查看 dist-tag",
+      "command": "npm dist-tag ls <package>",
+      "description": "列出包的标签及对应版本（如 latest、next、beta）。",
+      "categoryId": "cat_npm_publish",
+      "tags": [
+        "npm",
+        "版本",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_disttag_add",
+      "name": "添加 dist-tag",
+      "command": "npm dist-tag add <package>@<version> <tag>",
+      "description": "给指定版本打标签，例如将 2.0.0-beta.1 标为 beta。\n用户 npm install <pkg>@beta 即按此标签安装。",
+      "categoryId": "cat_npm_publish",
+      "tags": [
+        "npm",
+        "版本"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_login",
+      "name": "登录 registry",
+      "command": "npm login",
+      "description": "交互式登录并保存凭据，发布私有/公开包前需执行。",
+      "categoryId": "cat_npm_publish",
+      "tags": [
+        "npm",
+        "登录"
+      ],
+      "params": [
+        {
+          "name": "--registry=<url>",
+          "desc": "登录到指定 registry"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_whoami",
+      "name": "查看当前登录账号",
+      "command": "npm whoami",
+      "description": "显示当前 registry 认证的用户名，用于确认登录状态。",
+      "categoryId": "cat_npm_publish",
+      "tags": [
+        "npm",
+        "账号"
+      ],
+      "params": [
+        {
+          "name": "--registry=<url>",
+          "desc": "指定 registry"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_config_list",
+      "name": "查看生效配置",
+      "command": "npm config list",
+      "description": "列出所有生效的 npm 配置项及其来源（命令行 / 环境变量 / ~/.npmrc）。",
+      "categoryId": "cat_npm_config",
+      "tags": [
+        "npm",
+        "配置"
+      ],
+      "params": [
+        {
+          "name": "-l, --long",
+          "desc": "显示完整默认值"
+        },
+        {
+          "name": "--json",
+          "desc": "以 JSON 格式输出"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_config_registry_get",
+      "name": "查看当前镜像源",
+      "command": "npm config get registry",
+      "description": "输出当前使用的 registry 地址。",
+      "categoryId": "cat_npm_config",
+      "tags": [
+        "npm",
+        "镜像",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_config_mirror",
+      "name": "切换国内镜像源",
+      "command": "npm config set registry https://registry.npmmirror.com",
+      "description": "将默认源切换为 npmmirror（淘宝镜像），国内下载更快。\n切回官方源：npm config set registry https://registry.npmjs.org",
+      "categoryId": "cat_npm_config",
+      "tags": [
+        "npm",
+        "镜像",
+        "配置"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_config_official",
+      "name": "切回官方源",
+      "command": "npm config set registry https://registry.npmjs.org",
+      "description": "恢复使用 npm 官方 registry。",
+      "categoryId": "cat_npm_config",
+      "tags": [
+        "npm",
+        "镜像",
+        "配置"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_config_set",
+      "name": "设置配置项",
+      "command": "npm config set <key> <value>",
+      "description": "写入用户级 ~/.npmrc。\n示例：npm config set proxy http://127.0.0.1:7890",
+      "categoryId": "cat_npm_config",
+      "tags": [
+        "npm",
+        "配置"
+      ],
+      "params": [
+        {
+          "name": "-g, --global",
+          "desc": "写入系统级 npmrc"
+        },
+        {
+          "name": "--location=project",
+          "desc": "写入当前项目 .npmrc"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_config_delete",
+      "name": "删除配置项",
+      "command": "npm config delete <key>",
+      "description": "删除用户级配置中的指定项。",
+      "categoryId": "cat_npm_config",
+      "tags": [
+        "npm",
+        "配置"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_config_edit",
+      "name": "编辑 .npmrc",
+      "command": "npm config edit",
+      "description": "用默认编辑器打开用户级 ~/.npmrc 直接修改。",
+      "categoryId": "cat_npm_config",
+      "tags": [
+        "npm",
+        "配置"
+      ],
+      "params": [
+        {
+          "name": "-g, --global",
+          "desc": "编辑系统级 npmrc"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_install_registry",
+      "name": "单次安装指定源",
+      "command": "npm install --registry=https://registry.npmmirror.com",
+      "description": "仅本次安装使用指定镜像，不改变全局配置。",
+      "categoryId": "cat_npm_config",
+      "tags": [
+        "npm",
+        "镜像"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_cache_verify",
+      "name": "校验并清理缓存",
+      "command": "npm cache verify",
+      "description": "校验缓存完整性并清理无用内容，比直接 clean 更温和。",
+      "categoryId": "cat_npm_cache",
+      "tags": [
+        "npm",
+        "缓存"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_cache_clean",
+      "name": "强制清空缓存",
+      "command": "npm cache clean --force",
+      "description": "清空本地 npm 缓存，遇到损坏缓存导致的安装失败时使用。",
+      "categoryId": "cat_npm_cache",
+      "tags": [
+        "npm",
+        "缓存",
+        "清理"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_cache_add",
+      "name": "预缓存指定包",
+      "command": "npm cache add <package>",
+      "description": "提前把指定包下载到缓存，便于离线安装。",
+      "categoryId": "cat_npm_cache",
+      "tags": [
+        "npm",
+        "缓存"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_clean_reinstall_ps",
+      "name": "彻底重装依赖（PowerShell）",
+      "command": "Remove-Item -Recurse -Force node_modules, package-lock.json; npm install",
+      "description": "Windows PowerShell 下删除 node_modules 与 lock 后重新安装。\n依赖树严重混乱或换源后可用，注意会重新解析全部版本。",
+      "categoryId": "cat_npm_cache",
+      "tags": [
+        "npm",
+        "清理",
+        "Windows"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_clean_reinstall_sh",
+      "name": "彻底重装依赖（Bash）",
+      "command": "rm -rf node_modules package-lock.json && npm install",
+      "description": "Linux / macOS / Git Bash 下删除 node_modules 与 lock 后重新安装。",
+      "categoryId": "cat_npm_cache",
+      "tags": [
+        "npm",
+        "清理",
+        "Linux"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_audit",
+      "name": "检查依赖安全漏洞",
+      "command": "npm audit",
+      "description": "根据 lock 文件向 registry 上报依赖清单，输出漏洞等级与修复建议。",
+      "categoryId": "cat_npm_audit",
+      "tags": [
+        "npm",
+        "安全",
+        "审计"
+      ],
+      "params": [
+        {
+          "name": "--omit=dev",
+          "desc": "只审计生产依赖"
+        },
+        {
+          "name": "--json",
+          "desc": "以 JSON 格式输出"
+        },
+        {
+          "name": "--audit-level=<level>",
+          "desc": "仅当漏洞达到指定等级时返回非零退出码（low/moderate/high/critical）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_audit_fix",
+      "name": "自动修复漏洞",
+      "command": "npm audit fix",
+      "description": "在不破坏语义化版本范围的前提下自动升级有漏洞的依赖。",
+      "categoryId": "cat_npm_audit",
+      "tags": [
+        "npm",
+        "安全",
+        "修复"
+      ],
+      "params": [
+        {
+          "name": "--force",
+          "desc": "允许跨大版本升级（可能引入破坏性变更，谨慎）"
+        },
+        {
+          "name": "--dry-run",
+          "desc": "只预览修复方案"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_audit_signatures",
+      "name": "校验依赖包签名",
+      "command": "npm audit signatures",
+      "description": "校验已安装依赖的 registry 签名，确认包未被篡改（npm 8.16+）。",
+      "categoryId": "cat_npm_audit",
+      "tags": [
+        "npm",
+        "安全",
+        "校验"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_ws_install",
+      "name": "安装所有工作区依赖",
+      "command": "npm install --workspaces",
+      "description": "按 package.json 的 workspaces 配置安装并链接所有子包。\n在根目录执行 npm install 通常也会处理工作区。",
+      "categoryId": "cat_npm_workspace",
+      "tags": [
+        "npm",
+        "工作区",
+        "monorepo"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_ws_run_all",
+      "name": "所有工作区执行脚本",
+      "command": "npm run <script> --workspaces",
+      "description": "在每个工作区中依次执行同名脚本；若某工作区没有该脚本会被跳过（可加 --if-present）。",
+      "categoryId": "cat_npm_workspace",
+      "tags": [
+        "npm",
+        "工作区",
+        "脚本"
+      ],
+      "params": [
+        {
+          "name": "--if-present",
+          "desc": "跳过未定义该脚本的工作区"
+        },
+        {
+          "name": "--workspaces=false",
+          "desc": "仅在当前根目录执行，不递归工作区"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_ws_run_one",
+      "name": "指定工作区执行脚本",
+      "command": "npm run <script> -w <workspace>",
+      "description": "只在指定工作区执行脚本。\n示例：npm run build -w packages/web",
+      "categoryId": "cat_npm_workspace",
+      "tags": [
+        "npm",
+        "工作区",
+        "脚本"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_ws_add",
+      "name": "向指定工作区加依赖",
+      "command": "npm install <package> -w <workspace>",
+      "description": "把依赖安装到指定工作区而不是根目录。\n示例：npm install axios -w packages/api",
+      "categoryId": "cat_npm_workspace",
+      "tags": [
+        "npm",
+        "工作区",
+        "依赖"
+      ],
+      "params": [
+        {
+          "name": "-D, --save-dev",
+          "desc": "保存到 devDependencies（开发依赖）"
+        },
+        {
+          "name": "-P, --save-prod",
+          "desc": "保存到 dependencies（默认行为）"
+        },
+        {
+          "name": "-g, --global",
+          "desc": "全局安装到系统 node_modules"
+        },
+        {
+          "name": "--no-save",
+          "desc": "只安装到 node_modules，不改动 package.json"
+        },
+        {
+          "name": "--save-exact",
+          "desc": "锁定精确版本号，不添加 ^ 或 ~"
+        },
+        {
+          "name": "--legacy-peer-deps",
+          "desc": "忽略 peerDependencies 冲突（旧项目兼容）"
+        },
+        {
+          "name": "--prefer-offline",
+          "desc": "优先使用本地缓存，缺失时再请求网络"
+        },
+        {
+          "name": "--ignore-scripts",
+          "desc": "不执行包的安装脚本（安全排查时常用）"
+        },
+        {
+          "name": "--registry=<url>",
+          "desc": "本次安装临时指定 registry 源"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_npm_ws_list",
+      "name": "列出工作区依赖",
+      "command": "npm ls --workspaces",
+      "description": "按工作区分别展示依赖树，便于检查版本是否一致。",
+      "categoryId": "cat_npm_workspace",
+      "tags": [
+        "npm",
+        "工作区",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "--depth=0",
+          "desc": "仅显示顶层依赖"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    }
+  ]
+}

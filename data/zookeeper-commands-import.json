@@ -1,0 +1,1846 @@
+{
+  "version": 1,
+  "settings": {
+    "theme": "light",
+    "bg": "forest"
+  },
+  "categories": [
+    {
+      "id": "cat_zk_hub",
+      "name": "ZooKeeper 常用命令",
+      "parentId": null,
+      "order": 10,
+      "color": "#17a673"
+    },
+    {
+      "id": "cat_zk_hub_server",
+      "name": "服务端启动与运维",
+      "parentId": "cat_zk_hub",
+      "order": 0,
+      "color": "#17a673"
+    },
+    {
+      "id": "cat_zk_hub_client",
+      "name": "客户端连接与会话",
+      "parentId": "cat_zk_hub",
+      "order": 1,
+      "color": "#0ea5e9"
+    },
+    {
+      "id": "cat_zk_hub_read",
+      "name": "znode 查询与监听",
+      "parentId": "cat_zk_hub",
+      "order": 2,
+      "color": "#38bdf8"
+    },
+    {
+      "id": "cat_zk_hub_write",
+      "name": "znode 创建与修改",
+      "parentId": "cat_zk_hub",
+      "order": 3,
+      "color": "#818cf8"
+    },
+    {
+      "id": "cat_zk_hub_acl",
+      "name": "ACL 权限与安全",
+      "parentId": "cat_zk_hub",
+      "order": 4,
+      "color": "#a78bfa"
+    },
+    {
+      "id": "cat_zk_hub_quota",
+      "name": "配额与子节点限制",
+      "parentId": "cat_zk_hub",
+      "order": 5,
+      "color": "#c084fc"
+    },
+    {
+      "id": "cat_zk_hub_fourlw",
+      "name": "四字命令与监控",
+      "parentId": "cat_zk_hub",
+      "order": 6,
+      "color": "#fbbf24"
+    },
+    {
+      "id": "cat_zk_hub_cluster",
+      "name": "集群与选举运维",
+      "parentId": "cat_zk_hub",
+      "order": 7,
+      "color": "#fb923c"
+    },
+    {
+      "id": "cat_zk_hub_log",
+      "name": "事务日志与快照维护",
+      "parentId": "cat_zk_hub",
+      "order": 8,
+      "color": "#2dd4bf"
+    },
+    {
+      "id": "cat_zk_hub_trouble",
+      "name": "故障排查与自动化",
+      "parentId": "cat_zk_hub",
+      "order": 9,
+      "color": "#fb7185"
+    }
+  ],
+  "commands": [
+    {
+      "id": "cmd_zk_hub_server_start",
+      "name": "后台启动 ZooKeeper",
+      "command": "zkServer.sh start",
+      "description": "使用默认 zoo.cfg 后台启动服务；集群模式需先确保各节点 dataDir 下的 myid 与 server.x 配置正确。",
+      "categoryId": "cat_zk_hub_server",
+      "tags": [
+        "zkServer",
+        "启动"
+      ],
+      "params": [
+        {
+          "name": "start",
+          "desc": "后台启动 ZooKeeper 服务"
+        },
+        {
+          "name": "start-foreground",
+          "desc": "前台启动并直接输出日志，便于排查启动失败"
+        },
+        {
+          "name": "stop",
+          "desc": "停止服务"
+        },
+        {
+          "name": "restart",
+          "desc": "重启服务"
+        },
+        {
+          "name": "status",
+          "desc": "查看角色（leader / follower / standalone / not running）"
+        },
+        {
+          "name": "version",
+          "desc": "输出 ZooKeeper 版本信息"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_server_fg",
+      "name": "前台启动查看日志",
+      "command": "zkServer.sh start-foreground",
+      "description": "前台运行并把日志直接打到控制台，启动失败、端口冲突或 Leader 选举异常时优先用此命令定位。",
+      "categoryId": "cat_zk_hub_server",
+      "tags": [
+        "zkServer",
+        "启动",
+        "调试"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_server_stop",
+      "name": "停止 ZooKeeper",
+      "command": "zkServer.sh stop",
+      "description": "优雅停止当前节点服务；集群中逐个滚动重启以避免多数派丢失。",
+      "categoryId": "cat_zk_hub_server",
+      "tags": [
+        "zkServer",
+        "停止"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_server_restart",
+      "name": "重启 ZooKeeper",
+      "command": "zkServer.sh restart",
+      "description": "先 stop 再 start；⚠️ 集群环境请勿同时重启多数节点，否则服务不可用。",
+      "categoryId": "cat_zk_hub_server",
+      "tags": [
+        "zkServer",
+        "重启"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_server_status",
+      "name": "查看服务角色与状态",
+      "command": "zkServer.sh status",
+      "description": "输出_MODE: leader / follower / standalone，或 ERROR: zookeeper not running；是确认节点角色的最快方式。",
+      "categoryId": "cat_zk_hub_server",
+      "tags": [
+        "zkServer",
+        "status",
+        "leader"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_server_version",
+      "name": "查看 ZooKeeper 版本",
+      "command": "zkServer.sh version",
+      "description": "输出客户端与服务端版本、构建信息，排查客户端/服务端版本不兼容问题。",
+      "categoryId": "cat_zk_hub_server",
+      "tags": [
+        "zkServer",
+        "版本"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_server_config",
+      "name": "指定配置文件启动",
+      "command": "zkServer.sh start /etc/zookeeper/conf/zoo.cfg",
+      "description": "显式传入 zoo.cfg 路径，适用于单机启动多个实例或自定义配置目录。",
+      "categoryId": "cat_zk_hub_server",
+      "tags": [
+        "zkServer",
+        "配置"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_zoo_cfg",
+      "name": "查看核心配置 zoo.cfg",
+      "command": "cat conf/zoo.cfg | grep -v \"^#\"",
+      "description": "查看 tickTime、dataDir、clientPort、initLimit、syncLimit 与 server.x 集群清单（过滤注释行）。",
+      "categoryId": "cat_zk_hub_server",
+      "tags": [
+        "zoo.cfg",
+        "配置",
+        "linux"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_myid",
+      "name": "查看节点 myid",
+      "command": "cat /var/lib/zookeeper/myid",
+      "description": "myid 文件内容必须与 zoo.cfg 中 server.<id> 的编号一致，是集群选举的关键标识。",
+      "categoryId": "cat_zk_hub_server",
+      "tags": [
+        "myid",
+        "集群"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_set_myid",
+      "name": "写入节点 myid",
+      "command": "echo 1 > /var/lib/zookeeper/myid",
+      "description": "为当前节点设置 myid=1；⚠️ 每个节点编号必须唯一，且对应 zoo.cfg 中的 server.1。",
+      "categoryId": "cat_zk_hub_server",
+      "tags": [
+        "myid",
+        "配置",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_log_tail",
+      "name": "查看运行日志",
+      "command": "tail -f logs/zookeeper.out",
+      "description": "实时跟踪 ZooKeeper 启动与运行日志，定位 BINDING TO PORT、选举超时与会话异常。",
+      "categoryId": "cat_zk_hub_server",
+      "tags": [
+        "日志",
+        "linux"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_port_win",
+      "name": "Windows 检查 2181 端口",
+      "command": "netstat -ano | findstr :2181",
+      "description": "确认客户端端口 2181 是否被监听，以及是否被其他进程占用。",
+      "categoryId": "cat_zk_hub_server",
+      "tags": [
+        "端口",
+        "windows"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_port_linux",
+      "name": "Linux 检查 2181 端口",
+      "command": "ss -tlnp | grep 2181",
+      "description": "查看 2181 客户端端口监听情况；集群还需检查 2888（数据同步）与 3888（选举）端口。",
+      "categoryId": "cat_zk_hub_server",
+      "tags": [
+        "端口",
+        "linux"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_cli_local",
+      "name": "连接本地 ZooKeeper",
+      "command": "zkCli.sh -server 127.0.0.1:2181",
+      "description": "启动交互式客户端并连接本机 2181 端口；看到 WATCHER:: / Welcome to ZooKeeper! 表示会话建立成功。",
+      "categoryId": "cat_zk_hub_client",
+      "tags": [
+        "zkCli",
+        "连接"
+      ],
+      "params": [
+        {
+          "name": "-server <host:port>",
+          "desc": "指定服务端地址，可逗号分隔多个地址实现故障切换"
+        },
+        {
+          "name": "-timeout <ms>",
+          "desc": "会话超时毫秒数，默认 10000"
+        },
+        {
+          "name": "-D <property=value>",
+          "desc": "传递 JVM 系统属性，如 -Dzookeeper.sasl.client=false"
+        },
+        {
+          "name": "-cp <path>",
+          "desc": "追加 classpath（加载 JAAS 配置或依赖包）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_cli_remote",
+      "name": "连接远程 ZooKeeper",
+      "command": "zkCli.sh -server 10.0.0.1:2181,10.0.0.2:2181,10.0.0.3:2181",
+      "description": "逗号分隔多个集群地址，客户端会自动尝试下一个可用节点，适合集群环境。",
+      "categoryId": "cat_zk_hub_client",
+      "tags": [
+        "zkCli",
+        "集群",
+        "连接"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_cli_timeout",
+      "name": "自定义会话超时连接",
+      "command": "zkCli.sh -server 127.0.0.1:2181 -timeout 30000",
+      "description": "把会话超时设为 30 秒；网络不稳定或服务端负载高时可避免频繁 SESSIONEXPIRED。",
+      "categoryId": "cat_zk_hub_client",
+      "tags": [
+        "zkCli",
+        "timeout"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_cli_no_sasl",
+      "name": "跳过 SASL 连接（排查认证问题）",
+      "command": "zkCli.sh -server 127.0.0.1:2181 -Dzookeeper.sasl.client=false",
+      "description": "关闭客户端 SASL 认证，用于确认连接失败是否由 Kerberos/JAAS 配置引起。",
+      "categoryId": "cat_zk_hub_client",
+      "tags": [
+        "zkCli",
+        "sasl",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_connect",
+      "name": "会话内切换服务端",
+      "command": "connect 10.0.0.2:2181",
+      "description": "在已打开的 zkCli 会话中切换到另一台服务器，无需退出重进。",
+      "categoryId": "cat_zk_hub_client",
+      "tags": [
+        "connect",
+        "会话"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_close",
+      "name": "关闭当前会话",
+      "command": "close",
+      "description": "关闭与服务端连接但不退出 zkCli 进程，之后可用 connect 重新连接。",
+      "categoryId": "cat_zk_hub_client",
+      "tags": [
+        "close",
+        "会话"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_quit",
+      "name": "退出客户端",
+      "command": "quit",
+      "description": "关闭会话并退出 zkCli。",
+      "categoryId": "cat_zk_hub_client",
+      "tags": [
+        "quit",
+        "退出"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_history",
+      "name": "查看历史命令",
+      "command": "history",
+      "description": "列出本次会话执行过的命令及编号，配合 redo <n> 可快速重放。",
+      "categoryId": "cat_zk_hub_client",
+      "tags": [
+        "history",
+        "会话"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_redo",
+      "name": "重放指定编号命令",
+      "command": "redo 3",
+      "description": "重新执行 history 中编号为 3 的命令，适合反复调试同一条操作。",
+      "categoryId": "cat_zk_hub_client",
+      "tags": [
+        "redo",
+        "历史"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_printwatches",
+      "name": "查看或开关 Watch 输出",
+      "command": "printwatches on",
+      "description": "设置 on/off 控制是否打印 WATCHER 触发事件，默认 on；不带参数时显示当前状态。",
+      "categoryId": "cat_zk_hub_client",
+      "tags": [
+        "printwatches",
+        "watch"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_sync",
+      "name": "强制同步至 Leader",
+      "command": "sync /config",
+      "description": "让所连接 Follower 与 Leader 同步到最新 zxid，读取强一致数据前可先执行（读操作默认可能读到旧副本）。",
+      "categoryId": "cat_zk_hub_client",
+      "tags": [
+        "sync",
+        "一致性"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_ls",
+      "name": "列出子节点",
+      "command": "ls /",
+      "description": "列出指定路径下的直接子节点名称；根节点 / 下常见 zookeeper 与业务节点。",
+      "categoryId": "cat_zk_hub_read",
+      "tags": [
+        "ls",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "-s",
+          "desc": "同时输出每个子节点的 stat 摘要"
+        },
+        {
+          "name": "-R",
+          "desc": "递归列出整棵子树（3.5+）"
+        },
+        {
+          "name": "-w",
+          "desc": "对子节点列表设置一次性 watch"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_ls_recursive",
+      "name": "递归列出整棵子树",
+      "command": "ls -R /",
+      "description": "ZooKeeper 3.5+ 支持 -R 递归列出所有层级节点，快速盘点命名空间。",
+      "categoryId": "cat_zk_hub_read",
+      "tags": [
+        "ls",
+        "递归"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_ls_stat",
+      "name": "列出子节点及状态",
+      "command": "ls -s /service",
+      "description": "同时显示每个子节点的 stat 摘要（含 czxid / mzxid / version / dataLength）。",
+      "categoryId": "cat_zk_hub_read",
+      "tags": [
+        "ls",
+        "stat"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_stat",
+      "name": "查看节点元数据",
+      "command": "stat /service/node1",
+      "description": "显示 czxid / mzxid / version / cversion / aclVersion / ephemeralOwner / dataLength / numChildren 等；节点不存在报 NoNode。",
+      "categoryId": "cat_zk_hub_read",
+      "tags": [
+        "stat",
+        "元数据"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_get",
+      "name": "读取节点数据",
+      "command": "get /config/app",
+      "description": "返回节点存储的字符串数据以及末尾 stat 信息；ZooKeeper 不适合存大对象，单节点数据上限由 jute.maxbuffer 控制（默认 1MB）。",
+      "categoryId": "cat_zk_hub_read",
+      "tags": [
+        "get",
+        "读取"
+      ],
+      "params": [
+        {
+          "name": "-s",
+          "desc": "同时输出节点 stat 元数据（czxid / mzxid / version / ctime / ephemeralOwner 等）"
+        },
+        {
+          "name": "-w",
+          "desc": "对该节点设置一次性数据变更 watch，变更时打印 WATCHER 事件"
+        },
+        {
+          "name": "-e",
+          "desc": "使用编码格式输出（zkCli 3.6+）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_get_watch",
+      "name": "读取数据并设置 Watch",
+      "command": "get -w /config/app",
+      "description": "一次性 watch：当该节点数据被修改或删除时，客户端收到 NodeDataChanged / NodeDeleted 通知，watch 触发后自动失效需重新注册。",
+      "categoryId": "cat_zk_hub_read",
+      "tags": [
+        "get",
+        "watch",
+        "监听"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_ls_watch",
+      "name": "监听子节点变化",
+      "command": "ls -w /service",
+      "description": "一次性监听子节点增删（NodeChildrenChanged），常用于服务发现列表刷新。",
+      "categoryId": "cat_zk_hub_read",
+      "tags": [
+        "ls",
+        "watch",
+        "服务发现"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_find",
+      "name": "按名称查找节点",
+      "command": "find / -name \"*.json\"",
+      "description": "ZooKeeper 3.6+ 的 find 命令，递归搜索匹配名称的节点路径，比手工 ls -R 更方便。",
+      "categoryId": "cat_zk_hub_read",
+      "tags": [
+        "find",
+        "搜索"
+      ],
+      "params": [
+        {
+          "name": "-name <pattern>",
+          "desc": "按节点名 glob 匹配"
+        },
+        {
+          "name": "-type <p|d>",
+          "desc": "按节点类型匹配：persistent / ephemeral"
+        },
+        {
+          "name": "-maxdepth <n>",
+          "desc": "限制递归深度"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_getacl",
+      "name": "查看节点 ACL",
+      "command": "getAcl /config/app",
+      "description": "显示节点的世界权限与 scheme:id:perms 列表，排查无权限写入（NoAuth）问题。",
+      "categoryId": "cat_zk_hub_read",
+      "tags": [
+        "getAcl",
+        "权限"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_create",
+      "name": "创建持久节点",
+      "command": "create /app \"hello\"",
+      "description": "创建持久（persistent）节点并写入初始数据；父节点必须已存在，否则报 NoNode。",
+      "categoryId": "cat_zk_hub_write",
+      "tags": [
+        "create",
+        "znode"
+      ],
+      "params": [
+        {
+          "name": "-e",
+          "desc": "创建临时（ephemeral）节点，会话结束自动删除，不能有子节点"
+        },
+        {
+          "name": "-s",
+          "desc": "创建顺序（sequential）节点，自动在路径后追加 10 位递增序号"
+        },
+        {
+          "name": "-e -s",
+          "desc": "临时顺序节点，分布式锁 / Leader 选举的基础原语"
+        },
+        {
+          "name": "-c",
+          "desc": "容器节点（3.5+），最后一个子节点删除后自动清理"
+        },
+        {
+          "name": "-t <ttlMs>",
+          "desc": "TTL 节点（3.6+，需开启 extendedTypesEnabled），到期且无子节点时自动删除"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_create_ephemeral",
+      "name": "创建临时节点",
+      "command": "create -e /service/node1 \"10.0.0.1:8080\"",
+      "description": "临时节点绑定客户端会话，会话断开或过期后自动删除；常用于服务注册与存活探测，且不能创建子节点。",
+      "categoryId": "cat_zk_hub_write",
+      "tags": [
+        "create",
+        "临时节点",
+        "服务发现"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_create_seq",
+      "name": "创建顺序节点",
+      "command": "create -s /queue/job- \"task1\"",
+      "description": "自动追加 10 位单调递增序号，如 /queue/job-0000000000，适合有序任务队列。",
+      "categoryId": "cat_zk_hub_write",
+      "tags": [
+        "create",
+        "顺序节点"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_create_lock",
+      "name": "创建临时顺序节点（分布式锁）",
+      "command": "create -e -s /locks/order-1001/lock- \"\"",
+      "description": "临时 + 顺序的组合是公平分布式锁的基础：会话崩溃自动释放锁，序号最小者获得锁。",
+      "categoryId": "cat_zk_hub_write",
+      "tags": [
+        "create",
+        "分布式锁",
+        "临时顺序节点"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_create_container",
+      "name": "创建容器节点",
+      "command": "create -c /containers/job1 \"\"",
+      "description": "3.5+ 容器节点，当最后一个子节点被删除后服务端会自动清理该容器，适合动态目录。",
+      "categoryId": "cat_zk_hub_write",
+      "tags": [
+        "create",
+        "容器节点"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_create_ttl",
+      "name": "创建 TTL 节点",
+      "command": "create -t 60000 /ttl/temp \"auto-expire\"",
+      "description": "3.6+ TTL 节点（需在 zoo.cfg 开启 extendedTypesEnabled=true），60 秒且无子节点时自动删除。",
+      "categoryId": "cat_zk_hub_write",
+      "tags": [
+        "create",
+        "ttl"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_set",
+      "name": "修改节点数据",
+      "command": "set /config/app \"new-value\"",
+      "description": "覆盖写入节点数据，返回更新后的 stat；写入是无条件覆盖，并发场景建议用 -v 做 CAS。",
+      "categoryId": "cat_zk_hub_write",
+      "tags": [
+        "set",
+        "修改"
+      ],
+      "params": [
+        {
+          "name": "-s",
+          "desc": "输出更新后节点的 stat 信息（含新 version / czxid / mzxid）"
+        },
+        {
+          "name": "-v <version>",
+          "desc": "按版本号做 CAS 更新，版本不匹配报 BadVersion，防止并发覆盖"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_set_cas",
+      "name": "按版本号 CAS 更新",
+      "command": "set -v 3 /config/app \"new-value\"",
+      "description": "仅当当前 dataVersion 等于 3 时才写入，否则报 BadVersion；可避免多客户端并发覆盖。",
+      "categoryId": "cat_zk_hub_write",
+      "tags": [
+        "set",
+        "cas",
+        "乐观锁"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_delete",
+      "name": "删除叶子节点",
+      "command": "delete /app/node1",
+      "description": "删除指定节点；若该节点还有子节点会报 NotEmpty，需先删子节点或用 deleteall。",
+      "categoryId": "cat_zk_hub_write",
+      "tags": [
+        "delete",
+        "删除"
+      ],
+      "params": [
+        {
+          "name": "-v <version>",
+          "desc": "按版本号 CAS 删除，版本不匹配报 BadVersion"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_deleteall",
+      "name": "递归删除整棵子树（危险）",
+      "command": "deleteall /app",
+      "description": "⚠️ 递归删除节点及其所有子节点且不可恢复；老版本命令为 rmr /app，执行前务必确认路径。",
+      "categoryId": "cat_zk_hub_write",
+      "tags": [
+        "deleteall",
+        "递归删除",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_removewatches",
+      "name": "移除节点 Watch",
+      "command": "removewatches /config/app -c",
+      "description": "3.5+ 按类型移除 watch：-c 子节点监听、-d 数据监听、-a 全部；不加路径则移除当前连接所有 watch。",
+      "categoryId": "cat_zk_hub_write",
+      "tags": [
+        "removewatches",
+        "watch"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_addauth_digest",
+      "name": "添加 digest 认证",
+      "command": "addauth digest admin:secret123",
+      "description": "在客户端会话中登记用户名密码，后续 setAcl auth::cdrwa 会为该用户生成摘要授权；⚠️ 注意命令会留在 history 中。",
+      "categoryId": "cat_zk_hub_acl",
+      "tags": [
+        "addauth",
+        "digest",
+        "认证"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_addauth_ip",
+      "name": "按 IP 授权示例",
+      "command": "setAcl /service ip:10.0.0.0/8:cdrwa",
+      "description": "只允许指定网段访问 /service 节点；常与 world:anyone:r（所有人只读）配合实现读写分离。",
+      "categoryId": "cat_zk_hub_acl",
+      "tags": [
+        "setAcl",
+        "ip",
+        "安全"
+      ],
+      "params": [
+        {
+          "name": "scheme:id:perm",
+          "desc": "ACL 三元组格式：scheme（world/ip/auth/digest/x509）、id、权限 cd rwa"
+        },
+        {
+          "name": "c / d / r / w / a",
+          "desc": "CREATE / DELETE / READ / WRITE / ADMIN 权限位"
+        },
+        {
+          "name": "world:anyone:cdrwa",
+          "desc": "所有人可读写（默认，生产环境不推荐）"
+        },
+        {
+          "name": "auth::cdrwa",
+          "desc": "授予已通过 addauth 认证的所有用户（需先 addauth）"
+        },
+        {
+          "name": "digest:<user>:<base64sha1>:cdrwa",
+          "desc": "按用户摘要精确授权"
+        },
+        {
+          "name": "ip:<ip或网段>:cdrwa",
+          "desc": "按来源 IP 授权，如 ip:10.0.0.0/8:cdrwa"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_setacl_readonly",
+      "name": "设置所有人只读",
+      "command": "setAcl /config world:anyone:r",
+      "description": "把配置节点改为全局只读，防止误写；管理员仍可通过 auth 或 digest 单独授权写权限。",
+      "categoryId": "cat_zk_hub_acl",
+      "tags": [
+        "setAcl",
+        "只读",
+        "安全"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_setacl_auth",
+      "name": "授权给已认证用户",
+      "command": "setAcl /config auth::cdrwa",
+      "description": "⚠️ 需先执行 addauth；把读写管理权限授予当前会话已认证的用户身份。",
+      "categoryId": "cat_zk_hub_acl",
+      "tags": [
+        "setAcl",
+        "auth",
+        "权限"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_setacl_digest",
+      "name": "按 digest 精确授权",
+      "command": "setAcl /config digest:admin:<base64sha1>:cdrwa",
+      "description": "摘要算法为 Base64(SHA1(user:password))，可用 zkCli 的 digest 认证后 getAcl 查看生成的摘要字符串。",
+      "categoryId": "cat_zk_hub_acl",
+      "tags": [
+        "setAcl",
+        "digest"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_setacl_open",
+      "name": "恢复所有人可读写（危险）",
+      "command": "setAcl /config world:anyone:cdrwa",
+      "description": "⚠️ 恢复默认开放权限，生产环境慎用，会取消所有访问限制。",
+      "categoryId": "cat_zk_hub_acl",
+      "tags": [
+        "setAcl",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_super_digest",
+      "name": "配置超级管理员绕过 ACL",
+      "command": "-Dzookeeper.DigestAuthenticationProvider.superDigest=admin:<base64sha1>",
+      "description": "在 zkServer.sh 的 JVM 参数中配置 superDigest，拥有该身份的客户端可绕过所有 ACL（用于紧急恢复丢失权限的节点）。",
+      "categoryId": "cat_zk_hub_acl",
+      "tags": [
+        "superDigest",
+        "应急"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_setquota_nodes",
+      "name": "设置子节点数软配额",
+      "command": "setquota -n 100 /app",
+      "description": "限制 /app 的子节点数量软上限为 100，超出仅记录 WARN 日志不会拒绝写入。",
+      "categoryId": "cat_zk_hub_quota",
+      "tags": [
+        "setquota",
+        "配额"
+      ],
+      "params": [
+        {
+          "name": "-n <n>",
+          "desc": "设置子节点数量软限制（超限仅记日志不阻止写入）"
+        },
+        {
+          "name": "-b <bytes>",
+          "desc": "设置节点数据总字节软限制"
+        },
+        {
+          "name": "-N <n>",
+          "desc": "子节点数量硬限制（3.5+，超限抛 QuotaExceededException）"
+        },
+        {
+          "name": "-B <bytes>",
+          "desc": "数据字节硬限制（3.5+）"
+        },
+        {
+          "name": "listquota <path>",
+          "desc": "查看指定路径配额"
+        },
+        {
+          "name": "delquota [-n|-b|-N|-B] <path>",
+          "desc": "删除全部或指定类型配额"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_setquota_bytes",
+      "name": "设置数据量软配额",
+      "command": "setquota -b 1048576 /config",
+      "description": "限制 /config 子树数据总量软上限 1MB，超出时服务端打印警告。",
+      "categoryId": "cat_zk_hub_quota",
+      "tags": [
+        "setquota",
+        "字节"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_setquota_hard",
+      "name": "设置硬配额（3.5+）",
+      "command": "setquota -N 50 -B 1048576 /app",
+      "description": "⚠️ 硬配额会直接拒绝超限写入并抛 QuotaExceededException，-N 子节点数、-B 数据字节数。",
+      "categoryId": "cat_zk_hub_quota",
+      "tags": [
+        "setquota",
+        "硬限制",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_listquota",
+      "name": "查看节点配额",
+      "command": "listquota /app",
+      "description": "显示 absolute path、counter（当前子节点数 / 数据字节数）与 limit（设置的配额上限）。",
+      "categoryId": "cat_zk_hub_quota",
+      "tags": [
+        "listquota",
+        "配额"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_delquota",
+      "name": "删除节点配额",
+      "command": "delquota /app",
+      "description": "删除 /app 上所有配额；可加 -n / -b / -N / -B 只删除指定类型。",
+      "categoryId": "cat_zk_hub_quota",
+      "tags": [
+        "delquota",
+        "配额"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_4lw_ruok",
+      "name": "存活探测 ruok",
+      "command": "echo ruok | nc 127.0.0.1 2181",
+      "description": "返回 imok 表示进程存活；无响应可能是端口不通、防火墙拦截或 4lw 白名单未开启。",
+      "categoryId": "cat_zk_hub_fourlw",
+      "tags": [
+        "四字命令",
+        "ruok",
+        "探活"
+      ],
+      "params": [
+        {
+          "name": "ruok",
+          "desc": "返回 imok 表示进程存活（不代表可正常选举）"
+        },
+        {
+          "name": "stat",
+          "desc": "输出版本、延迟、连接数、收发包与大致 Leader/Follower 角色"
+        },
+        {
+          "name": "mntr",
+          "desc": "Prometheus 友好的监控指标：zk_avg_latency、zk_outstanding_requests、zk_znode_count 等"
+        },
+        {
+          "name": "srvr",
+          "desc": "输出服务端详细状态且不带客户端连接明细"
+        },
+        {
+          "name": "conf",
+          "desc": "输出生效的 zoo.cfg 配置"
+        },
+        {
+          "name": "cons",
+          "desc": "列出所有客户端连接的 IP、会话 ID 与待处理请求数"
+        },
+        {
+          "name": "crst",
+          "desc": "重置所有连接的统计信息"
+        },
+        {
+          "name": "dump",
+          "desc": "输出 Leader 的未提交提案与会话信息（仅 Leader 可用，量大慎用）"
+        },
+        {
+          "name": "envi",
+          "desc": "输出服务端进程环境变量"
+        },
+        {
+          "name": "wchs / wchc / wchp",
+          "desc": "分别输出 watch 汇总 / 按会话分组 / 按路径分组"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_4lw_stat",
+      "name": "查看服务端概况 stat",
+      "command": "echo stat | nc 127.0.0.1 2181",
+      "description": "输出版本、延迟、收发包、连接数、znode 数与大致角色；注意不区分 Leader/Follower 时以 Mode 字段为准。",
+      "categoryId": "cat_zk_hub_fourlw",
+      "tags": [
+        "四字命令",
+        "stat",
+        "监控"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_4lw_mntr",
+      "name": "监控指标 mntr",
+      "command": "echo mntr | nc 127.0.0.1 2181",
+      "description": "返回适合采集的键值指标：zk_avg_latency、zk_max_latency、zk_packets_received、zk_outstanding_requests、zk_znode_count、zk_server_state 等。",
+      "categoryId": "cat_zk_hub_fourlw",
+      "tags": [
+        "四字命令",
+        "mntr",
+        "prometheus"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_4lw_srvr",
+      "name": "服务端详细状态 srvr",
+      "command": "echo srvr | nc 127.0.0.1 2181",
+      "description": "输出版本、延迟、收发包、连接数、znode 数、Mode（leader/follower/standalone）与节点数，不含客户端明细。",
+      "categoryId": "cat_zk_hub_fourlw",
+      "tags": [
+        "四字命令",
+        "srvr"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_4lw_conf",
+      "name": "查看生效配置 conf",
+      "command": "echo conf | nc 127.0.0.1 2181",
+      "description": "输出服务端当前生效的 clientPort、dataDir、tickTime、initLimit、syncLimit 与集群配置。",
+      "categoryId": "cat_zk_hub_fourlw",
+      "tags": [
+        "四字命令",
+        "conf"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_4lw_cons",
+      "name": "查看客户端连接 cons",
+      "command": "echo cons | nc 127.0.0.1 2181",
+      "description": "列出每个客户端的 IP、端口、会话 ID、queued、outstanding 与 last_op，定位连接泄漏或慢客户端。",
+      "categoryId": "cat_zk_hub_fourlw",
+      "tags": [
+        "四字命令",
+        "cons",
+        "连接"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_4lw_crst",
+      "name": "重置连接统计 crst",
+      "command": "echo crst | nc 127.0.0.1 2181",
+      "description": "重置 cons 中每个客户端的收发包统计，便于观察某段时间窗口内的增量流量。",
+      "categoryId": "cat_zk_hub_fourlw",
+      "tags": [
+        "四字命令",
+        "crst"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_4lw_dump",
+      "name": "查看未提交提案 dump",
+      "command": "echo dump | nc 127.0.0.1 2181",
+      "description": "⚠️ 仅 Leader 可用，输出会话与未提交提案，大型集群输出可能非常大，生产慎用。",
+      "categoryId": "cat_zk_hub_fourlw",
+      "tags": [
+        "四字命令",
+        "dump",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_4lw_envi",
+      "name": "查看环境变量 envi",
+      "command": "echo envi | nc 127.0.0.1 2181",
+      "description": "输出服务端进程环境变量（含 java.version、os.name、HOSTNAME 等），均分集群排查环境差异。",
+      "categoryId": "cat_zk_hub_fourlw",
+      "tags": [
+        "四字命令",
+        "envi"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_4lw_wchs",
+      "name": "Watch 数量汇总 wchs",
+      "command": "echo wchs | nc 127.0.0.1 2181",
+      "description": "输出 connections、watches 与 path-based watches 数量，排查 Watch 泄漏。",
+      "categoryId": "cat_zk_hub_fourlw",
+      "tags": [
+        "四字命令",
+        "wchs",
+        "watch"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_4lw_wchc",
+      "name": "按会话列出 Watch wchc",
+      "command": "echo wchc | nc 127.0.0.1 2181",
+      "description": "按会话 ID 分组列出监听的路径，定位哪个客户端注册了过多 watch。",
+      "categoryId": "cat_zk_hub_fourlw",
+      "tags": [
+        "四字命令",
+        "wchc"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_4lw_wchp",
+      "name": "按路径列出 Watch wchp",
+      "command": "echo wchp | nc 127.0.0.1 2181",
+      "description": "按节点路径分组列出监听的会话 ID，定位热点路径。",
+      "categoryId": "cat_zk_hub_fourlw",
+      "tags": [
+        "四字命令",
+        "wchp"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_4lw_isro",
+      "name": "是否只读模式 isro",
+      "command": "echo isro | nc 127.0.0.1 2181",
+      "description": "返回 ro 表示只读模式（与 Leader 失联且开启 readOnlyMode），rw 表示可读写。",
+      "categoryId": "cat_zk_hub_fourlw",
+      "tags": [
+        "四字命令",
+        "isro"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_4lw_dirs",
+      "name": "查看数据目录大小 dirs",
+      "command": "echo dirs | nc 127.0.0.1 2181",
+      "description": "输出 dataDir 与 dataLogDir 的字节大小，排查磁盘写满风险。",
+      "categoryId": "cat_zk_hub_fourlw",
+      "tags": [
+        "四字命令",
+        "dirs",
+        "磁盘"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_admin_http",
+      "name": "AdminServer HTTP 查询四字命令",
+      "command": "curl http://127.0.0.1:8080/commands/stat",
+      "description": "3.5+ 内置 AdminServer（默认 8080）支持通过 HTTP 执行四字命令，返回 JSON；/commands 列出全部可用命令。",
+      "categoryId": "cat_zk_hub_fourlw",
+      "tags": [
+        "adminserver",
+        "http",
+        "监控"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_whitelist",
+      "name": "开启四字命令白名单",
+      "command": "echo \"4lw.commands.whitelist=*\" >> conf/zoo.cfg",
+      "description": "3.5+ 默认只开放少数安全四字命令；需监控采集 mntr/stat 等时须显式配置白名单后重启。",
+      "categoryId": "cat_zk_hub_fourlw",
+      "tags": [
+        "4lw",
+        "白名单",
+        "配置"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_cluster_cfg",
+      "name": "查看集群 server 配置",
+      "command": "grep \"^server\\.\" conf/zoo.cfg",
+      "description": "列出 server.1=host:2888:3888;2181 形式的集群成员；2888 为 Leader 同步端口，3888 为选举端口。",
+      "categoryId": "cat_zk_hub_cluster",
+      "tags": [
+        "集群",
+        "zoo.cfg"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_quorum_check",
+      "name": "检查集群多数派是否健康",
+      "command": "for h in zk1 zk2 zk3; do echo \"== $h ==\"; echo srvr | nc $h 2181 | grep Mode; done",
+      "description": "逐台查看 Mode，确认存在 Leader 且 Follower 数量满足多数派（N/2+1）；这是服务不可用时最先做的检查。",
+      "categoryId": "cat_zk_hub_cluster",
+      "tags": [
+        "集群",
+        "多数派",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_leader_check",
+      "name": "找出当前 Leader",
+      "command": "for h in zk1 zk2 zk3; do echo ruok | nc $h 2181 | grep -q imok && echo srvr | nc $h 2181 | grep -q leader && echo \"LEADER: $h\"; done",
+      "description": "遍历集群节点，输出当前承担 Leader 角色的主机，便于定向连接 Leader 做 dump 或故障处理。",
+      "categoryId": "cat_zk_hub_cluster",
+      "tags": [
+        "leader",
+        "集群"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_reconfig_add",
+      "name": "动态添加集群节点（3.5+）",
+      "command": "reconfig -add server.4=10.0.0.4:2888:3888:participant;2181",
+      "description": "需在 zkCli 连接 Leader 且开启 reconfigEnabled=true 时执行；新节点先启动并配置 myid=4 后再加入。",
+      "categoryId": "cat_zk_hub_cluster",
+      "tags": [
+        "reconfig",
+        "扩容"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_reconfig_remove",
+      "name": "动态移除集群节点（3.5+）",
+      "command": "reconfig -remove 4",
+      "description": "⚠️ 移除编号为 4 的节点，执行前需确保剩余节点仍满足多数派，避免破坏集群可用性。",
+      "categoryId": "cat_zk_hub_cluster",
+      "tags": [
+        "reconfig",
+        "缩容",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_reconfig_members",
+      "name": "查看动态集群成员",
+      "command": "reconfig -members",
+      "description": "输出当前动态配置中的服务器列表与版本，确认扩容/缩容已生效。",
+      "categoryId": "cat_zk_hub_cluster",
+      "tags": [
+        "reconfig",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_leader_election_log",
+      "name": "查看选举日志",
+      "command": "grep -i \"LOOKING\\|LEADING\\|FOLLOWING\\|election\" logs/zookeeper.log | tail -50",
+      "description": "筛选最近 50 条选举状态切换日志，排查频繁选主、无法选出 Leader 的问题。",
+      "categoryId": "cat_zk_hub_cluster",
+      "tags": [
+        "选举",
+        "日志"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_data_dirs",
+      "name": "查看数据与事务日志目录",
+      "command": "ls -lh /var/lib/zookeeper/version-2/",
+      "description": "version-2 下包含 snapshot.<zxid> 快照与 log.<zxid> 事务日志；检查文件增长与磁盘剩余空间。",
+      "categoryId": "cat_zk_hub_log",
+      "tags": [
+        "version-2",
+        "快照",
+        "日志"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_cleanup",
+      "name": "清理旧快照与日志",
+      "command": "zkCleanup.sh -n 10",
+      "description": "⚠️ 只保留最近 10 个快照及对应事务日志，删除更早文件；务必确认备份完整后再执行，通常也可由 zoo.cfg 的 autopurge 自动完成。",
+      "categoryId": "cat_zk_hub_log",
+      "tags": [
+        "zkCleanup",
+        "清理",
+        "危险"
+      ],
+      "params": [
+        {
+          "name": "-n <count>",
+          "desc": "保留最近 N 个快照文件"
+        },
+        {
+          "name": "-dataDir <dir>",
+          "desc": "指定快照目录"
+        },
+        {
+          "name": "-dataLogDir <dir>",
+          "desc": "指定事务日志目录"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_autopurge",
+      "name": "配置自动清理",
+      "command": "echo -e \"autopurge.snapRetainCount=10\\nautopurge.purgeInterval=24\" >> conf/zoo.cfg",
+      "description": "每 24 小时自动清理，保留最近 10 个快照；推荐代替手工 zkCleanup，避免磁盘被事务日志打满。",
+      "categoryId": "cat_zk_hub_log",
+      "tags": [
+        "autopurge",
+        "配置"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_txn_tool",
+      "name": "查看事务日志内容",
+      "command": "zkTxnLogToolkit.sh -d /var/lib/zookeeper/version-2/log.<zxid>",
+      "description": "解码并打印事务日志中的每条操作（create / setData / createSession），用于审计与丢失数据回溯。",
+      "categoryId": "cat_zk_hub_log",
+      "tags": [
+        "zkTxnLogToolkit",
+        "事务日志"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_snap_tool",
+      "name": "查看快照内容",
+      "command": "zkSnapShotToolkit.sh -d /var/lib/zookeeper/version-2/snapshot.<zxid>",
+      "description": "解码快照中的 znode 树与会话信息，确认备份快照包含目标数据。",
+      "categoryId": "cat_zk_hub_log",
+      "tags": [
+        "zkSnapShotToolkit",
+        "快照"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_backup",
+      "name": "备份快照与事务日志",
+      "command": "tar -czf zk-backup-$(date +%F).tar.gz /var/lib/zookeeper/version-2/ /etc/zookeeper/conf/zoo.cfg",
+      "description": "同时打包数据目录与配置文件；建议在从节点执行以减少对 Leader 的影响，恢复时需保证 myid 与快照归属节点一致。",
+      "categoryId": "cat_zk_hub_log",
+      "tags": [
+        "备份",
+        "tar"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_disk_usage",
+      "name": "查看数据目录磁盘占用",
+      "command": "du -sh /var/lib/zookeeper/version-2/ && df -h /var/lib/zookeeper",
+      "description": "核对事务日志增长与磁盘剩余空间；dataLogDir 建议单独挂在 SSD 且与快照盘分离以降低写放大。",
+      "categoryId": "cat_zk_hub_log",
+      "tags": [
+        "磁盘",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_err_noconn",
+      "name": "排查 CONNECTIONLOSS / SESSIONEXPIRED",
+      "command": "echo mntr | nc 127.0.0.1 2181 | grep -E \"zk_avg_latency|zk_outstanding_requests|zk_server_state\"",
+      "description": "连接丢失多由网络抖动、Full GC 或磁盘 IO 慢导致会话超时；先看平均延迟、堆积请求与节点角色。",
+      "categoryId": "cat_zk_hub_trouble",
+      "tags": [
+        "排查",
+        "会话过期"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_err_noauth",
+      "name": "排查 NoAuth / NoNode",
+      "command": "getAcl /",
+      "description": "NoAuth 先查看节点 ACL 并确认已 addauth；NoNode 先用 ls -R 确认路径拼写与父节点是否存在。",
+      "categoryId": "cat_zk_hub_trouble",
+      "tags": [
+        "排查",
+        "acl"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_err_badversion",
+      "name": "排查 BadVersion",
+      "command": "stat /config/app | grep version",
+      "description": "BadVersion 表示并发写入导致 dataVersion 变化；重新 get -s 获取最新 version 后重试，或改用无需版本的 set。",
+      "categoryId": "cat_zk_hub_trouble",
+      "tags": [
+        "排查",
+        "cas"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_batch_delete",
+      "name": "批量删除指定前缀节点（危险）",
+      "command": "find / -name \"tmp-*\" | xargs -I{} zkCli.sh -server 127.0.0.1:2181 deleteall \"{}\"",
+      "description": "⚠️ 逐条启动客户端删除匹配节点，效率较低且不可恢复；大量节点建议用 Curator / kazoo 单会话批量处理。",
+      "categoryId": "cat_zk_hub_trouble",
+      "tags": [
+        "批量",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_python_kazoo",
+      "name": "Python 读取节点（kazoo）",
+      "command": "python -c \"from kazoo.client import KazooClient; z=KazooClient(hosts='127.0.0.1:2181'); z.start(); print(z.get('/config/app')[0]); z.stop()\"",
+      "description": "命令行一次性读取节点数据，适合脚本巡检；需先 pip install kazoo。",
+      "categoryId": "cat_zk_hub_trouble",
+      "tags": [
+        "python",
+        "kazoo",
+        "脚本"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_python_watch",
+      "name": "Python 监听节点变更（kazoo）",
+      "command": "python -c \"from kazoo.client import KazooClient; z=KazooClient('127.0.0.1:2181'); z.start(); z.DataWatch('/config/app')(lambda d,s: print(d)); import time; time.sleep(60)\"",
+      "description": "使用 DataWatch 持续监听配置节点，变更时即时打印新值，60 秒后退出。",
+      "categoryId": "cat_zk_hub_trouble",
+      "tags": [
+        "python",
+        "watch",
+        "脚本"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_jstack",
+      "name": "查看服务端 JVM 线程栈",
+      "command": "jstack -l $(pgrep -f ZooKeeperServerMain) | grep -A20 \"main\\|NIOServerCnxnFactory\"",
+      "description": "怀疑 Full GC、IO 线程卡死或连接线程堆积时，抓取线程栈定位阻塞点。",
+      "categoryId": "cat_zk_hub_trouble",
+      "tags": [
+        "jstack",
+        "jvm",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_zk_hub_jstat",
+      "name": "查看服务端 GC 情况",
+      "command": "jstat -gcutil $(pgrep -f ZooKeeperServerMain) 1000 5",
+      "description": "每秒采样一次 GC 统计共 5 次；如果 Full GC 频繁会导致心跳超时、会话大面积过期与 Leader 切换。",
+      "categoryId": "cat_zk_hub_trouble",
+      "tags": [
+        "jstat",
+        "gc",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    }
+  ]
+}

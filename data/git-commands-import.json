@@ -1,0 +1,2103 @@
+{
+  "version": 1,
+  "settings": {
+    "theme": "light",
+    "bg": "forest"
+  },
+  "categories": [
+    {
+      "id": "cat_git_hub",
+      "name": "Git 常用命令",
+      "parentId": null,
+      "order": 10,
+      "color": "#f05032"
+    },
+    {
+      "id": "cat_git_hub_init",
+      "name": "初始化与状态",
+      "parentId": "cat_git_hub",
+      "order": 0,
+      "color": "#f05032"
+    },
+    {
+      "id": "cat_git_hub_daily",
+      "name": "暂存与提交",
+      "parentId": "cat_git_hub",
+      "order": 1,
+      "color": "#fb923c"
+    },
+    {
+      "id": "cat_git_hub_log",
+      "name": "日志与差异对比",
+      "parentId": "cat_git_hub",
+      "order": 2,
+      "color": "#60a5fa"
+    },
+    {
+      "id": "cat_git_hub_branch",
+      "name": "分支与合并",
+      "parentId": "cat_git_hub",
+      "order": 3,
+      "color": "#c084fc"
+    },
+    {
+      "id": "cat_git_hub_remote",
+      "name": "远程与同步",
+      "parentId": "cat_git_hub",
+      "order": 4,
+      "color": "#34d399"
+    },
+    {
+      "id": "cat_git_hub_undo",
+      "name": "撤销与回退",
+      "parentId": "cat_git_hub",
+      "order": 5,
+      "color": "#fb7185"
+    },
+    {
+      "id": "cat_git_hub_stash",
+      "name": "储藏与补丁",
+      "parentId": "cat_git_hub",
+      "order": 6,
+      "color": "#fbbf24"
+    },
+    {
+      "id": "cat_git_hub_tag",
+      "name": "标签与版本",
+      "parentId": "cat_git_hub",
+      "order": 7,
+      "color": "#38bdf8"
+    },
+    {
+      "id": "cat_git_hub_config",
+      "name": "配置与凭证",
+      "parentId": "cat_git_hub",
+      "order": 8,
+      "color": "#a3e635"
+    },
+    {
+      "id": "cat_git_hub_diag",
+      "name": "排查与高级",
+      "parentId": "cat_git_hub",
+      "order": 9,
+      "color": "#94a3b8"
+    }
+  ],
+  "commands": [
+    {
+      "id": "cmd_git_hub_init",
+      "name": "初始化仓库",
+      "command": "git init",
+      "description": "在当前目录创建新的 Git 仓库（生成 .git 目录）。",
+      "categoryId": "cat_git_hub_init",
+      "tags": [
+        "git",
+        "初始化"
+      ],
+      "params": [
+        {
+          "name": "-b, --initial-branch=<name>",
+          "desc": "指定初始分支名，如 main"
+        },
+        {
+          "name": "--bare",
+          "desc": "创建裸仓库（用于服务端）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_clone",
+      "name": "克隆远程仓库",
+      "command": "git clone <url>",
+      "description": "把远程仓库完整克隆到本地，自动创建 origin 远程。\n示例：git clone https://github.com/user/repo.git",
+      "categoryId": "cat_git_hub_init",
+      "tags": [
+        "git",
+        "克隆"
+      ],
+      "params": [
+        {
+          "name": "-b, --branch=<name>",
+          "desc": "只检出指定分支"
+        },
+        {
+          "name": "--depth=<n>",
+          "desc": "浅克隆最近 n 次提交，适合大仓库"
+        },
+        {
+          "name": "--recurse-submodules",
+          "desc": "同时初始化并克隆子模块"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_clone_depth",
+      "name": "浅克隆（仅最新提交）",
+      "command": "git clone --depth=1 <url>",
+      "description": "只拉取最近一次提交，大幅减少大仓库下载量。\n注意：浅克隆的历史不完整，需要完整历史时可执行 git fetch --unshallow。",
+      "categoryId": "cat_git_hub_init",
+      "tags": [
+        "git",
+        "克隆"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_status",
+      "name": "查看工作区状态",
+      "command": "git status",
+      "description": "显示未暂存 / 已暂存改动、未跟踪文件与当前分支信息。",
+      "categoryId": "cat_git_hub_init",
+      "tags": [
+        "git",
+        "状态"
+      ],
+      "params": [
+        {
+          "name": "-s, --short",
+          "desc": "以精简格式输出状态"
+        },
+        {
+          "name": "-b, --branch",
+          "desc": "显示当前分支及上游跟踪信息"
+        },
+        {
+          "name": "--ignored",
+          "desc": "同时显示被忽略的文件"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_status_short",
+      "name": "精简状态",
+      "command": "git status -sb",
+      "description": "一行显示当前分支与上游差异，下面按两列列出变更文件。",
+      "categoryId": "cat_git_hub_init",
+      "tags": [
+        "git",
+        "状态"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_ignore_check",
+      "name": "查看忽略规则来源",
+      "command": "git check-ignore -v <file>",
+      "description": "显示某个文件被哪一行 .gitignore 规则匹配，排查文件为何未纳入版本控制。",
+      "categoryId": "cat_git_hub_init",
+      "tags": [
+        "git",
+        "忽略",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_add",
+      "name": "暂存指定文件",
+      "command": "git add <file>",
+      "description": "把指定文件的改动加入暂存区。\n示例：git add src/app.js",
+      "categoryId": "cat_git_hub_daily",
+      "tags": [
+        "git",
+        "暂存"
+      ],
+      "params": [
+        {
+          "name": "-A, --all",
+          "desc": "暂存整个工作区的全部增删改"
+        },
+        {
+          "name": "-u, --update",
+          "desc": "只暂存已跟踪文件的修改与删除"
+        },
+        {
+          "name": "-p, --patch",
+          "desc": "交互式逐块选择要暂存的改动"
+        },
+        {
+          "name": "-- <file>",
+          "desc": "用 -- 分隔路径，避免文件名被当作选项"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_add_all",
+      "name": "暂存全部改动",
+      "command": "git add -A",
+      "description": "暂存当前目录下所有新增、修改与删除，提交前最常用。",
+      "categoryId": "cat_git_hub_daily",
+      "tags": [
+        "git",
+        "暂存"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_add_patch",
+      "name": "交互式逐块暂存",
+      "command": "git add -p",
+      "description": "逐块询问是否暂存，适合把一次改动拆成多个语义清晰的提交。",
+      "categoryId": "cat_git_hub_daily",
+      "tags": [
+        "git",
+        "暂存"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_commit",
+      "name": "提交暂存区",
+      "command": "git commit -m \"<message>\"",
+      "description": "将暂存区内容创建为一个新提交。\n建议提交说明写清「做了什么、为什么」。",
+      "categoryId": "cat_git_hub_daily",
+      "tags": [
+        "git",
+        "提交"
+      ],
+      "params": [
+        {
+          "name": "-m, --message=<msg>",
+          "desc": "指定提交说明"
+        },
+        {
+          "name": "-a, --all",
+          "desc": "自动暂存所有已跟踪文件的修改再提交"
+        },
+        {
+          "name": "--amend",
+          "desc": "修订最近一次提交（已推送的提交慎用）"
+        },
+        {
+          "name": "--no-verify",
+          "desc": "跳过 pre-commit / commit-msg 钩子"
+        },
+        {
+          "name": "-S, --gpg-sign",
+          "desc": "对提交进行 GPG 签名"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_commit_am",
+      "name": "修订最近一次提交",
+      "command": "git commit --amend -m \"<message>\"",
+      "description": "修改最近一次提交的说明或补入暂存区改动，提交哈希会变化。\n已经推送到远程的提交慎用，必要时需配合 --force-with-lease。",
+      "categoryId": "cat_git_hub_daily",
+      "tags": [
+        "git",
+        "提交"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_commit_a",
+      "name": "暂存并提交已跟踪文件",
+      "command": "git commit -am \"<message>\"",
+      "description": "一次性暂存所有已跟踪文件的修改并提交；不含新创建的未跟踪文件。",
+      "categoryId": "cat_git_hub_daily",
+      "tags": [
+        "git",
+        "提交"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_restore",
+      "name": "丢弃工作区修改",
+      "command": "git restore <file>",
+      "description": "把指定文件恢复到暂存区（或 HEAD）的内容，Git 2.23+ 推荐用法。\n示例：git restore src/app.js",
+      "categoryId": "cat_git_hub_daily",
+      "tags": [
+        "git",
+        "恢复"
+      ],
+      "params": [
+        {
+          "name": "--staged, -S",
+          "desc": "仅从暂存区恢复，不动工作区"
+        },
+        {
+          "name": "--source=<commit>",
+          "desc": "从指定提交恢复文件内容"
+        },
+        {
+          "name": "--worktree",
+          "desc": "仅恢复工作区（默认）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_restore_staged",
+      "name": "取消暂存",
+      "command": "git restore --staged <file>",
+      "description": "把文件从暂存区移出，保留工作区中的修改。",
+      "categoryId": "cat_git_hub_daily",
+      "tags": [
+        "git",
+        "暂存"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_mv",
+      "name": "重命名或移动文件",
+      "command": "git mv <old> <new>",
+      "description": "移动/重命名文件并自动暂存删除与新增，等价于 mv + git add -A。",
+      "categoryId": "cat_git_hub_daily",
+      "tags": [
+        "git",
+        "文件"
+      ],
+      "params": [
+        {
+          "name": "-f, --force",
+          "desc": "目标已存在时强制覆盖"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_rm",
+      "name": "删除文件并暂存",
+      "command": "git rm <file>",
+      "description": "从工作区与索引同时移除文件，提交后生效。",
+      "categoryId": "cat_git_hub_daily",
+      "tags": [
+        "git",
+        "文件"
+      ],
+      "params": [
+        {
+          "name": "--cached",
+          "desc": "仅从索引移除，保留本地文件（改为不跟踪）"
+        },
+        {
+          "name": "-r",
+          "desc": "递归删除目录"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_rm_cached",
+      "name": "停止跟踪但保留文件",
+      "command": "git rm --cached <file>",
+      "description": "常用于把误提交的 .env / 配置文件移出版本控制，配合 .gitignore 使用。",
+      "categoryId": "cat_git_hub_daily",
+      "tags": [
+        "git",
+        "文件"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_log_oneline",
+      "name": "精简提交历史",
+      "command": "git log --oneline --decorate -n 20",
+      "description": "一行一条展示最近 20 次提交及分支/标签引用，快速浏览历史。",
+      "categoryId": "cat_git_hub_log",
+      "tags": [
+        "git",
+        "日志"
+      ],
+      "params": [
+        {
+          "name": "--oneline",
+          "desc": "每个提交压缩为一行"
+        },
+        {
+          "name": "--graph",
+          "desc": "以 ASCII 图显示分支合并关系"
+        },
+        {
+          "name": "--all",
+          "desc": "显示所有分支与标签的提交"
+        },
+        {
+          "name": "--decorate",
+          "desc": "显示分支与标签引用名"
+        },
+        {
+          "name": "-n <count>",
+          "desc": "限制显示的提交条数"
+        },
+        {
+          "name": "-p, --patch",
+          "desc": "附带展示每次提交的逐行差异"
+        },
+        {
+          "name": "--stat",
+          "desc": "显示每次提交的文件变更统计"
+        },
+        {
+          "name": "--author=<pattern>",
+          "desc": "按作者筛选"
+        },
+        {
+          "name": "--since=<date>",
+          "desc": "只显示指定日期之后的提交"
+        },
+        {
+          "name": "-- <path>",
+          "desc": "只查看指定文件或目录的历史"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_log_graph",
+      "name": "可视化分支提交图",
+      "command": "git log --graph --oneline --decorate --all",
+      "description": "以分支图形式查看所有分支的提交拓扑，排查合并与分叉非常直观。",
+      "categoryId": "cat_git_hub_log",
+      "tags": [
+        "git",
+        "日志",
+        "分支图"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_log_file",
+      "name": "查看单个文件历史",
+      "command": "git log --follow -p -- <file>",
+      "description": "查看指定文件的每次改动与差异；--follow 可跟随文件重命名前的历史。",
+      "categoryId": "cat_git_hub_log",
+      "tags": [
+        "git",
+        "日志",
+        "文件"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_log_author",
+      "name": "按作者筛选提交",
+      "command": "git log --author=\"<name>\" --oneline",
+      "description": "只显示指定作者提交的记录，支持正则匹配。",
+      "categoryId": "cat_git_hub_log",
+      "tags": [
+        "git",
+        "日志",
+        "筛选"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_log_since",
+      "name": "按时间筛选提交",
+      "command": "git log --since=\"2 weeks ago\" --oneline",
+      "description": "查看最近两周的提交；也可用 --until 限定结束时间。",
+      "categoryId": "cat_git_hub_log",
+      "tags": [
+        "git",
+        "日志",
+        "筛选"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_diff",
+      "name": "查看未暂存差异",
+      "command": "git diff",
+      "description": "对比工作区与暂存区之间的逐行改动（即尚未 git add 的内容）。",
+      "categoryId": "cat_git_hub_log",
+      "tags": [
+        "git",
+        "差异"
+      ],
+      "params": [
+        {
+          "name": "--staged, --cached",
+          "desc": "对比暂存区与 HEAD"
+        },
+        {
+          "name": "--stat",
+          "desc": "只显示文件变更统计"
+        },
+        {
+          "name": "--name-only",
+          "desc": "只列出有变更的文件名"
+        },
+        {
+          "name": "-w, --ignore-all-space",
+          "desc": "忽略空白字符差异"
+        },
+        {
+          "name": "<commit1> <commit2>",
+          "desc": "对比两个提交"
+        },
+        {
+          "name": "<branch1>..<branch2>",
+          "desc": "对比两个分支"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_diff_staged",
+      "name": "查看已暂存差异",
+      "command": "git diff --staged",
+      "description": "对比暂存区与最近一次提交，提交前复核将纳入的内容。",
+      "categoryId": "cat_git_hub_log",
+      "tags": [
+        "git",
+        "差异"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_diff_branches",
+      "name": "对比两个分支",
+      "command": "git diff <branch1>..<branch2>",
+      "description": "查看两个分支最新提交之间的代码差异。\n示例：git diff main..feature/login",
+      "categoryId": "cat_git_hub_log",
+      "tags": [
+        "git",
+        "差异",
+        "分支"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_diff_stat",
+      "name": "差异统计",
+      "command": "git diff --stat",
+      "description": "只看哪些文件改了多少行，快速掌握改动规模。",
+      "categoryId": "cat_git_hub_log",
+      "tags": [
+        "git",
+        "差异"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_show",
+      "name": "查看某次提交详情",
+      "command": "git show <commit>",
+      "description": "显示指定提交的元信息与逐行补丁；省略 commit 时显示 HEAD。",
+      "categoryId": "cat_git_hub_log",
+      "tags": [
+        "git",
+        "提交",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "--stat",
+          "desc": "仅显示文件变更统计"
+        },
+        {
+          "name": "--name-only",
+          "desc": "仅列出变更文件名"
+        },
+        {
+          "name": "<commit>:<path>",
+          "desc": "查看该提交中某个文件的内容"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_blame",
+      "name": "逐行追溯作者",
+      "command": "git blame <file>",
+      "description": "显示文件每一行的最后修改者、提交哈希与时间，定位代码来源。",
+      "categoryId": "cat_git_hub_log",
+      "tags": [
+        "git",
+        "追溯"
+      ],
+      "params": [
+        {
+          "name": "-L <start>,<end>",
+          "desc": "只查看指定行范围"
+        },
+        {
+          "name": "-w",
+          "desc": "忽略空白改动带来的归因变化"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_shortlog",
+      "name": "统计贡献者提交数",
+      "command": "git shortlog -sn",
+      "description": "按提交数量排序统计各贡献者，常用于生成版本致谢名单。",
+      "categoryId": "cat_git_hub_log",
+      "tags": [
+        "git",
+        "统计"
+      ],
+      "params": [
+        {
+          "name": "--all",
+          "desc": "统计所有分支"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_branch",
+      "name": "列出本地分支",
+      "command": "git branch",
+      "description": "列出所有本地分支，当前分支前带 * 号。",
+      "categoryId": "cat_git_hub_branch",
+      "tags": [
+        "git",
+        "分支"
+      ],
+      "params": [
+        {
+          "name": "-a, --all",
+          "desc": "列出本地与远程分支"
+        },
+        {
+          "name": "-r, --remotes",
+          "desc": "只列出远程跟踪分支"
+        },
+        {
+          "name": "-v, --verbose",
+          "desc": "显示分支最近一次提交"
+        },
+        {
+          "name": "--merged",
+          "desc": "只列出已合并到当前分支的分支"
+        },
+        {
+          "name": "--no-merged",
+          "desc": "只列出尚未合并的分支"
+        },
+        {
+          "name": "-d <branch>",
+          "desc": "删除已合并的分支"
+        },
+        {
+          "name": "-D <branch>",
+          "desc": "强制删除未合并的分支"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_branch_all",
+      "name": "列出本地与远程分支",
+      "command": "git branch -a",
+      "description": "同时显示本地分支与远程跟踪分支（remotes/origin/*）。",
+      "categoryId": "cat_git_hub_branch",
+      "tags": [
+        "git",
+        "分支"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_switch_c",
+      "name": "创建并切换分支",
+      "command": "git switch -c <name>",
+      "description": "Git 2.23+ 推荐写法，基于当前 HEAD 新建分支并立即切换。\n示例：git switch -c feature/login",
+      "categoryId": "cat_git_hub_branch",
+      "tags": [
+        "git",
+        "分支"
+      ],
+      "params": [
+        {
+          "name": "-c <name>",
+          "desc": "创建新分支并切换"
+        },
+        {
+          "name": "-C <name>",
+          "desc": "分支已存在时重置到起始点"
+        },
+        {
+          "name": "--detach",
+          "desc": "检出到游离 HEAD"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_checkout_b",
+      "name": "创建并切换（经典写法）",
+      "command": "git checkout -b <name>",
+      "description": "兼容旧版 Git；新项目建议用 git switch -c。",
+      "categoryId": "cat_git_hub_branch",
+      "tags": [
+        "git",
+        "分支"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_switch",
+      "name": "切换分支",
+      "command": "git switch <name>",
+      "description": "切换到已有分支，工作区有未提交改动时会提示先处理。",
+      "categoryId": "cat_git_hub_branch",
+      "tags": [
+        "git",
+        "分支"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_branch_d",
+      "name": "删除已合并分支",
+      "command": "git branch -d <branch>",
+      "description": "安全删除已合并到当前分支的本地分支；未合并会被拒绝。",
+      "categoryId": "cat_git_hub_branch",
+      "tags": [
+        "git",
+        "分支",
+        "清理"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_branch_D",
+      "name": "强制删除分支",
+      "command": "git branch -D <branch>",
+      "description": "强制删除未合并的本地分支，未合入的代码将无法通过分支找回（可尝试 reflog）。",
+      "categoryId": "cat_git_hub_branch",
+      "tags": [
+        "git",
+        "分支",
+        "清理"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_merge",
+      "name": "合并分支",
+      "command": "git merge <branch>",
+      "description": "把指定分支合并到当前分支，默认能快进时直接快进。",
+      "categoryId": "cat_git_hub_branch",
+      "tags": [
+        "git",
+        "合并"
+      ],
+      "params": [
+        {
+          "name": "--no-ff",
+          "desc": "禁用快进，始终生成合并提交以保留分支历史"
+        },
+        {
+          "name": "--squash",
+          "desc": "将对方改动暂存为一次提交，不自动生成合并提交"
+        },
+        {
+          "name": "--abort",
+          "desc": "冲突时放弃合并并回到合并前状态"
+        },
+        {
+          "name": "--continue",
+          "desc": "解决冲突并 add 后继续合并"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_merge_noff",
+      "name": "禁用快进合并",
+      "command": "git merge --no-ff <branch>",
+      "description": "即使可以快进也生成合并节点，便于在提交图中保留功能分支边界。",
+      "categoryId": "cat_git_hub_branch",
+      "tags": [
+        "git",
+        "合并"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_merge_squash",
+      "name": "压缩合并",
+      "command": "git merge --squash <branch>",
+      "description": "把分支上所有提交压缩为一次待提交改动，保持主干历史线性。",
+      "categoryId": "cat_git_hub_branch",
+      "tags": [
+        "git",
+        "合并"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_rebase",
+      "name": "变基到指定分支",
+      "command": "git rebase <branch>",
+      "description": "把当前分支的提交逐一重放到目标分支之上，保持线性历史。\n已推送的公共分支慎用。",
+      "categoryId": "cat_git_hub_branch",
+      "tags": [
+        "git",
+        "变基"
+      ],
+      "params": [
+        {
+          "name": "-i, --interactive",
+          "desc": "交互式编辑、压缩或重排提交"
+        },
+        {
+          "name": "--abort",
+          "desc": "放弃变基并回到原状态"
+        },
+        {
+          "name": "--continue",
+          "desc": "解决冲突后继续变基"
+        },
+        {
+          "name": "--onto <newbase>",
+          "desc": "指定新的基准提交"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_rebase_i",
+      "name": "交互式整理最近提交",
+      "command": "git rebase -i HEAD~3",
+      "description": "交互式编辑最近 3 次提交：可 pick / squash / reword / drop / reorder。",
+      "categoryId": "cat_git_hub_branch",
+      "tags": [
+        "git",
+        "变基"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_cherry_pick",
+      "name": "挑取单个提交",
+      "command": "git cherry-pick <commit>",
+      "description": "把指定提交应用到当前分支，常用于跨分支移植单个修复。",
+      "categoryId": "cat_git_hub_branch",
+      "tags": [
+        "git",
+        "移植"
+      ],
+      "params": [
+        {
+          "name": "-n, --no-commit",
+          "desc": "只应用改动，不自动生成提交"
+        },
+        {
+          "name": "--abort",
+          "desc": "放弃挑取"
+        },
+        {
+          "name": "--continue",
+          "desc": "解决冲突后继续"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_remote_v",
+      "name": "查看远程仓库",
+      "command": "git remote -v",
+      "description": "列出所有远程仓库名称及其 fetch / push 地址。",
+      "categoryId": "cat_git_hub_remote",
+      "tags": [
+        "git",
+        "远程"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_remote_add",
+      "name": "添加远程仓库",
+      "command": "git remote add origin <url>",
+      "description": "为本地仓库关联远程仓库，origin 为惯例名称。",
+      "categoryId": "cat_git_hub_remote",
+      "tags": [
+        "git",
+        "远程"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_remote_seturl",
+      "name": "修改远程地址",
+      "command": "git remote set-url origin <url>",
+      "description": "更换远程 URL（如 HTTPS 与 SSH 切换、仓库迁移）而不影响本地历史。",
+      "categoryId": "cat_git_hub_remote",
+      "tags": [
+        "git",
+        "远程"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_fetch",
+      "name": "拉取远程元数据",
+      "command": "git fetch",
+      "description": "更新远程跟踪分支与标签引用，不改动本地工作区与当前分支。",
+      "categoryId": "cat_git_hub_remote",
+      "tags": [
+        "git",
+        "同步"
+      ],
+      "params": [
+        {
+          "name": "--all",
+          "desc": "拉取所有远程仓库"
+        },
+        {
+          "name": "--prune, -p",
+          "desc": "清理本地已删除远程分支的残留引用"
+        },
+        {
+          "name": "--tags",
+          "desc": "同步标签"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_fetch_prune",
+      "name": "同步并清理失效远程引用",
+      "command": "git fetch --prune",
+      "description": "拉取远程更新，同时删除本地已不存在的远程分支跟踪引用。",
+      "categoryId": "cat_git_hub_remote",
+      "tags": [
+        "git",
+        "同步",
+        "清理"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_pull",
+      "name": "拉取并合并",
+      "command": "git pull",
+      "description": "等价于 git fetch + git merge，更新当前分支。",
+      "categoryId": "cat_git_hub_remote",
+      "tags": [
+        "git",
+        "同步"
+      ],
+      "params": [
+        {
+          "name": "--rebase",
+          "desc": "以变基代替合并，保持线性历史"
+        },
+        {
+          "name": "--ff-only",
+          "desc": "仅允许快进，否则报错退出"
+        },
+        {
+          "name": "<remote> <branch>",
+          "desc": "指定远程与分支，如 origin main"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_pull_rebase",
+      "name": "拉取并变基",
+      "command": "git pull --rebase",
+      "description": "先取下远程提交，再把本地提交重放到其上，避免无意义的合并节点。",
+      "categoryId": "cat_git_hub_remote",
+      "tags": [
+        "git",
+        "同步",
+        "变基"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_push",
+      "name": "推送当前分支",
+      "command": "git push",
+      "description": "把本地提交推送到上游远程分支。",
+      "categoryId": "cat_git_hub_remote",
+      "tags": [
+        "git",
+        "推送"
+      ],
+      "params": [
+        {
+          "name": "-u, --set-upstream",
+          "desc": "推送并建立上游分支跟踪"
+        },
+        {
+          "name": "--force-with-lease",
+          "desc": "安全强制推送：远程有他人新提交时拒绝覆盖"
+        },
+        {
+          "name": "--tags",
+          "desc": "同时推送标签"
+        },
+        {
+          "name": "--delete",
+          "desc": "删除远程分支或标签"
+        },
+        {
+          "name": "--dry-run",
+          "desc": "预览将要推送的内容"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_push_u",
+      "name": "首次推送并设上游",
+      "command": "git push -u origin <branch>",
+      "description": "推送新分支到 origin 并建立跟踪关系，之后可直接 git pull / git push。",
+      "categoryId": "cat_git_hub_remote",
+      "tags": [
+        "git",
+        "推送"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_push_force_lease",
+      "name": "安全强制推送",
+      "command": "git push --force-with-lease",
+      "description": "改写历史后推送；若远程出现本地未知的新提交则拒绝，比 --force 安全得多。",
+      "categoryId": "cat_git_hub_remote",
+      "tags": [
+        "git",
+        "推送"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_push_del_branch",
+      "name": "删除远程分支",
+      "command": "git push origin --delete <branch>",
+      "description": "删除远程分支；本地分支需另行 git branch -d 清理。",
+      "categoryId": "cat_git_hub_remote",
+      "tags": [
+        "git",
+        "远程",
+        "清理"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_push_tags",
+      "name": "推送所有标签",
+      "command": "git push --tags",
+      "description": "把本地尚未推送的标签一次性推送到远程。",
+      "categoryId": "cat_git_hub_remote",
+      "tags": [
+        "git",
+        "标签",
+        "推送"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_ls_remote",
+      "name": "查看远程引用",
+      "command": "git ls-remote <url>",
+      "description": "无需克隆即可列出远程仓库的分支与标签引用。",
+      "categoryId": "cat_git_hub_remote",
+      "tags": [
+        "git",
+        "远程",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "--heads",
+          "desc": "只显示分支"
+        },
+        {
+          "name": "--tags",
+          "desc": "只显示标签"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_reset_soft",
+      "name": "撤销提交保留暂存",
+      "command": "git reset --soft HEAD~1",
+      "description": "回退最近一次提交，改动仍保留在暂存区与工作区，可重新组织后提交。",
+      "categoryId": "cat_git_hub_undo",
+      "tags": [
+        "git",
+        "回退"
+      ],
+      "params": [
+        {
+          "name": "--soft",
+          "desc": "保留暂存区与工作区"
+        },
+        {
+          "name": "--mixed",
+          "desc": "默认：撤销提交与暂存，保留工作区"
+        },
+        {
+          "name": "--hard",
+          "desc": "彻底丢弃暂存区与工作区改动（谨慎）"
+        },
+        {
+          "name": "HEAD~n",
+          "desc": "回退 n 次提交，也可用具体提交哈希"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_reset_mixed",
+      "name": "撤销提交与暂存",
+      "command": "git reset --mixed HEAD~1",
+      "description": "默认回退模式：撤销提交并清空暂存区，但保留工作区文件改动。",
+      "categoryId": "cat_git_hub_undo",
+      "tags": [
+        "git",
+        "回退"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_reset_hard",
+      "name": "彻底回退到上一提交",
+      "command": "git reset --hard HEAD~1",
+      "description": "丢弃最近一次提交及全部未提交改动，不可恢复（除非 reflog 找回），执行前务必确认。",
+      "categoryId": "cat_git_hub_undo",
+      "tags": [
+        "git",
+        "回退",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_revert",
+      "name": "反向提交撤销",
+      "command": "git revert <commit>",
+      "description": "创建一个内容相反的新提交来撤销指定提交，不改历史，适合已经推送到共享分支的场景。",
+      "categoryId": "cat_git_hub_undo",
+      "tags": [
+        "git",
+        "撤销"
+      ],
+      "params": [
+        {
+          "name": "-n, --no-commit",
+          "desc": "只应用反向改动，不自动提交"
+        },
+        {
+          "name": "--no-edit",
+          "desc": "使用默认提交说明"
+        },
+        {
+          "name": "-m <parent>",
+          "desc": "撤销合并提交时指定主父提交序号"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_reflog",
+      "name": "查看 HEAD 变更记录",
+      "command": "git reflog",
+      "description": "记录本地 HEAD、分支与储藏的移动轨迹，误删分支或 reset --hard 后靠它找回提交。",
+      "categoryId": "cat_git_hub_undo",
+      "tags": [
+        "git",
+        "恢复",
+        "排查"
+      ],
+      "params": [
+        {
+          "name": "--all",
+          "desc": "显示所有引用的变更日志"
+        },
+        {
+          "name": "-n <count>",
+          "desc": "限制条数"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_checkout_file",
+      "name": "丢弃单文件工作区修改（旧写法）",
+      "command": "git checkout -- <file>",
+      "description": "恢复单个文件到暂存区内容；Git 2.23+ 建议改用 git restore <file>。",
+      "categoryId": "cat_git_hub_undo",
+      "tags": [
+        "git",
+        "恢复"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_stash",
+      "name": "储藏当前改动",
+      "command": "git stash",
+      "description": "把未提交的暂存区与工作区改动暂存起来，让工作区回到干净状态。",
+      "categoryId": "cat_git_hub_stash",
+      "tags": [
+        "git",
+        "stash"
+      ],
+      "params": [
+        {
+          "name": "-u, --include-untracked",
+          "desc": "一并储藏未跟踪文件"
+        },
+        {
+          "name": "-a, --all",
+          "desc": "一并储藏未跟踪与已忽略文件"
+        },
+        {
+          "name": "-m, --message=<msg>",
+          "desc": "给储藏添加说明"
+        },
+        {
+          "name": "stash@{n}",
+          "desc": "指定第 n 个储藏（0 为最近一次）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_stash_push",
+      "name": "带说明储藏",
+      "command": "git stash push -m \"<message>\"",
+      "description": "给储藏加备注，方便在多条储藏中辨认。\n示例：git stash push -m \"临时切换分支\"",
+      "categoryId": "cat_git_hub_stash",
+      "tags": [
+        "git",
+        "stash"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_stash_list",
+      "name": "查看储藏列表",
+      "command": "git stash list",
+      "description": "列出所有储藏条目，如 stash@{0}: WIP on main: ...",
+      "categoryId": "cat_git_hub_stash",
+      "tags": [
+        "git",
+        "stash"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_stash_pop",
+      "name": "恢复并删除储藏",
+      "command": "git stash pop",
+      "description": "恢复最近一次储藏并移除该条记录；若与当前改动冲突需手动解决。",
+      "categoryId": "cat_git_hub_stash",
+      "tags": [
+        "git",
+        "stash"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_stash_apply",
+      "name": "恢复储藏但保留记录",
+      "command": "git stash apply",
+      "description": "应用储藏内容但不删除记录，适合同一份改动多次套用。",
+      "categoryId": "cat_git_hub_stash",
+      "tags": [
+        "git",
+        "stash"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_stash_drop",
+      "name": "删除指定储藏",
+      "command": "git stash drop",
+      "description": "删除最近一条储藏；可指定 stash@{n}。",
+      "categoryId": "cat_git_hub_stash",
+      "tags": [
+        "git",
+        "stash"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_stash_clear",
+      "name": "清空全部储藏",
+      "command": "git stash clear",
+      "description": "删除所有储藏记录，操作不可逆。",
+      "categoryId": "cat_git_hub_stash",
+      "tags": [
+        "git",
+        "stash",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_format_patch",
+      "name": "生成补丁文件",
+      "command": "git format-patch -1 <commit>",
+      "description": "把指定提交导出为 .patch 邮件格式文件，便于离线传递提交。",
+      "categoryId": "cat_git_hub_stash",
+      "tags": [
+        "git",
+        "补丁"
+      ],
+      "params": [
+        {
+          "name": "-n <count>",
+          "desc": "生成最近 n 次提交的补丁"
+        },
+        {
+          "name": "-o <dir>",
+          "desc": "指定补丁输出目录"
+        },
+        {
+          "name": "--stdout",
+          "desc": "输出到标准输出"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_apply",
+      "name": "应用补丁不改提交",
+      "command": "git apply <patch>",
+      "description": "应用补丁到工作区，不会自动生成提交（与 git am 不同）。",
+      "categoryId": "cat_git_hub_stash",
+      "tags": [
+        "git",
+        "补丁"
+      ],
+      "params": [
+        {
+          "name": "--check",
+          "desc": "只检查补丁能否干净应用"
+        },
+        {
+          "name": "--3way",
+          "desc": "冲突时尝试三方合并"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_am",
+      "name": "应用补丁并保留提交",
+      "command": "git am <patch>",
+      "description": "应用 format-patch 生成的补丁，同时还原原提交信息与作者。",
+      "categoryId": "cat_git_hub_stash",
+      "tags": [
+        "git",
+        "补丁"
+      ],
+      "params": [
+        {
+          "name": "--abort",
+          "desc": "放弃当前应用"
+        },
+        {
+          "name": "--continue",
+          "desc": "解决冲突后继续"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_tag",
+      "name": "列出标签",
+      "command": "git tag",
+      "description": "按名称列出本地标签。",
+      "categoryId": "cat_git_hub_tag",
+      "tags": [
+        "git",
+        "标签"
+      ],
+      "params": [
+        {
+          "name": "-l <pattern>",
+          "desc": "按通配符筛选，如 -l \"v1.*\""
+        },
+        {
+          "name": "-n",
+          "desc": "附带显示标签说明"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_tag_annotated",
+      "name": "创建附注标签",
+      "command": "git tag -a v1.0.0 -m \"Release v1.0.0\"",
+      "description": "创建带作者、日期与说明的附注标签，发布版本推荐使用；推送时需 git push origin v1.0.0。",
+      "categoryId": "cat_git_hub_tag",
+      "tags": [
+        "git",
+        "标签",
+        "发布"
+      ],
+      "params": [
+        {
+          "name": "-a <name>",
+          "desc": "创建附注标签"
+        },
+        {
+          "name": "-m <msg>",
+          "desc": "标签说明"
+        },
+        {
+          "name": "<commit>",
+          "desc": "为指定提交打标签，默认为 HEAD"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_tag_lightweight",
+      "name": "创建轻量标签",
+      "command": "git tag v1.0.0",
+      "description": "仅记录提交引用的轻量标签，适合临时标记。",
+      "categoryId": "cat_git_hub_tag",
+      "tags": [
+        "git",
+        "标签"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_tag_del",
+      "name": "删除本地标签",
+      "command": "git tag -d <name>",
+      "description": "删除本地标签；远程标签需 git push origin --delete tag <name>。",
+      "categoryId": "cat_git_hub_tag",
+      "tags": [
+        "git",
+        "标签",
+        "清理"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_describe",
+      "name": "查看最近标签",
+      "command": "git describe --tags",
+      "description": "输出距当前提交最近的标签与提交数，常用于自动生成版本号。",
+      "categoryId": "cat_git_hub_tag",
+      "tags": [
+        "git",
+        "标签",
+        "版本"
+      ],
+      "params": [
+        {
+          "name": "--always",
+          "desc": "无标签时退化为提交短哈希"
+        },
+        {
+          "name": "--dirty",
+          "desc": "工作区有改动时追加 -dirty"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_config_list",
+      "name": "查看全部配置",
+      "command": "git config --list",
+      "description": "列出当前生效的 Git 配置（系统 + 全局 + 仓库级）。",
+      "categoryId": "cat_git_hub_config",
+      "tags": [
+        "git",
+        "配置"
+      ],
+      "params": [
+        {
+          "name": "--global",
+          "desc": "只看用户级配置（~/.gitconfig）"
+        },
+        {
+          "name": "--local",
+          "desc": "只看当前仓库 .git/config"
+        },
+        {
+          "name": "--show-origin",
+          "desc": "显示每项配置来自哪个文件"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_config_user",
+      "name": "设置用户名与邮箱",
+      "command": "git config --global user.name \"<name>\"",
+      "description": "设置全局提交用户名；邮箱对应命令：git config --global user.email \"<email>\"。",
+      "categoryId": "cat_git_hub_config",
+      "tags": [
+        "git",
+        "配置"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_config_email",
+      "name": "设置提交邮箱",
+      "command": "git config --global user.email \"<email>\"",
+      "description": "设置全局提交邮箱，需与代码托管平台绑定的邮箱一致。",
+      "categoryId": "cat_git_hub_config",
+      "tags": [
+        "git",
+        "配置"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_config_editor",
+      "name": "设置默认编辑器",
+      "command": "git config --global core.editor \"code --wait\"",
+      "description": "让提交说明、rebase -i 等调用 VS Code 编辑（--wait 等待编辑完成）。",
+      "categoryId": "cat_git_hub_config",
+      "tags": [
+        "git",
+        "配置"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_config_branch",
+      "name": "设置默认初始分支名",
+      "command": "git config --global init.defaultBranch main",
+      "description": "让 git init 默认创建 main 分支。",
+      "categoryId": "cat_git_hub_config",
+      "tags": [
+        "git",
+        "配置"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_config_credential",
+      "name": "启用 Windows 凭证管理",
+      "command": "git config --global credential.helper manager",
+      "description": "使用 Windows 凭据管理器保存 HTTPS 用户名与令牌，免去每次输入。",
+      "categoryId": "cat_git_hub_config",
+      "tags": [
+        "git",
+        "凭证",
+        "Windows"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_config_unset",
+      "name": "删除配置项",
+      "command": "git config --global --unset <key>",
+      "description": "移除指定配置项，如 git config --global --unset http.proxy。",
+      "categoryId": "cat_git_hub_config",
+      "tags": [
+        "git",
+        "配置"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_config_autocrlf",
+      "name": "关闭自动换行转换",
+      "command": "git config --global core.autocrlf false",
+      "description": "跨平台团队配合 .gitattributes 显式管理换行时，可关闭自动 CRLF/LF 转换。",
+      "categoryId": "cat_git_hub_config",
+      "tags": [
+        "git",
+        "配置",
+        "换行"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_clean_dry",
+      "name": "预览待清理文件",
+      "command": "git clean -nd",
+      "description": "列出所有未被跟踪的文件与目录，不实际删除，清理前先确认。",
+      "categoryId": "cat_git_hub_diag",
+      "tags": [
+        "git",
+        "清理",
+        "排查"
+      ],
+      "params": [
+        {
+          "name": "-n, --dry-run",
+          "desc": "只预览将要删除的文件，不实际行动"
+        },
+        {
+          "name": "-f, --force",
+          "desc": "强制删除（clean 默认需该参数）"
+        },
+        {
+          "name": "-d",
+          "desc": "同时删除未跟踪目录"
+        },
+        {
+          "name": "-x",
+          "desc": "连被忽略的文件一并删除（谨慎）"
+        },
+        {
+          "name": "-X",
+          "desc": "只删除被忽略的文件"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_clean_fd",
+      "name": "清理未跟踪文件",
+      "command": "git clean -fd",
+      "description": "删除未跟踪的文件与目录；不会碰已跟踪文件，建议先执行 git clean -nd 预览。",
+      "categoryId": "cat_git_hub_diag",
+      "tags": [
+        "git",
+        "清理"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_grep",
+      "name": "在仓库中搜索文本",
+      "command": "git grep \"<pattern>\"",
+      "description": "只在已跟踪文件中搜索，比全局 grep 更快且不会命中 node_modules。",
+      "categoryId": "cat_git_hub_diag",
+      "tags": [
+        "git",
+        "搜索"
+      ],
+      "params": [
+        {
+          "name": "-n",
+          "desc": "显示行号"
+        },
+        {
+          "name": "-i",
+          "desc": "忽略大小写"
+        },
+        {
+          "name": "<branch>",
+          "desc": "在指定分支/提交中搜索"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_bisect_start",
+      "name": "二分定位引入问题的提交",
+      "command": "git bisect start",
+      "description": "启动二分排查：先 git bisect bad 标记当前有问题，再 git bisect good <commit> 标记正常版本，Git 自动二分定位。\n结束后执行 git bisect reset 恢复。",
+      "categoryId": "cat_git_hub_diag",
+      "tags": [
+        "git",
+        "排查",
+        "bisect"
+      ],
+      "params": [
+        {
+          "name": "git bisect bad",
+          "desc": "标记当前提交有问题"
+        },
+        {
+          "name": "git bisect good <commit>",
+          "desc": "标记指定提交正常"
+        },
+        {
+          "name": "git bisect skip",
+          "desc": "跳过无法判断的提交"
+        },
+        {
+          "name": "git bisect reset",
+          "desc": "结束排查并恢复原分支"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_rev_parse",
+      "name": "获取当前提交完整哈希",
+      "command": "git rev-parse HEAD",
+      "description": "输出 HEAD 指向的 40 位提交哈希；短哈希可用 git rev-parse --short HEAD。",
+      "categoryId": "cat_git_hub_diag",
+      "tags": [
+        "git",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_worktree",
+      "name": "新增工作树并行检出",
+      "command": "git worktree add <path> <branch>",
+      "description": "在另一个目录额外检出指定分支，无需反复 stash / switch 即可同时处理多个分支。",
+      "categoryId": "cat_git_hub_diag",
+      "tags": [
+        "git",
+        "工作树",
+        "高级"
+      ],
+      "params": [
+        {
+          "name": "-b <new-branch>",
+          "desc": "同时创建新分支"
+        },
+        {
+          "name": "--detach",
+          "desc": "以游离 HEAD 检出"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_git_hub_submodule",
+      "name": "初始化并更新子模块",
+      "command": "git submodule update --init --recursive",
+      "description": "克隆含子模块的项目后，拉取并检出所有层级子模块。",
+      "categoryId": "cat_git_hub_diag",
+      "tags": [
+        "git",
+        "子模块"
+      ],
+      "params": [
+        {
+          "name": "--remote",
+          "desc": "更新到子模块远程分支最新提交"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    }
+  ]
+}

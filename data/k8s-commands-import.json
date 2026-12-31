@@ -1,0 +1,2723 @@
+{
+  "version": 1,
+  "settings": {
+    "theme": "light",
+    "bg": "forest"
+  },
+  "categories": [
+    {
+      "id": "cat_k8s_hub",
+      "name": "Kubernetes 常用命令",
+      "parentId": null,
+      "order": 10,
+      "color": "#326ce5"
+    },
+    {
+      "id": "cat_k8s_hub_get",
+      "name": "查询与资源查看",
+      "parentId": "cat_k8s_hub",
+      "order": 0,
+      "color": "#326ce5"
+    },
+    {
+      "id": "cat_k8s_hub_apply",
+      "name": "创建更新与删除",
+      "parentId": "cat_k8s_hub",
+      "order": 1,
+      "color": "#38bdf8"
+    },
+    {
+      "id": "cat_k8s_hub_debug",
+      "name": "Pod 调试与日志",
+      "parentId": "cat_k8s_hub",
+      "order": 2,
+      "color": "#60a5fa"
+    },
+    {
+      "id": "cat_k8s_hub_workload",
+      "name": "工作负载与发布",
+      "parentId": "cat_k8s_hub",
+      "order": 3,
+      "color": "#818cf8"
+    },
+    {
+      "id": "cat_k8s_hub_config",
+      "name": "配置与密钥",
+      "parentId": "cat_k8s_hub",
+      "order": 4,
+      "color": "#fbbf24"
+    },
+    {
+      "id": "cat_k8s_hub_context",
+      "name": "命名空间与上下文",
+      "parentId": "cat_k8s_hub",
+      "order": 5,
+      "color": "#34d399"
+    },
+    {
+      "id": "cat_k8s_hub_network",
+      "name": "服务与网络",
+      "parentId": "cat_k8s_hub",
+      "order": 6,
+      "color": "#2dd4bf"
+    },
+    {
+      "id": "cat_k8s_hub_storage",
+      "name": "存储与卷",
+      "parentId": "cat_k8s_hub",
+      "order": 7,
+      "color": "#fb923c"
+    },
+    {
+      "id": "cat_k8s_hub_cluster",
+      "name": "集群与节点运维",
+      "parentId": "cat_k8s_hub",
+      "order": 8,
+      "color": "#fb7185"
+    },
+    {
+      "id": "cat_k8s_hub_helm",
+      "name": "Helm 与集群引导",
+      "parentId": "cat_k8s_hub",
+      "order": 9,
+      "color": "#c084fc"
+    }
+  ],
+  "commands": [
+    {
+      "id": "cmd_k8s_hub_get_pods",
+      "name": "查看 Pod 列表",
+      "command": "kubectl get pods -A -o wide",
+      "description": "跨所有命名空间列出 Pod，并显示所在节点与 Pod IP，排查调度与运行状态的第一步。",
+      "categoryId": "cat_k8s_hub_get",
+      "tags": [
+        "k8s",
+        "pod",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "-A, --all-namespaces",
+          "desc": "跨所有命名空间查询资源"
+        },
+        {
+          "name": "-n, --namespace=<name>",
+          "desc": "指定命名空间，不写则用当前上下文的默认命名空间"
+        },
+        {
+          "name": "-o, --output=<format>",
+          "desc": "输出格式：wide / yaml / json / name / custom-columns=..."
+        },
+        {
+          "name": "-l, --selector=<label>",
+          "desc": "按标签筛选，如 -l app=nginx"
+        },
+        {
+          "name": "--field-selector=<expr>",
+          "desc": "按字段筛选，如 status.phase=Running"
+        },
+        {
+          "name": "--watch, -w",
+          "desc": "持续监听资源变化"
+        },
+        {
+          "name": "--sort-by=<field>",
+          "desc": "按字段排序，如 --sort-by=.metadata.creationTimestamp"
+        },
+        {
+          "name": "--show-labels",
+          "desc": "额外显示资源标签列"
+        },
+        {
+          "name": "--no-headers",
+          "desc": "不输出表头，便于脚本处理"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_pods_ns",
+      "name": "查看指定命名空间 Pod",
+      "command": "kubectl get pods -n <namespace>",
+      "description": "查看某个命名空间下的 Pod；省略 -n 时使用当前上下文的默认命名空间。",
+      "categoryId": "cat_k8s_hub_get",
+      "tags": [
+        "k8s",
+        "pod",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_all",
+      "name": "查看命名空间全部资源",
+      "command": "kubectl get all -n <namespace>",
+      "description": "一次列出 Pod、Service、Deployment、ReplicaSet、StatefulSet、DaemonSet 等核心资源。",
+      "categoryId": "cat_k8s_hub_get",
+      "tags": [
+        "k8s",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_resources",
+      "name": "查看多类资源",
+      "command": "kubectl get deploy,svc,ing -n <namespace>",
+      "description": "逗号分隔多种资源类型，常用于快速巡检一个应用的完整暴露链路。",
+      "categoryId": "cat_k8s_hub_get",
+      "tags": [
+        "k8s",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_yaml",
+      "name": "以 YAML 查看资源定义",
+      "command": "kubectl get pod <pod> -o yaml",
+      "description": "输出资源的完整实时 YAML 清单，可用来导出后修改再 apply。",
+      "categoryId": "cat_k8s_hub_get",
+      "tags": [
+        "k8s",
+        "yaml",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_json",
+      "name": "以 JSON 查看资源定义",
+      "command": "kubectl get pod <pod> -o json",
+      "description": "输出 JSON 格式清单，配合 jq 提取字段或做脚本处理。",
+      "categoryId": "cat_k8s_hub_get",
+      "tags": [
+        "k8s",
+        "json",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_label",
+      "name": "按标签筛选 Pod",
+      "command": "kubectl get pods -l app=<name> -o wide",
+      "description": "只显示带有指定标签的 Pod，例如 -l app=nginx。",
+      "categoryId": "cat_k8s_hub_get",
+      "tags": [
+        "k8s",
+        "pod",
+        "筛选"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_field",
+      "name": "按字段筛选 Pod",
+      "command": "kubectl get pods --field-selector=status.phase=Running",
+      "description": "按状态字段筛选，例如 status.phase=Pending 可快速找出未调度成功的 Pod。",
+      "categoryId": "cat_k8s_hub_get",
+      "tags": [
+        "k8s",
+        "pod",
+        "筛选"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_custom_cols",
+      "name": "自定义输出列",
+      "command": "kubectl get pods -o custom-columns=NAME:.metadata.name,IP:.status.podIP,NODE:.spec.nodeName",
+      "description": "只输出关心的字段，适合批量导出或脚本处理。",
+      "categoryId": "cat_k8s_hub_get",
+      "tags": [
+        "k8s",
+        "查询",
+        "脚本"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_watch",
+      "name": "持续监听资源变化",
+      "command": "kubectl get pods -w",
+      "description": "实时观察 Pod 创建、调度与状态变化，Ctrl+C 退出。",
+      "categoryId": "cat_k8s_hub_get",
+      "tags": [
+        "k8s",
+        "pod",
+        "实时监控"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_describe",
+      "name": "查看资源详细描述",
+      "command": "kubectl describe pod <pod> -n <namespace>",
+      "description": "显示资源事件、容器状态、探针失败原因与调度信息，是排查 Pod 异常最常用的命令。",
+      "categoryId": "cat_k8s_hub_get",
+      "tags": [
+        "k8s",
+        "排查",
+        "pod"
+      ],
+      "params": [
+        {
+          "name": "-n, --namespace=<name>",
+          "desc": "指定命名空间"
+        },
+        {
+          "name": "-A, --all-namespaces",
+          "desc": "跨命名空间查询（部分资源支持）"
+        },
+        {
+          "name": "--show-events=true",
+          "desc": "附带显示相关事件（默认开启）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_explain",
+      "name": "查看资源字段说明",
+      "command": "kubectl explain deployment.spec.template.spec",
+      "description": "逐级查看 Kubernetes API 字段定义与含义，无需翻文档，支持 --recursive。",
+      "categoryId": "cat_k8s_hub_get",
+      "tags": [
+        "k8s",
+        "文档",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "--recursive",
+          "desc": "递归展示所有子字段"
+        },
+        {
+          "name": "--api-version=<v>",
+          "desc": "指定 API 版本"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_api_resources",
+      "name": "列出集群 API 资源",
+      "command": "kubectl api-resources",
+      "description": "列出所有可用资源类型、简称（如 po/svc/deploy）与所属 API 组。",
+      "categoryId": "cat_k8s_hub_get",
+      "tags": [
+        "k8s",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "-o, --output=<format>",
+          "desc": "输出格式，如 wide"
+        },
+        {
+          "name": "--api-group=<group>",
+          "desc": "按 API 组过滤"
+        },
+        {
+          "name": "--namespaced=<bool>",
+          "desc": "按是否为命名空间级资源过滤"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_api_versions",
+      "name": "列出 API 版本",
+      "command": "kubectl api-versions",
+      "description": "显示集群支持的全部 API 版本，编写 YAML 时核对 apiVersion 用。",
+      "categoryId": "cat_k8s_hub_get",
+      "tags": [
+        "k8s",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_events",
+      "name": "查看集群事件",
+      "command": "kubectl get events -A --sort-by=.lastTimestamp",
+      "description": "按时间排序查看所有事件，定位拉取镜像失败、调度失败、探针异常等问题的关键线索。",
+      "categoryId": "cat_k8s_hub_get",
+      "tags": [
+        "k8s",
+        "事件",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_crd",
+      "name": "查看自定义资源 CRD",
+      "command": "kubectl get crd",
+      "description": "列出集群中安装的自定义资源定义（如 cert-manager、ingress 控制器扩展）。",
+      "categoryId": "cat_k8s_hub_get",
+      "tags": [
+        "k8s",
+        "CRD",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_hpa",
+      "name": "查看自动扩缩容策略",
+      "command": "kubectl get hpa -A",
+      "description": "查看 HorizontalPodAutoscaler 当前副本数、CPU/内存指标与扩缩容上下限。",
+      "categoryId": "cat_k8s_hub_get",
+      "tags": [
+        "k8s",
+        "HPA",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_apply",
+      "name": "应用 YAML 清单",
+      "command": "kubectl apply -f <file.yaml>",
+      "description": "按声明式清单创建或更新资源，是日常部署最核心的命令。\n示例：kubectl apply -f deployment.yaml",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "部署",
+        "apply"
+      ],
+      "params": [
+        {
+          "name": "-f, --filename=<file|url>",
+          "desc": "指定 YAML/JSON 文件或 URL，可多次使用或传目录"
+        },
+        {
+          "name": "-k, --kustomize=<dir>",
+          "desc": "应用 Kustomize 目录"
+        },
+        {
+          "name": "-n, --namespace=<name>",
+          "desc": "指定目标命名空间"
+        },
+        {
+          "name": "--dry-run=client",
+          "desc": "仅本地校验并预览，不提交到 API Server"
+        },
+        {
+          "name": "--dry-run=server",
+          "desc": "由 API Server 校验但不真正持久化"
+        },
+        {
+          "name": "--server-side",
+          "desc": "使用服务端 Apply，适合大对象与字段归属冲突"
+        },
+        {
+          "name": "--force",
+          "desc": "字段不可变更时删除并重建资源（谨慎）"
+        },
+        {
+          "name": "--prune",
+          "desc": "删除清单中不再出现的资源（需配合 -l）"
+        },
+        {
+          "name": "--wait=false",
+          "desc": "不等待资源就绪立即返回"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_apply_dir",
+      "name": "应用目录下全部清单",
+      "command": "kubectl apply -f <dir>/",
+      "description": "递归应用目录内所有 .yaml / .yml / .json 文件，按文件名顺序处理。",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "部署"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_apply_kustomize",
+      "name": "应用 Kustomize 目录",
+      "command": "kubectl apply -k <dir>",
+      "description": "读取目录中的 kustomization.yaml，渲染叠加配置后应用到集群。",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "kustomize",
+        "部署"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_apply_dryrun",
+      "name": "干跑校验清单",
+      "command": "kubectl apply -f <file.yaml> --dry-run=client -o yaml",
+      "description": "仅在本地校验并输出将被提交的 YAML，不真正创建资源；提交前自查很有用。",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "校验",
+        "dry-run"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_diff",
+      "name": "对比清单与线上差异",
+      "command": "kubectl diff -f <file.yaml>",
+      "description": "显示待应用清单与集群当前状态之间的 Unified Diff，确认变更范围后再部署。",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "对比",
+        "排查"
+      ],
+      "params": [
+        {
+          "name": "-f, --filename=<file>",
+          "desc": "指定清单文件或目录"
+        },
+        {
+          "name": "-k, --kustomize=<dir>",
+          "desc": "指定 Kustomize 目录"
+        },
+        {
+          "name": "--server-side",
+          "desc": "使用服务端 Apply 计算差异"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_create_ns",
+      "name": "创建命名空间",
+      "command": "kubectl create namespace <name>",
+      "description": "创建新的命名空间，用于环境或团队隔离。",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "命名空间"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_create_deploy",
+      "name": "命令式创建 Deployment",
+      "command": "kubectl create deployment <name> --image=<image>",
+      "description": "快速创建一个 Deployment，适合临时测试；正式环境建议使用声明式 YAML。",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "deployment"
+      ],
+      "params": [
+        {
+          "name": "--replicas=<n>",
+          "desc": "副本数，默认 1"
+        },
+        {
+          "name": "--port=<port>",
+          "desc": "容器暴露端口"
+        },
+        {
+          "name": "-n, --namespace=<name>",
+          "desc": "指定命名空间"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_run_pod",
+      "name": "快速运行临时 Pod",
+      "command": "kubectl run <name> --image=<image> --restart=Never --rm -it -- /bin/sh",
+      "description": "创建一次性调试 Pod 并进入 Shell，退出后自动删除，常用于排查网络与 DNS。",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "pod",
+        "调试"
+      ],
+      "params": [
+        {
+          "name": "--rm",
+          "desc": "退出后删除 Pod"
+        },
+        {
+          "name": "--restart=<policy>",
+          "desc": "Never / OnFailure / Always"
+        },
+        {
+          "name": "--command",
+          "desc": "覆盖镜像 ENTRYPOINT"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_edit",
+      "name": "在线编辑资源",
+      "command": "kubectl edit deployment <name> -n <namespace>",
+      "description": "用默认编辑器直接修改线上资源，保存后即生效；建议先用 get -o yaml 备份。",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "编辑"
+      ],
+      "params": [
+        {
+          "name": "-n, --namespace=<name>",
+          "desc": "指定命名空间"
+        },
+        {
+          "name": "--save-config",
+          "desc": "同时把当前配置写回 last-applied-configuration 注解"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_patch",
+      "name": "局部修改资源字段",
+      "command": "kubectl patch deployment <name> -p \"{\\\"spec\\\":{\\\"replicas\\\":3}}\"",
+      "description": "通过 JSON / Strategic Merge / Merge Patch 只修改指定字段，无需拉取整个清单。",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "修改"
+      ],
+      "params": [
+        {
+          "name": "-p, --patch=<json>",
+          "desc": "补丁内容（JSON 或 YAML 字符串）"
+        },
+        {
+          "name": "--type=<type>",
+          "desc": "patch 类型：strategic / merge / json / apply"
+        },
+        {
+          "name": "--dry-run=<mode>",
+          "desc": "client / server / none"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_replace",
+      "name": "整体替换资源",
+      "command": "kubectl replace -f <file.yaml>",
+      "description": "用清单整体替换已有资源；若资源不存在会报错，需先 delete 或用 apply。",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "更新"
+      ],
+      "params": [
+        {
+          "name": "-f, --filename=<file>",
+          "desc": "清单文件"
+        },
+        {
+          "name": "--force",
+          "desc": "删除并重建资源（可能短暂中断服务）"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_label",
+      "name": "添加或修改标签",
+      "command": "kubectl label pod <pod> env=prod --overwrite",
+      "description": "给资源打标签，配合 Service / NetworkPolicy 的 selector 使用。",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "标签"
+      ],
+      "params": [
+        {
+          "name": "--overwrite",
+          "desc": "覆盖已有标签值"
+        },
+        {
+          "name": "<key>-",
+          "desc": "删除指定标签，如 kubectl label pod <pod> env-"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_annotate",
+      "name": "添加注解",
+      "command": "kubectl annotate deployment <name> description=\"订单服务\" --overwrite",
+      "description": "为资源添加非选择器用途的元数据注解，如变更记录、负责人信息。",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "注解"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_delete_file",
+      "name": "按清单删除资源",
+      "command": "kubectl delete -f <file.yaml>",
+      "description": "删除清单文件中定义的所有资源。",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "删除"
+      ],
+      "params": [
+        {
+          "name": "-f, --filename=<file>",
+          "desc": "按清单文件删除其中定义的资源"
+        },
+        {
+          "name": "-n, --namespace=<name>",
+          "desc": "指定命名空间"
+        },
+        {
+          "name": "-A, --all-namespaces",
+          "desc": "跨全部命名空间删除"
+        },
+        {
+          "name": "-l, --selector=<label>",
+          "desc": "按标签批量删除"
+        },
+        {
+          "name": "--all",
+          "desc": "删除该类型下的全部资源"
+        },
+        {
+          "name": "--grace-period=<sec>",
+          "desc": "优雅终止等待秒数，0 表示立即强杀"
+        },
+        {
+          "name": "--force",
+          "desc": "配合 --grace-period=0 强制删除卡在 Terminating 的资源"
+        },
+        {
+          "name": "--wait=false",
+          "desc": "不等待删除完成"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_delete_pod",
+      "name": "删除指定 Pod",
+      "command": "kubectl delete pod <pod> -n <namespace>",
+      "description": "删除单个 Pod；若归属 Deployment/StatefulSet 会自动重建，可用于触发重启。",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "pod",
+        "删除"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_delete_force",
+      "name": "强制删除卡住的 Pod",
+      "command": "kubectl delete pod <pod> --grace-period=0 --force",
+      "description": "用于长期停留在 Terminating 状态的 Pod；可能残留卷或进程，仅在确认无业务影响时使用。",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "pod",
+        "删除",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_wait",
+      "name": "等待资源就绪",
+      "command": "kubectl wait --for=condition=Ready pod/<pod> --timeout=120s",
+      "description": "阻塞等待资源达到指定条件，常用于 CI/CD 流水线中确认部署完成。",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "脚本",
+        "等待"
+      ],
+      "params": [
+        {
+          "name": "--for=condition=<cond>",
+          "desc": "等待条件，如 Ready / jsonpath=..."
+        },
+        {
+          "name": "--timeout=<duration>",
+          "desc": "超时时间，如 120s / 5m"
+        },
+        {
+          "name": "--all",
+          "desc": "等待该类型全部资源"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_kustomize",
+      "name": "渲染 Kustomize 配置",
+      "command": "kubectl kustomize <dir>",
+      "description": "只输出渲染后的最终 YAML 而不应用，便于审查或管道传给其他工具。",
+      "categoryId": "cat_k8s_hub_apply",
+      "tags": [
+        "k8s",
+        "kustomize"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_logs",
+      "name": "查看 Pod 日志",
+      "command": "kubectl logs <pod> -n <namespace>",
+      "description": "输出 Pod 中容器的标准输出日志；多容器 Pod 需用 -c 指定容器名。",
+      "categoryId": "cat_k8s_hub_debug",
+      "tags": [
+        "k8s",
+        "日志",
+        "pod"
+      ],
+      "params": [
+        {
+          "name": "-f, --follow",
+          "desc": "持续跟踪日志输出"
+        },
+        {
+          "name": "--tail=<n>",
+          "desc": "只显示最后 n 行，如 --tail=100"
+        },
+        {
+          "name": "-c, --container=<name>",
+          "desc": "多容器 Pod 中指定容器名"
+        },
+        {
+          "name": "-p, --previous",
+          "desc": "查看上一次崩溃重启容器的日志"
+        },
+        {
+          "name": "--since=<duration>",
+          "desc": "只显示指定时间以来的日志，如 5m / 1h"
+        },
+        {
+          "name": "--timestamps",
+          "desc": "每行显示时间戳"
+        },
+        {
+          "name": "--prefix",
+          "desc": "多行容器日志前显示 Pod 与容器名"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_logs_follow",
+      "name": "实时跟踪 Pod 日志",
+      "command": "kubectl logs -f --tail=100 <pod>",
+      "description": "持续输出最后 100 行之后的日志，Ctrl+C 退出。",
+      "categoryId": "cat_k8s_hub_debug",
+      "tags": [
+        "k8s",
+        "日志",
+        "实时"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_logs_previous",
+      "name": "查看崩溃前一次日志",
+      "command": "kubectl logs <pod> -p",
+      "description": "容器因 CrashLoopBackOff 反复重启时，查看上一次退出前的日志以定位崩溃原因。",
+      "categoryId": "cat_k8s_hub_debug",
+      "tags": [
+        "k8s",
+        "日志",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_logs_container",
+      "name": "查看指定容器日志",
+      "command": "kubectl logs <pod> -c <container>",
+      "description": "Sidecar 场景下查看指定容器的日志。",
+      "categoryId": "cat_k8s_hub_debug",
+      "tags": [
+        "k8s",
+        "日志"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_exec_sh",
+      "name": "进入 Pod 容器 Shell",
+      "command": "kubectl exec -it <pod> -- /bin/sh",
+      "description": "在运行中的容器内打开交互式 Shell；exit 退出不会删除 Pod。\n多容器需加 -c <container>。",
+      "categoryId": "cat_k8s_hub_debug",
+      "tags": [
+        "k8s",
+        "exec",
+        "进入容器"
+      ],
+      "params": [
+        {
+          "name": "-it",
+          "desc": "交互式终端，进入容器必备"
+        },
+        {
+          "name": "-c, --container=<name>",
+          "desc": "多容器 Pod 中指定容器"
+        },
+        {
+          "name": "-n, --namespace=<name>",
+          "desc": "指定命名空间"
+        },
+        {
+          "name": "-- <command>",
+          "desc": "用 -- 分隔 kubectl 选项与容器内命令"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_exec_bash",
+      "name": "进入 Pod（bash）",
+      "command": "kubectl exec -it <pod> -- /bin/bash",
+      "description": "适用于带 bash 的镜像；Alpine 等轻量镜像请用 /bin/sh。",
+      "categoryId": "cat_k8s_hub_debug",
+      "tags": [
+        "k8s",
+        "exec"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_exec_cmd",
+      "name": "在 Pod 内执行单次命令",
+      "command": "kubectl exec <pod> -- cat /etc/hosts",
+      "description": "不进入交互终端，直接执行一条命令并返回输出，适合脚本排查。",
+      "categoryId": "cat_k8s_hub_debug",
+      "tags": [
+        "k8s",
+        "exec",
+        "脚本"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_cp",
+      "name": "宿主机与 Pod 互传文件",
+      "command": "kubectl cp <local-file> <namespace>/<pod>:/remote/path",
+      "description": "把文件复制进容器；反过来把 <namespace>/<pod>:/path 放前面即可拷出到宿主机。",
+      "categoryId": "cat_k8s_hub_debug",
+      "tags": [
+        "k8s",
+        "cp",
+        "传输"
+      ],
+      "params": [
+        {
+          "name": "-c, --container=<name>",
+          "desc": "多容器 Pod 指定容器"
+        },
+        {
+          "name": "-n, --namespace=<name>",
+          "desc": "指定命名空间"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_port_forward",
+      "name": "本地端口转发到 Pod/Service",
+      "command": "kubectl port-forward svc/<name> 8080:80 -n <namespace>",
+      "description": "把本地 8080 转发到集群内 Service 的 80 端口，无需 Ingress 即可本地访问调试。\n示例：kubectl port-forward pod/mysql 3306:3306",
+      "categoryId": "cat_k8s_hub_debug",
+      "tags": [
+        "k8s",
+        "端口转发",
+        "调试"
+      ],
+      "params": [
+        {
+          "name": "--address=<ip>",
+          "desc": "绑定监听地址，默认 127.0.0.1"
+        },
+        {
+          "name": "-n, --namespace=<name>",
+          "desc": "指定命名空间"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_attach",
+      "name": "附着到容器主进程",
+      "command": "kubectl attach -it <pod> -c <container>",
+      "description": "连接到容器主进程的 stdin/stdout，适用于直接向进程输入指令。",
+      "categoryId": "cat_k8s_hub_debug",
+      "tags": [
+        "k8s",
+        "调试"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_top_pod",
+      "name": "查看 Pod 资源占用",
+      "command": "kubectl top pods -A",
+      "description": "显示各 Pod 的 CPU 与内存实时用量，需集群已安装 metrics-server。",
+      "categoryId": "cat_k8s_hub_debug",
+      "tags": [
+        "k8s",
+        "监控",
+        "资源"
+      ],
+      "params": [
+        {
+          "name": "-A, --all-namespaces",
+          "desc": "跨全部命名空间"
+        },
+        {
+          "name": "-n, --namespace=<name>",
+          "desc": "指定命名空间"
+        },
+        {
+          "name": "--containers",
+          "desc": "显示 Pod 内每个容器的用量"
+        },
+        {
+          "name": "--sort-by=<cpu|memory>",
+          "desc": "按 cpu 或 memory 排序"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_top_node",
+      "name": "查看节点资源占用",
+      "command": "kubectl top nodes",
+      "description": "显示各节点的 CPU / 内存使用量与百分比，判断是否需要扩容或驱逐。",
+      "categoryId": "cat_k8s_hub_debug",
+      "tags": [
+        "k8s",
+        "监控",
+        "节点"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_debug",
+      "name": "临时调试容器（ephemeral）",
+      "command": "kubectl debug <pod> -it --image=busybox --target=<container>",
+      "description": "向运行中的 Pod 注入临时调试容器并共享进程命名空间，适合排查精简镜像（distroless）。",
+      "categoryId": "cat_k8s_hub_debug",
+      "tags": [
+        "k8s",
+        "调试",
+        "高级"
+      ],
+      "params": [
+        {
+          "name": "--image=<image>",
+          "desc": "临时容器镜像"
+        },
+        {
+          "name": "--target=<container>",
+          "desc": "共享目标容器的进程命名空间"
+        },
+        {
+          "name": "--copy-to=<name>",
+          "desc": "复制一个新 Pod 进行调试，不影响原 Pod"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_auth_can_i",
+      "name": "检查当前账号权限",
+      "command": "kubectl auth can-i delete pods -n <namespace>",
+      "description": "验证当前用户/ServiceAccount 是否有执行某操作的权限，返回 yes / no。",
+      "categoryId": "cat_k8s_hub_debug",
+      "tags": [
+        "k8s",
+        "权限",
+        "排查"
+      ],
+      "params": [
+        {
+          "name": "--as=<user>",
+          "desc": "模拟指定用户"
+        },
+        {
+          "name": "--as-group=<group>",
+          "desc": "模拟指定用户组"
+        },
+        {
+          "name": "-A, --all-namespaces",
+          "desc": "跨所有命名空间检查"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_whoami",
+      "name": "查看当前认证身份",
+      "command": "kubectl auth whoami",
+      "description": "显示当前 kubeconfig 认证的用户名、组与额外信息（Kubernetes 1.27+）。",
+      "categoryId": "cat_k8s_hub_debug",
+      "tags": [
+        "k8s",
+        "权限",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_rollout_status",
+      "name": "查看滚动发布状态",
+      "command": "kubectl rollout status deployment/<name> -n <namespace>",
+      "description": "实时等待 Deployment 滚动更新完成，CI/CD 发布流水线中判断成功与否的标准做法。",
+      "categoryId": "cat_k8s_hub_workload",
+      "tags": [
+        "k8s",
+        "发布",
+        "rollout"
+      ],
+      "params": [
+        {
+          "name": "status <type>/<name>",
+          "desc": "查看滚动更新是否完成"
+        },
+        {
+          "name": "history <type>/<name>",
+          "desc": "查看历史修订版本"
+        },
+        {
+          "name": "undo <type>/<name>",
+          "desc": "回滚到上一版本或指定 --to-revision"
+        },
+        {
+          "name": "restart <type>/<name>",
+          "desc": "不改动配置，仅重启 Pod（滚动重启）"
+        },
+        {
+          "name": "pause <type>/<name>",
+          "desc": "暂停滚动更新，便于连续修改后一次性发布"
+        },
+        {
+          "name": "resume <type>/<name>",
+          "desc": "恢复被暂停的滚动更新"
+        },
+        {
+          "name": "--timeout=<duration>",
+          "desc": "status 等待超时，如 5m"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_rollout_history",
+      "name": "查看发布历史版本",
+      "command": "kubectl rollout history deployment/<name>",
+      "description": "列出 Deployment 的历史修订号与变更原因，配合 undo 回滚。",
+      "categoryId": "cat_k8s_hub_workload",
+      "tags": [
+        "k8s",
+        "发布",
+        "回滚"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_rollout_undo",
+      "name": "回滚到上一版本",
+      "command": "kubectl rollout undo deployment/<name>",
+      "description": "回滚到上一个修订版本；加 --to-revision=<n> 可回滚到指定历史版本。",
+      "categoryId": "cat_k8s_hub_workload",
+      "tags": [
+        "k8s",
+        "回滚"
+      ],
+      "params": [
+        {
+          "name": "--to-revision=<n>",
+          "desc": "回滚到指定修订号"
+        },
+        {
+          "name": "-n, --namespace=<name>",
+          "desc": "指定命名空间"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_rollout_restart",
+      "name": "滚动重启工作负载",
+      "command": "kubectl rollout restart deployment/<name>",
+      "description": "在不修改任何配置的情况下触发 Pod 逐批重建，常用于配置文件/Secret 更新后重启服务。",
+      "categoryId": "cat_k8s_hub_workload",
+      "tags": [
+        "k8s",
+        "重启",
+        "发布"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_scale",
+      "name": "手动扩缩副本数",
+      "command": "kubectl scale deployment/<name> --replicas=3",
+      "description": "把 Deployment / StatefulSet / ReplicaSet 调整到指定副本数。",
+      "categoryId": "cat_k8s_hub_workload",
+      "tags": [
+        "k8s",
+        "扩缩容"
+      ],
+      "params": [
+        {
+          "name": "--replicas=<n>",
+          "desc": "目标副本数"
+        },
+        {
+          "name": "-n, --namespace=<name>",
+          "desc": "指定命名空间"
+        },
+        {
+          "name": "--resource-version=<v>",
+          "desc": "乐观并发控制版本"
+        },
+        {
+          "name": "--current-replicas=<n>",
+          "desc": "仅当当前副本数匹配时才执行缩扩容"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_autoscale",
+      "name": "创建 HPA 自动扩缩容",
+      "command": "kubectl autoscale deployment/<name> --cpu-percent=80 --min=2 --max=10",
+      "description": "基于 CPU 使用率自动在 2~10 个副本间扩缩，需集群安装 metrics-server。",
+      "categoryId": "cat_k8s_hub_workload",
+      "tags": [
+        "k8s",
+        "HPA",
+        "扩缩容"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_set_image",
+      "name": "更新容器镜像",
+      "command": "kubectl set image deployment/<name> <container>=<repo>/<image>:<tag>",
+      "description": "只改镜像版本触发滚动升级，无需编辑整个 YAML。\n示例：kubectl set image deploy/web web=nginx:1.25",
+      "categoryId": "cat_k8s_hub_workload",
+      "tags": [
+        "k8s",
+        "升级",
+        "镜像"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_set_env",
+      "name": "更新环境变量",
+      "command": "kubectl set env deployment/<name> TZ=Asia/Shanghai",
+      "description": "为工作负载容器设置或覆盖环境变量，会触发滚动更新。",
+      "categoryId": "cat_k8s_hub_workload",
+      "tags": [
+        "k8s",
+        "环境变量"
+      ],
+      "params": [
+        {
+          "name": "--containers=<names>",
+          "desc": "只作用于指定容器"
+        },
+        {
+          "name": "<KEY>-",
+          "desc": "删除指定环境变量"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_expose",
+      "name": "为工作负载创建 Service",
+      "command": "kubectl expose deployment/<name> --type=ClusterIP --port=80 --target-port=8080",
+      "description": "把 Deployment 暴露为 Service，--type 可选 ClusterIP / NodePort / LoadBalancer。",
+      "categoryId": "cat_k8s_hub_workload",
+      "tags": [
+        "k8s",
+        "service",
+        "暴露"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_create_job",
+      "name": "创建一次性 Job",
+      "command": "kubectl create job <name> --image=<image>",
+      "description": "创建运行到完成即退出的批处理任务，配合 --from=cronjob/<name> 可手动触发一次 CronJob。",
+      "categoryId": "cat_k8s_hub_workload",
+      "tags": [
+        "k8s",
+        "job"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_jobs",
+      "name": "查看 Job 与 CronJob",
+      "command": "kubectl get jobs,cronjobs -A",
+      "description": "检查批处理任务是否成功完成及定时任务的调度状态。",
+      "categoryId": "cat_k8s_hub_workload",
+      "tags": [
+        "k8s",
+        "job",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_sts",
+      "name": "查看 StatefulSet",
+      "command": "kubectl get statefulsets -A",
+      "description": "查看有状态工作负载副本与就绪状态，如数据库、消息队列。",
+      "categoryId": "cat_k8s_hub_workload",
+      "tags": [
+        "k8s",
+        "statefulset",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_ds",
+      "name": "查看 DaemonSet",
+      "command": "kubectl get daemonsets -A",
+      "description": "查看每个节点上运行的 DaemonSet 副本（如日志采集、网络插件）。",
+      "categoryId": "cat_k8s_hub_workload",
+      "tags": [
+        "k8s",
+        "daemonset",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_create_cm",
+      "name": "创建 ConfigMap（字面量）",
+      "command": "kubectl create configmap <name> --from-literal=KEY=VALUE",
+      "description": "从键值对创建配置映射；--from-file 可从文件或目录批量导入配置。",
+      "categoryId": "cat_k8s_hub_config",
+      "tags": [
+        "k8s",
+        "configmap",
+        "配置"
+      ],
+      "params": [
+        {
+          "name": "--from-literal=<k=v>",
+          "desc": "从命令行字面量创建，可多次使用"
+        },
+        {
+          "name": "--from-file=<file|dir>",
+          "desc": "从文件或目录创建"
+        },
+        {
+          "name": "--from-env-file=<file>",
+          "desc": "从 key=value 格式的环境文件创建"
+        },
+        {
+          "name": "-n, --namespace=<name>",
+          "desc": "指定命名空间"
+        },
+        {
+          "name": "--dry-run=client -o yaml",
+          "desc": "只生成 YAML 不提交"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_create_cm_file",
+      "name": "从文件创建 ConfigMap",
+      "command": "kubectl create configmap <name> --from-file=<app.conf>",
+      "description": "把配置文件内容存入 ConfigMap，供 Pod 以环境变量或卷挂载方式使用。",
+      "categoryId": "cat_k8s_hub_config",
+      "tags": [
+        "k8s",
+        "configmap"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_cm",
+      "name": "查看 ConfigMap",
+      "command": "kubectl get configmap <name> -o yaml",
+      "description": "查看配置映射的内容与元数据。",
+      "categoryId": "cat_k8s_hub_config",
+      "tags": [
+        "k8s",
+        "configmap",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_create_secret",
+      "name": "创建通用 Secret",
+      "command": "kubectl create secret generic <name> --from-literal=password=<value>",
+      "description": "保存敏感信息（Base64 编码存储，并非加密）；生产环境建议结合外部密钥管理。",
+      "categoryId": "cat_k8s_hub_config",
+      "tags": [
+        "k8s",
+        "secret",
+        "安全"
+      ],
+      "params": [
+        {
+          "name": "--from-literal=<k=v>",
+          "desc": "从字面量创建"
+        },
+        {
+          "name": "--from-file=<file>",
+          "desc": "从文件创建"
+        },
+        {
+          "name": "--from-env-file=<file>",
+          "desc": "从环境文件创建"
+        },
+        {
+          "name": "--dry-run=client -o yaml",
+          "desc": "只生成清单，可再交给 GitOps 工具加密"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_create_secret_tls",
+      "name": "创建 TLS Secret",
+      "command": "kubectl create secret tls <name> --cert=<cert.crt> --key=<key.key>",
+      "description": "从证书与私钥文件创建 kubernetes.io/tls 类型 Secret，供 Ingress 使用。",
+      "categoryId": "cat_k8s_hub_config",
+      "tags": [
+        "k8s",
+        "secret",
+        "TLS"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_create_secret_reg",
+      "name": "创建镜像仓库拉取密钥",
+      "command": "kubectl create secret docker-registry <name> --docker-server=<registry> --docker-username=<user> --docker-password=<pwd>",
+      "description": "保存私有镜像仓库凭据，在 Pod 中通过 imagePullSecrets 引用。",
+      "categoryId": "cat_k8s_hub_config",
+      "tags": [
+        "k8s",
+        "secret",
+        "镜像"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_secret",
+      "name": "查看 Secret 键名",
+      "command": "kubectl get secret <name>",
+      "description": "列出 Secret 中有哪些数据键；用 -o jsonpath=\"{.data.<key>}\" 可取出 Base64 值再解码。",
+      "categoryId": "cat_k8s_hub_config",
+      "tags": [
+        "k8s",
+        "secret",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_decode_secret",
+      "name": "解码 Secret 中的值",
+      "command": "kubectl get secret <name> -o jsonpath=\"{.data.<key>}\" | base64 -d",
+      "description": "把 Base64 编码的密钥值解码为明文；Windows PowerShell 可用 [Convert]::FromBase64String。",
+      "categoryId": "cat_k8s_hub_config",
+      "tags": [
+        "k8s",
+        "secret",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_sa",
+      "name": "查看 ServiceAccount",
+      "command": "kubectl get serviceaccounts -A",
+      "description": "查看集群内的服务账号，Pod 以此身份访问 API Server。",
+      "categoryId": "cat_k8s_hub_config",
+      "tags": [
+        "k8s",
+        "权限",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_config_view",
+      "name": "查看 kubeconfig 配置",
+      "command": "kubectl config view",
+      "description": "显示当前合并后的 kubeconfig，包含集群、用户与上下文。",
+      "categoryId": "cat_k8s_hub_context",
+      "tags": [
+        "k8s",
+        "config",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "--minify",
+          "desc": "只显示当前上下文相关配置"
+        },
+        {
+          "name": "--raw",
+          "desc": "不解析证书/密钥文件内容"
+        },
+        {
+          "name": "-o, --output=<format>",
+          "desc": "输出格式 json / yaml"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_config_contexts",
+      "name": "列出所有上下文",
+      "command": "kubectl config get-contexts",
+      "description": "显示已配置的集群上下文，带 * 为当前生效上下文。",
+      "categoryId": "cat_k8s_hub_context",
+      "tags": [
+        "k8s",
+        "config",
+        "上下文"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_config_use",
+      "name": "切换上下文",
+      "command": "kubectl config use-context <name>",
+      "description": "快速切换到另一个集群/账号上下文，操作前务必确认当前上下文以免误操作生产集群。",
+      "categoryId": "cat_k8s_hub_context",
+      "tags": [
+        "k8s",
+        "config",
+        "上下文"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_config_ns",
+      "name": "切换默认命名空间",
+      "command": "kubectl config set-context --current --namespace=<name>",
+      "description": "为当前上下文设置默认命名空间，之后 kubectl 命令可省略 -n。",
+      "categoryId": "cat_k8s_hub_context",
+      "tags": [
+        "k8s",
+        "config",
+        "命名空间"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_config_current",
+      "name": "查看当前上下文与命名空间",
+      "command": "kubectl config view --minify -o jsonpath=\"{..namespace}\"",
+      "description": "输出当前上下文的默认命名空间；结合 kubectl config current-context 确认目标集群。",
+      "categoryId": "cat_k8s_hub_context",
+      "tags": [
+        "k8s",
+        "config",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_current_context",
+      "name": "显示当前上下文名",
+      "command": "kubectl config current-context",
+      "description": "只输出当前上下文名称，脚本中常用于防止误操作生产集群。",
+      "categoryId": "cat_k8s_hub_context",
+      "tags": [
+        "k8s",
+        "config",
+        "脚本"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_ns",
+      "name": "列出命名空间",
+      "command": "kubectl get namespaces",
+      "description": "显示所有命名空间及其状态；kube-system、kube-public 为系统命名空间。",
+      "categoryId": "cat_k8s_hub_context",
+      "tags": [
+        "k8s",
+        "命名空间",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_delete_ns",
+      "name": "删除命名空间",
+      "command": "kubectl delete namespace <name>",
+      "description": "删除命名空间及其下全部资源，操作不可逆，执行前务必确认上下文与命名空间名。",
+      "categoryId": "cat_k8s_hub_context",
+      "tags": [
+        "k8s",
+        "命名空间",
+        "删除",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_cluster_info",
+      "name": "查看集群信息",
+      "command": "kubectl cluster-info",
+      "description": "显示 API Server 与 CoreDNS 等集群组件地址。",
+      "categoryId": "cat_k8s_hub_context",
+      "tags": [
+        "k8s",
+        "集群",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_version",
+      "name": "查看 kubectl 与集群版本",
+      "command": "kubectl version",
+      "description": "显示客户端与服务端版本，排查版本 skew 兼容性问题。",
+      "categoryId": "cat_k8s_hub_context",
+      "tags": [
+        "k8s",
+        "版本",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "--short",
+          "desc": "只输出简短版本号"
+        },
+        {
+          "name": "--client",
+          "desc": "只显示客户端版本"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_svc",
+      "name": "查看 Service 列表",
+      "command": "kubectl get svc -A -o wide",
+      "description": "列出所有 Service 的 ClusterIP / External-IP 与端口映射。",
+      "categoryId": "cat_k8s_hub_network",
+      "tags": [
+        "k8s",
+        "service",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_describe_svc",
+      "name": "查看 Service 详情",
+      "command": "kubectl describe svc <name> -n <namespace>",
+      "description": "查看 Service 的 Selector、Endpoints 与端口转发规则，排查访问不通时常用。",
+      "categoryId": "cat_k8s_hub_network",
+      "tags": [
+        "k8s",
+        "service",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_ing",
+      "name": "查看 Ingress 路由",
+      "command": "kubectl get ingress -A",
+      "description": "查看 Ingress 的 Host、PATH 与后端 Service，确认外部访问入口。",
+      "categoryId": "cat_k8s_hub_network",
+      "tags": [
+        "k8s",
+        "ingress",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_endpoints",
+      "name": "查看 Endpoint 后端",
+      "command": "kubectl get endpoints <svc> -n <namespace>",
+      "description": "查看 Service 实际转发到的 Pod IP:Port；为空通常说明 Selector 不匹配或 Pod 未就绪。",
+      "categoryId": "cat_k8s_hub_network",
+      "tags": [
+        "k8s",
+        "网络",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_epslice",
+      "name": "查看 EndpointSlice",
+      "command": "kubectl get endpointslice -A",
+      "description": "新版 Kubernetes 用 EndpointSlice 替代 Endpoints 支撑大规模后端。",
+      "categoryId": "cat_k8s_hub_network",
+      "tags": [
+        "k8s",
+        "网络",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_test_dns",
+      "name": "临时容器测试集群 DNS",
+      "command": "kubectl run dns-test --rm -it --restart=Never --image=busybox:1.36 -- nslookup <service>.<namespace>.svc.cluster.local",
+      "description": "用一次性 busybox Pod 验证 ClusterDNS 解析是否正常，排查服务发现故障。",
+      "categoryId": "cat_k8s_hub_network",
+      "tags": [
+        "k8s",
+        "DNS",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_netpol",
+      "name": "查看网络策略",
+      "command": "kubectl get networkpolicies -A",
+      "description": "查看限制 Pod 间通信的 NetworkPolicy 规则。",
+      "categoryId": "cat_k8s_hub_network",
+      "tags": [
+        "k8s",
+        "网络",
+        "安全"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_proxy",
+      "name": "启动 API Server 本地代理",
+      "command": "kubectl proxy --port=8080",
+      "description": "在本地 8080 端口代理访问 Kubernetes API，可通过浏览器查看 Swagger UI。",
+      "categoryId": "cat_k8s_hub_network",
+      "tags": [
+        "k8s",
+        "API",
+        "调试"
+      ],
+      "params": [
+        {
+          "name": "--port=<port>",
+          "desc": "本地监听端口，默认 8001"
+        },
+        {
+          "name": "--address=<ip>",
+          "desc": "监听地址，默认 127.0.0.1"
+        },
+        {
+          "name": "--accept-hosts=<regex>",
+          "desc": "允许访问的 Host 正则"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_pvc",
+      "name": "查看持久卷声明",
+      "command": "kubectl get pvc -A",
+      "description": "查看 PVC 的绑定状态、容量、访问模式与 StorageClass。",
+      "categoryId": "cat_k8s_hub_storage",
+      "tags": [
+        "k8s",
+        "PVC",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_pv",
+      "name": "查看持久卷",
+      "command": "kubectl get pv",
+      "description": "PV 为集群级资源，无需命名空间；查看其状态与绑定的 PVC。",
+      "categoryId": "cat_k8s_hub_storage",
+      "tags": [
+        "k8s",
+        "PV",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_describe_pvc",
+      "name": "查看 PVC 详情",
+      "command": "kubectl describe pvc <name> -n <namespace>",
+      "description": "PVC 一直 Pending 时查看事件，定位 StorageClass 不存在或供给失败的原因。",
+      "categoryId": "cat_k8s_hub_storage",
+      "tags": [
+        "k8s",
+        "PVC",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_sc",
+      "name": "查看存储类",
+      "command": "kubectl get storageclass",
+      "description": "查看集群可用的动态存储供给类及默认 StorageClass（带 default 标记）。",
+      "categoryId": "cat_k8s_hub_storage",
+      "tags": [
+        "k8s",
+        "StorageClass",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_pvc_used",
+      "name": "查看 PVC 挂载到哪些 Pod",
+      "command": "kubectl get pods -A -o custom-columns=NS:.metadata.namespace,POD:.metadata.name,VOL:.spec.volumes[].persistentVolumeClaim.claimName",
+      "description": "删除 PVC 前先确认是否仍有 Pod 引用，避免误删导致数据丢失。",
+      "categoryId": "cat_k8s_hub_storage",
+      "tags": [
+        "k8s",
+        "PVC",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_nodes",
+      "name": "查看节点列表",
+      "command": "kubectl get nodes -o wide",
+      "description": "显示各节点状态、角色、版本、内部 IP 与操作系统，巡检集群健康度的第一步。",
+      "categoryId": "cat_k8s_hub_cluster",
+      "tags": [
+        "k8s",
+        "节点",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_describe_node",
+      "name": "查看节点详情",
+      "command": "kubectl describe node <name>",
+      "description": "查看节点条件（MemoryPressure/DiskPressure）、已分配资源与运行的 Pod 列表。",
+      "categoryId": "cat_k8s_hub_cluster",
+      "tags": [
+        "k8s",
+        "节点",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_cordon",
+      "name": "标记节点不可调度",
+      "command": "kubectl cordon <node>",
+      "description": "阻止新 Pod 调度到该节点，已有 Pod 不受影响；维护前常用。",
+      "categoryId": "cat_k8s_hub_cluster",
+      "tags": [
+        "k8s",
+        "节点",
+        "运维"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_uncordon",
+      "name": "恢复节点可调度",
+      "command": "kubectl uncordon <node>",
+      "description": "维护结束后恢复节点调度能力。",
+      "categoryId": "cat_k8s_hub_cluster",
+      "tags": [
+        "k8s",
+        "节点",
+        "运维"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_drain",
+      "name": "驱逐节点上的 Pod",
+      "command": "kubectl drain <node> --ignore-daemonsets --delete-emptydir-data",
+      "description": "维护/下线节点前安全驱逐 Pod；Deployment 会自动在其他节点重建，StatefulSet 需谨慎。",
+      "categoryId": "cat_k8s_hub_cluster",
+      "tags": [
+        "k8s",
+        "节点",
+        "运维",
+        "危险"
+      ],
+      "params": [
+        {
+          "name": "--ignore-daemonsets",
+          "desc": "忽略 DaemonSet 管理的 Pod"
+        },
+        {
+          "name": "--delete-emptydir-data",
+          "desc": "允许删除使用 emptyDir 的 Pod（本地数据会丢失）"
+        },
+        {
+          "name": "--force",
+          "desc": "强制驱逐不受控制器管理的裸 Pod"
+        },
+        {
+          "name": "--grace-period=<sec>",
+          "desc": "优雅终止等待时间"
+        },
+        {
+          "name": "--dry-run=client",
+          "desc": "先预览将被驱逐的 Pod"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_taint",
+      "name": "给节点添加污点",
+      "command": "kubectl taint nodes <node> dedicated=gpu:NoSchedule",
+      "description": "限制只有声明对应 toleration 的 Pod 才能调度到该节点，常用于专用节点隔离。",
+      "categoryId": "cat_k8s_hub_cluster",
+      "tags": [
+        "k8s",
+        "节点",
+        "污点"
+      ],
+      "params": [
+        {
+          "name": "<key>=<val>:NoSchedule",
+          "desc": "新 Pod 不允许调度，已有 Pod 不受影响"
+        },
+        {
+          "name": "<key>=<val>:NoExecute",
+          "desc": "不允许调度并驱逐不容忍的已有 Pod"
+        },
+        {
+          "name": "<key>=<val>:PreferNoSchedule",
+          "desc": "尽量避免调度，非强制"
+        },
+        {
+          "name": "<key>:NoSchedule-",
+          "desc": "末尾加 - 表示删除该污点"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_namespaces_quota",
+      "name": "查看资源配额",
+      "command": "kubectl get resourcequota,limitrange -A",
+      "description": "检查各命名空间设置的 ResourceQuota 与 LimitRange，排查创建资源被拒绝的原因。",
+      "categoryId": "cat_k8s_hub_cluster",
+      "tags": [
+        "k8s",
+        "配额",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_get_apiserver",
+      "name": "查询 API Server 地址",
+      "command": "kubectl cluster-info dump --summary",
+      "description": "输出集群组件摘要信息，辅助排查控制面状态。",
+      "categoryId": "cat_k8s_hub_cluster",
+      "tags": [
+        "k8s",
+        "集群",
+        "排查"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_helm_repo_add",
+      "name": "添加 Helm 仓库",
+      "command": "helm repo add <name> <url>",
+      "description": "添加 Chart 仓库，如 helm repo add bitnami https://charts.bitnami.com/bitnami。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "helm",
+        "仓库"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_helm_repo_update",
+      "name": "更新 Helm 仓库索引",
+      "command": "helm repo update",
+      "description": "拉取各已添加仓库的最新 Chart 索引，搜索或安装前建议先执行。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "helm",
+        "仓库"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_helm_search",
+      "name": "搜索 Helm Chart",
+      "command": "helm search repo <keyword>",
+      "description": "在已添加的仓库中搜索可用 Chart；--versions 可列出全部历史版本。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "helm",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "--versions",
+          "desc": "显示所有版本"
+        },
+        {
+          "name": "-o, --output=<format>",
+          "desc": "输出格式 json / yaml"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_helm_install",
+      "name": "安装 Helm Chart",
+      "command": "helm install <release> <chart> -n <namespace> --create-namespace",
+      "description": "在指定命名空间安装一个 Release；--create-namespace 可在不存在时自动创建命名空间。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "helm",
+        "安装"
+      ],
+      "params": [
+        {
+          "name": "-f, --values=<file>",
+          "desc": "指定自定义 values.yaml，可多次使用"
+        },
+        {
+          "name": "--set <key>=<val>",
+          "desc": "命令行覆盖单个值"
+        },
+        {
+          "name": "--version=<v>",
+          "desc": "指定 Chart 版本"
+        },
+        {
+          "name": "--create-namespace",
+          "desc": "命名空间不存在时自动创建"
+        },
+        {
+          "name": "--dry-run",
+          "desc": "仅渲染并校验，不实际安装"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_helm_list",
+      "name": "列出 Helm Release",
+      "command": "helm list -A",
+      "description": "查看所有命名空间中已安装的 Release 及其状态与版本。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "helm",
+        "查询"
+      ],
+      "params": [
+        {
+          "name": "-A, --all-namespaces",
+          "desc": "跨全部命名空间"
+        },
+        {
+          "name": "-n, --namespace=<name>",
+          "desc": "指定命名空间"
+        },
+        {
+          "name": "--all",
+          "desc": "包含已删除和失败的 Release"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_helm_upgrade",
+      "name": "升级 Helm Release",
+      "command": "helm upgrade <release> <chart> -n <namespace>",
+      "description": "用新版本 Chart 或新 values 升级已有 Release；配合 --install 可实现不存在时自动安装。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "helm",
+        "升级"
+      ],
+      "params": [
+        {
+          "name": "-f, --values=<file>",
+          "desc": "指定 values 文件"
+        },
+        {
+          "name": "--set <key>=<val>",
+          "desc": "命令行覆盖值"
+        },
+        {
+          "name": "--install",
+          "desc": "Release 不存在时自动创建"
+        },
+        {
+          "name": "--atomic",
+          "desc": "升级失败时自动回滚到上一版本"
+        },
+        {
+          "name": "--wait",
+          "desc": "等待所有 Pod 就绪后再返回"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_helm_history",
+      "name": "查看 Release 历史",
+      "command": "helm history <release> -n <namespace>",
+      "description": "列出每次升级的修订号、状态与时间，配合 rollback 回退。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "helm",
+        "回滚"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_helm_rollback",
+      "name": "回滚 Helm Release",
+      "command": "helm rollback <release> <revision> -n <namespace>",
+      "description": "回滚到指定修订号；省略 revision 则回滚到上一个版本。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "helm",
+        "回滚"
+      ],
+      "params": [
+        {
+          "name": "--wait",
+          "desc": "等待资源就绪"
+        },
+        {
+          "name": "--dry-run",
+          "desc": "预览回滚内容"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_helm_uninstall",
+      "name": "卸载 Helm Release",
+      "command": "helm uninstall <release> -n <namespace>",
+      "description": "删除 Release 及其管理的全部 Kubernetes 资源；加 --keep-history 保留历史记录。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "helm",
+        "卸载",
+        "危险"
+      ],
+      "params": [
+        {
+          "name": "--keep-history",
+          "desc": "保留卸载历史以便后续回滚/审计"
+        },
+        {
+          "name": "--dry-run",
+          "desc": "预览将被删除的资源"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_helm_template",
+      "name": "渲染 Helm 模板为 YAML",
+      "command": "helm template <release> <chart> -f values.yaml",
+      "description": "本地渲染 Chart 生成最终 Kubernetes YAML，不接触集群，适合提交前审查或 GitOps。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "helm",
+        "模板",
+        "校验"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_helm_lint",
+      "name": "校验 Helm Chart",
+      "command": "helm lint <chart-dir>",
+      "description": "检查 Chart 结构、模板语法与 values 合法性，发布前自查。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "helm",
+        "校验"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_helm_status",
+      "name": "查看 Release 状态",
+      "command": "helm status <release> -n <namespace>",
+      "description": "显示指定 Release 当前状态与关联资源列表。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "helm",
+        "查询"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_kubeadm_init",
+      "name": "初始化控制平面节点",
+      "command": "sudo kubeadm init --pod-network-cidr=10.244.0.0/16",
+      "description": "在首台主节点上初始化 Kubernetes 控制面，完成后按提示配置 kubeconfig 并安装网络插件。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "kubeadm",
+        "集群",
+        "安装"
+      ],
+      "params": [
+        {
+          "name": "--pod-network-cidr=<cidr>",
+          "desc": "Pod 网段，需与所选 CNI 插件匹配"
+        },
+        {
+          "name": "--kubernetes-version=<v>",
+          "desc": "指定 Kubernetes 版本"
+        },
+        {
+          "name": "--apiserver-advertise-address=<ip>",
+          "desc": "API Server 广播地址"
+        }
+      ],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_kubeadm_join",
+      "name": "工作节点加入集群",
+      "command": "sudo kubeadm join <master-ip>:6443 --token <token> --discovery-token-ca-cert-hash <hash>",
+      "description": "使用 kubeadm init 输出的命令把工作节点加入集群；token 过期可在主节点执行 kubeadm token create --print-join-command。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "kubeadm",
+        "集群",
+        "安装"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_kubeadm_token",
+      "name": "生成新的加入令牌",
+      "command": "sudo kubeadm token create --print-join-command",
+      "description": "加入令牌默认 24 小时有效，过期后重新生成并直接打印完整 join 命令。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "kubeadm",
+        "运维"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_kubeadm_reset",
+      "name": "重置 kubeadm 节点",
+      "command": "sudo kubeadm reset -f",
+      "description": "清理本节点上由 kubeadm 安装的集群组件与配置，重新初始化前使用，操作不可逆。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "kubeadm",
+        "危险"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_minikube_start",
+      "name": "启动本地 Minikube 集群",
+      "command": "minikube start --driver=docker",
+      "description": "在本机启动单节点 Kubernetes 集群用于开发测试，可指定 --kubernetes-version / --memory / --cpus。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "minikube",
+        "本地"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    },
+    {
+      "id": "cmd_k8s_hub_minikube_dashboard",
+      "name": "打开 Minikube 控制台",
+      "command": "minikube dashboard",
+      "description": "启动并打开本地 Kubernetes Web Dashboard。",
+      "categoryId": "cat_k8s_hub_helm",
+      "tags": [
+        "minikube",
+        "本地"
+      ],
+      "params": [],
+      "pinned": false,
+      "favorite": false,
+      "useCount": 0,
+      "lastUsedAt": null
+    }
+  ]
+}
