@@ -96,7 +96,10 @@ function registerIpc({ getWindow, getMaximized }) {
 
   ipcMain.handle('shell:open-path', async (_event, targetPath) => shell.openPath(targetPath));
   ipcMain.handle('shell:open-url', async (_event, url) => {
-    if (typeof url !== 'string' || !/^https:\/\/github\.com\/sodinger\//.test(url)) return false;
+    if (typeof url !== 'string') return false;
+    const allowed = /^https:\/\/github\.com\/sodinger\//.test(url)
+      || url.toLowerCase() === 'mailto:396732521@qq.com';
+    if (!allowed) return false;
     await shell.openExternal(url);
     return true;
   });

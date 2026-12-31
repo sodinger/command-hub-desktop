@@ -48,6 +48,9 @@ app.whenReady().then(async () => {
     out.footerText = footer ? footer.textContent.replace(/\\s+/g, ' ').trim() : '';
     out.footerVersion = document.querySelector('#meta-version') ? document.querySelector('#meta-version').textContent : '';
     out.footerUrl = document.querySelector('#meta-repo-link') ? document.querySelector('#meta-repo-link').getAttribute('href') : '';
+    out.footerEmail = document.querySelector('#meta-email-link') ? document.querySelector('#meta-email-link').textContent.trim() : '';
+    out.footerEmailHref = document.querySelector('#meta-email-link') ? document.querySelector('#meta-email-link').getAttribute('href') : '';
+    out.hasImportHelpBtn = !!document.querySelector('#btn-import-help');
     out.footerFixed = !!(footer && footer.getBoundingClientRect().bottom <= window.innerHeight + 1 && getComputedStyle(footer).flexShrink === '0');
 
     // 录入命令
@@ -201,6 +204,18 @@ app.whenReady().then(async () => {
     out.restoredBg = document.documentElement.dataset.bg;
     return out;
   })()`);
+
+  const helpResult = await win.webContents.executeJavaScript(`(() => {
+    document.querySelector('#btn-import-help').click();
+    const out = {
+      title: document.querySelector('#modal-title').textContent,
+      body: document.querySelector('#modal-body').textContent,
+      wide: document.querySelector('#modal').classList.contains('wide')
+    };
+    document.querySelector('#modal-confirm').click();
+    out.closed = document.querySelector('#modal-mask').classList.contains('hidden');
+    return out;
+  })()`);
   await new Promise((r) => setTimeout(r, 450)); // 等待最后一次保存落盘
   const savedAfterBg = fs.existsSync(dataPath) ? JSON.parse(fs.readFileSync(dataPath, 'utf8')) : null;
 
@@ -233,6 +248,8 @@ app.whenReady().then(async () => {
     ['切换背景色生效并高亮', bgResult.navyBg === 'navy' && bgResult.navyActive === true && bgResult.navyBgColor === '#0a1120'],
     ['主题切换保留背景预设', bgResult.themeAfterToggle === 'light' && bgResult.bgKeptAfterTheme === 'navy' && bgResult.navyLightBgColor === '#e9f0fa'],
     ['背景色设置持久化', bgResult.restoredBg === 'default' && !!(savedAfterBg && savedAfterBg.settings && savedAfterBg.settings.bg === 'default')],
+    ['底部显示作者联系方式', result.footerEmail.includes('396732521@qq.com') && result.footerEmailHref === 'mailto:396732521@qq.com'],
+    ['导入说明弹窗可打开并关闭', result.hasImportHelpBtn === true && helpResult.title === '导入说明' && helpResult.wide === true && helpResult.body.includes('合并规则') && helpResult.body.includes('Ctrl+I') && helpResult.closed === true],
     ['无渲染控制台错误', errors.length === 0]
   ];
 

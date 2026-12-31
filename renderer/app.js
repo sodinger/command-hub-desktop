@@ -5,7 +5,7 @@
  *   分类树与分类操作    -> renderSidebar() / moveCategory() / promptNewCategory() / promptRenameCategory() / promptDeleteCategory()
  *   搜索、标签与排序    -> getVisibleCommands()
  *   主题与背景色预设    -> style.css 顶部变量 / BG_PRESETS / applyBgPreset() / bindEvents()
- *   中间栏底部信息栏    -> index.html #list-pane-footer / init() / bindEvents()
+ *   中间栏底部信息栏    -> index.html #list-pane-footer / init() / bindEvents() / showImportHelp()
  *   快捷键与菜单        -> main.js buildMenu() / 本文件 bindEvents()
  *   默认示例数据        -> seed.js
  *   数据读写与 IPC      -> ipc.js
@@ -696,8 +696,12 @@
     if (!res.ok) { toast('导入失败：' + res.error, 'error'); return; }
     showModal({
       title: '导入命令库',
-      body: `文件中包含 ${res.data.categories.length} 个分类、${res.data.commands.length} 条命令。<br/>将按 ID 合并到当前命令库（冲突项以导入文件为准），是否继续？`,
+      body: `文件中包含 ${res.data.categories.length} 个分类、${res.data.commands.length} 条命令。<br/>将按 ID 合并到当前命令库（冲突项以导入文件为准），是否继续？<br/><button class="help-inline" id="modal-import-help" type="button">查看导入说明</button>`,
       confirmText: '合并导入',
+      onOpen: () => {
+        const help = $('#modal-import-help');
+        if (help) help.onclick = () => showImportHelp();
+      },
       onConfirm: () => {
         const catMap = new Map(state.data.categories.map((c) => [c.id, c]));
         res.data.categories.forEach((c) => catMap.set(c.id, c));
@@ -719,10 +723,46 @@
     });
   }
 
+  function showImportHelp() {
+    const dataPath = (state.data.settings && state.data.settings.dataPath) || '%APPDATA%\\command-hub-desktop\\command-hub-data.json';
+    showModal({
+      title: '导入说明',
+      wide: true,
+      confirmText: '知道了',
+      body: `
+        <div class="import-help">
+          <div>
+            <h4>适用场景</h4>
+            <div>从本应用导出的 JSON 备份文件恢复命令库，或在多台电脑之间迁移分类与命令。</div>
+          </div>
+          <div>
+            <h4>操作步骤</h4>
+            <ol>
+              <li>先点标题栏「导出」按钮（<code>Ctrl+E</code>）备份当前命令库，避免误操作。</li>
+              <li>点标题栏「导入」按钮（<code>Ctrl+I</code>），选择 <code>.json</code> 备份文件。</li>
+              <li>核对弹窗中的分类数与命令数，点击「合并导入」即可完成。</li>
+            </ol>
+          </div>
+          <div>
+            <h4>合并规则</h4>
+            <ul>
+              <li>按分类 / 命令的 <code>id</code> 合并：ID 相同以导入文件为准覆盖，ID 不同则追加保留，<strong>不会清空现有数据</strong>。</li>
+              <li>导入文件需包含 <code>categories</code> 与 <code>commands</code> 两个数组字段，否则会提示格式错误。</li>
+              <li>若备份中含 <code>settings</code>（主题、背景色），会一并应用。</li>
+            </ul>
+          </div>
+          <div class="help-note">
+            本地数据文件位置：<div class="help-path">${esc(dataPath)}</div>
+          </div>
+        </div>`
+    });
+  }
+
   // ============ 模态框 ============
 
-  function showModal({ title, body, confirmText = '确定', cancelText = '取消', danger = false, onConfirm, onOpen }) {
+  function showModal({ title, body, confirmText = '确定', cancelText = '取消', danger = false, wide = false, onConfirm, onOpen }) {
     const mask = $('#modal-mask');
+    $('#modal').classList.toggle('wide', !!wide);
     $('#modal-title').textContent = title;
     $('#modal-body').innerHTML = body;
     $('#modal-footer').innerHTML = `
@@ -756,6 +796,15 @@
       e.preventDefault();
       window.desktop.openUrl(e.currentTarget.href);
     };
+    $('#meta-email-link').onclick = async (e) => {
+      e.preventDefault();
+      const ok = await window.desktop.openUrl('mailto:396732521@qq.com');
+      if (!ok) {
+        await window.desktop.copyText('396732521@qq.com');
+        toast('已复制作者邮箱：396732521@qq.com');
+      }
+    };
+    $('#btn-import-help').onclick = showImportHelp;
     $('#btn-theme').onclick = () => {
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;

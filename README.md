@@ -20,7 +20,7 @@
 npm install
 npm start          # 正式运行
 npm run dev        # 开发模式：改 renderer/* 自动刷新，改主进程文件自动重启
-npm run verify     # 自动化功能自检（29 项）
+npm run verify     # 自动化功能自检（31 项）
 npm run build      # 构建 Windows 单文件便携版 exe -> dist/CommandHub-1.0.0-portable.exe
 ```
 
@@ -47,6 +47,15 @@ npm run build      # 构建 Windows 单文件便携版 exe -> dist/CommandHub-1.
 
 源码运行与打包后的便携版 exe 共用同一份数据文件，来回切换不会丢数据。换机或备份时拷贝该文件，或用界面内的导出 / 导入功能即可。
 
+## 导入说明
+
+应用底部固定栏提供「导入说明」入口，导入确认弹窗中也可随时查看。要点如下：
+
+1. **导入前先备份**：点击标题栏「导出」（`Ctrl+E`）保存当前命令库，避免误操作覆盖。
+2. **选择文件**：点击标题栏「导入」（`Ctrl+I`），选择由本应用导出的 `.json` 备份文件；文件需包含 `categories` 与 `commands` 两个数组字段。
+3. **确认合并**：核对弹窗中的分类数与命令数后点击「合并导入」。
+4. **合并规则**：按分类 / 命令的 `id` 合并——ID 相同则以导入文件为准覆盖，ID 不同则追加保留，**不会清空现有数据**；若备份中含 `settings`（主题、背景色）会一并应用。
+
 ## 项目结构
 
 ```
@@ -66,6 +75,12 @@ assets/icon.png    应用图标
 开发时运行 `npm run dev`，保存即生效；改完执行 `npm run verify` 回归自检，确认无误后执行 `npm run build` 重新生成 exe。
 
 `ipc.js` 直接读写整份 JSON，不校验字段结构，因此给命令新增字段无需改动主进程与数据层，只需在 `renderer/app.js` 的 `renderDetail()` / `collectDraft()` 与列表渲染中处理即可。
+
+## 作者与联系
+
+- 作者：Sodinger
+- 邮箱：396732521@qq.com
+- GitHub：https://github.com/sodinger/command-hub-desktop
 
 ## 许可
 
