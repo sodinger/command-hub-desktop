@@ -1,0 +1,72 @@
+# Command Hub · 命令管理中心
+
+基于 Electron 的离线命令管理桌面客户端，用于整理常用命令、分类与参数说明，支持搜索与一键复制。数据保存在本地 JSON 文件，无需联网、无需后端。
+
+## 功能特性
+
+- **分类管理**：多级分类树（新建、子分类、重命名、删除），同级上移 / 下移排序；删除分类时其下命令自动迁移到「未分类」，不会误删数据
+- **命令录入与编辑**：名称、所属分类、多行命令内容、多行用途说明、多标签、置顶 / 收藏；命令与说明在查看页面完整保留换行
+- **参数选项**：按 man 手册双列清单维护选项名与说明，仅作说明用途，不改动命令正文
+- **检索与复制**：全文实时搜索（名称、命令、说明、标签、分类名、参数名与说明，支持多关键词空格组合）、标签筛选、按置顶 / 使用频次 / 更新时间 / 名称排序；一键复制或双击卡片直接复制，自动统计使用次数
+- **外观**：深浅主题切换，标题栏提供 5 种背景色快捷预设（默认背景、深海蓝、松墨绿、暮夜紫、暖沙米），深浅主题各有一套配色
+- **备份迁移**：JSON 导出与合并导入（按 ID 合并，冲突以导入文件为准）
+- **独立 exe**：可打包为单文件便携版，双击即开
+
+## 快速开始
+
+需要 Node.js 18+（打包需要联网下载 Electron 二进制）。
+
+```bash
+npm install
+npm start          # 正式运行
+npm run dev        # 开发模式：改 renderer/* 自动刷新，改主进程文件自动重启
+npm run verify     # 自动化功能自检（28 项）
+npm run build      # 构建 Windows 单文件便携版 exe -> dist/CommandHub-1.0.0-portable.exe
+```
+
+`scripts/start.js` 会自动清理宿主环境可能注入的 `ELECTRON_RUN_AS_NODE` 等变量，因此直接运行 `npm start` 即可，无需手动设置环境变量。
+
+## 快捷键
+
+| 快捷键 | 功能 |
+|---|---|
+| `Ctrl + K` | 聚焦搜索框 |
+| `Ctrl + N` | 录入新命令 |
+| `Ctrl + Shift + N` | 新建分类 |
+| `Ctrl + E` | 导出命令库 |
+| `Ctrl + I` | 导入命令库 |
+| `Esc` | 取消编辑 / 关闭弹窗 |
+
+## 数据存储
+
+命令与分类保存在：
+
+```
+%APPDATA%\command-hub-desktop\command-hub-data.json
+```
+
+源码运行与打包后的便携版 exe 共用同一份数据文件，来回切换不会丢数据。换机或备份时拷贝该文件，或用界面内的导出 / 导入功能即可。
+
+## 项目结构
+
+```
+main.js            窗口与菜单、开发模式文件监听
+preload.js         安全 IPC 桥接
+ipc.js             数据读写与导入导出（原子写入）
+seed.js            内置示例分类与命令
+renderer/          界面（index.html / style.css / app.js，纯原生 JS 无构建步骤）
+scripts/start.js   跨平台启动器（含 dev / verify 模式）
+scripts/verify.js  Electron 自动化功能自检
+scripts/build.js   electron-builder 打包入口
+assets/icon.png    应用图标
+```
+
+## 修改功能
+
+开发时运行 `npm run dev`，保存即生效；改完执行 `npm run verify` 回归自检，确认无误后执行 `npm run build` 重新生成 exe。
+
+`ipc.js` 直接读写整份 JSON，不校验字段结构，因此给命令新增字段无需改动主进程与数据层，只需在 `renderer/app.js` 的 `renderDetail()` / `collectDraft()` 与列表渲染中处理即可。
+
+## 许可
+
+[MIT](./LICENSE)
