@@ -26,6 +26,24 @@ npm run build      # 构建 Windows 单文件便携版 exe -> dist/CommandHub-1.
 
 `scripts/start.js` 会自动清理宿主环境可能注入的 `ELECTRON_RUN_AS_NODE` 等变量，因此直接运行 `npm start` 即可，无需手动设置环境变量。
 
+## 下载与校验
+
+从 [v1.0.0 Release](https://github.com/sodinger/command-hub-desktop/releases/tag/v1.0.0) 下载：
+
+| 文件 | 说明 | SHA256 |
+|---|---|---|
+| `CommandHub-1.0.0-portable.exe` | Windows x64 单文件便携版（内置初始命令库） | `19C9B39F558917EABB77F4BCCF8AC00C5065F27BD6A7399E910638739340DDF3` |
+| `command-hub-data.json` | 初始命令库（10 分类 / 39 命令，可单独导入） | `52E3AA152230EA9BEEEEDE735715987DB656301E1086C34C22D03804431B999D` |
+
+下载后可用 PowerShell 校验（把路径换成实际文件位置）：
+
+```powershell
+(Get-FileHash -Algorithm SHA256 -Path ".\CommandHub-1.0.0-portable.exe").Hash
+```
+
+**首次运行提示「Windows 已保护你的电脑 / Microsoft Defender SmartScreen 阻止了无法识别的应用」怎么办？**
+这是因为便携版 exe 未购买代码签名证书、尚无可信信誉，并非病毒。核对上方 SHA256 一致后，点击 **「更多信息」→「仍要运行」** 即可；若已点过「不运行」，可在「Windows 安全中心 → 应用和浏览器控制 → SmartScreen 筛选器 → 查看历史记录」中取消阻止。
+
 ## 快捷键
 
 | 快捷键 | 功能 |
