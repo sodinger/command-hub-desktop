@@ -728,6 +728,7 @@
     showModal({
       title: '导入说明',
       wide: true,
+      hideCancel: true,
       confirmText: '知道了',
       body: `
         <div class="import-help">
@@ -760,18 +761,18 @@
 
   // ============ 模态框 ============
 
-  function showModal({ title, body, confirmText = '确定', cancelText = '取消', danger = false, wide = false, onConfirm, onOpen }) {
+  function showModal({ title, body, confirmText = '确定', cancelText = '取消', danger = false, wide = false, hideCancel = false, onConfirm, onOpen }) {
     const mask = $('#modal-mask');
     $('#modal').classList.toggle('wide', !!wide);
     $('#modal-title').textContent = title;
     $('#modal-body').innerHTML = body;
     $('#modal-footer').innerHTML = `
-      <button class="secondary-btn" id="modal-cancel">${esc(cancelText)}</button>
+      ${hideCancel ? '' : `<button class="secondary-btn" id="modal-cancel">${esc(cancelText)}</button>`}
       <button class="${danger ? 'danger-btn' : 'primary-btn'}" id="modal-confirm">${esc(confirmText)}</button>`;
     mask.classList.remove('hidden');
 
     const close = () => mask.classList.add('hidden');
-    $('#modal-cancel').onclick = close;
+    if (!hideCancel) $('#modal-cancel').onclick = close;
     mask.onclick = (e) => { if (e.target === mask) close(); };
     $('#modal-confirm').onclick = () => {
       if (onConfirm && onConfirm() === false) return;

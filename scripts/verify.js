@@ -210,7 +210,8 @@ app.whenReady().then(async () => {
     const out = {
       title: document.querySelector('#modal-title').textContent,
       body: document.querySelector('#modal-body').textContent,
-      wide: document.querySelector('#modal').classList.contains('wide')
+      wide: document.querySelector('#modal').classList.contains('wide'),
+      cancelHidden: !document.querySelector('#modal-cancel')
     };
     document.querySelector('#modal-confirm').click();
     out.closed = document.querySelector('#modal-mask').classList.contains('hidden');
@@ -249,7 +250,7 @@ app.whenReady().then(async () => {
     ['主题切换保留背景预设', bgResult.themeAfterToggle === 'light' && bgResult.bgKeptAfterTheme === 'navy' && bgResult.navyLightBgColor === '#e9f0fa'],
     ['背景色设置持久化', bgResult.restoredBg === 'default' && !!(savedAfterBg && savedAfterBg.settings && savedAfterBg.settings.bg === 'default')],
     ['底部显示作者联系方式', result.footerEmail.includes('396732521@qq.com') && result.footerEmailHref === 'mailto:396732521@qq.com'],
-    ['导入说明弹窗可打开并关闭', result.hasImportHelpBtn === true && helpResult.title === '导入说明' && helpResult.wide === true && helpResult.body.includes('合并规则') && helpResult.body.includes('Ctrl+I') && helpResult.closed === true],
+    ['导入说明弹窗可打开并关闭', result.hasImportHelpBtn === true && helpResult.title === '导入说明' && helpResult.wide === true && helpResult.cancelHidden === true && helpResult.body.includes('合并规则') && helpResult.body.includes('Ctrl+I') && helpResult.closed === true],
     ['无渲染控制台错误', errors.length === 0]
   ];
 
